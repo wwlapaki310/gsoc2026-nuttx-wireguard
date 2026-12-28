@@ -24,8 +24,11 @@ cd /opt/nuttx
 # -smp must match CONFIG_SMP_NCPUS; a non-SMP config runs on one.
 ncpus=1
 if grep -q "^CONFIG_SMP=y" .config; then
-  ncpus="$(sed -n 's/^CONFIG_SMP_NCPUS=//p' .config)"
-  ncpus="${ncpus:-1}"
+  # CONFIG_NCPUS replaced CONFIG_SMP_NCPUS upstream (4bd1de85db, 2026-12).
+  # Both default to 4 under SMP, and savedefconfig drops the default, so a
+  # missing line means 4, not 1 (an SMP image on one hart hangs at boot).
+  ncpus="$(sed -n 's/^CONFIG_NCPUS=//p;s/^CONFIG_SMP_NCPUS=//p' .config | head -1)"
+  ncpus="${ncpus:-4}"
 fi
 echo "CPUs: ${ncpus}"
 

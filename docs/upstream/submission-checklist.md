@@ -656,3 +656,65 @@ defconfig の修正は `Documentation/` を変えないので、修正後の SHA
 **再現していないもの**:公式 CI イメージでのビルド、他アーキテクチャのグループ(arm / xtensa / arm64 など。
 ESP32-S3 の xtensa ツールチェーンはこのイメージに無い)、macOS / msys2 / msvc / OOT のジョブ、codechecker、
 lint.yml(対象ファイルなし)、実機。
+
+## 7. 2026-12-27 の upstream への追従(`pr-2612/*`)
+
+10/11 の upstream に載っていた `pr-latest/*` を、2026-12-26 の upstream 先端(nuttx `cc6d5de3c5` /
+apps `ef381fa27`)に載せ替えた。追従は**ビルドが通るのに要る分だけ**にとどめ、新しく入った機能
+(`d_alloc`、IPv4 の複数アドレス、VLAN の netpoll など)には合わせていない。戦略は issue #23。
+
+- `pr-latest/*`(fork 上も、ローカルも)は**そのまま残してある**。新しいブランチは `pr-2612/*`
+- 作業ツリー: nuttx `../nuttx-wt-2612`、apps `../nuttx-apps-wt-2612`(`git worktree`)
+- **まだ署名していない**(`Signed-off-by:` も `Assisted-by:` も無い。§3 (a) は同じ手順で使える)
+
+### 7.1 ブランチと SHA
+
+| PR | リポジトリ | ブランチ | コミット |
+|---|---|---|---|
+| PR-C | nuttx | `pr-2612/crypto-chachapoly` | `17fde2c5f3` crypto/chachapoly / `ce01673bdc` crypto/testmngr |
+| PR-N | nuttx | `pr-2612/nxstyle-wg` | `ad33cca335` |
+| PR-K1 | nuttx | `pr-2612/wireguard-driver`(PR-C の上) | `bf60aa3bbf` netdev_upperhalf / `a3fcf75c82` ioctls / `40e69d5f3f` driver / `b3a7739b22` sim:wireguard / `ed32ae59fb` Documentation |
+| PR-D | nuttx | `pr-2612/doc-system-wg`(PR-K1 の上) | `a01cb092cf` |
+| PR-A | apps | `pr-2612/system-wg` | `ad2e9fb85` system/wg / `359a94fb1` LICENSE |
+
+**PR-K1 は 6 コミットから 5 コミットになった。** 最初の「nxstyle の整形だけ」のコミットは、upstream が
+同じ整形を済ませていたので空になり、消えた。
+
+### 7.2 upstream の変更に合わせて直したもの
+
+| upstream の変更 | 影響 | 直したこと(どのコミットか) |
+|---|---|---|
+| `e858ea7916` !net: encode direction and size in SIOC | CAN が `0x0046`〜`0x0048` を使い始め、WireGuard の `0x0046`〜`0x004A` と**衝突** | 番号を `0x0049`〜`0x004D` に移した(ioctls)。**サイズは入れない**: `net_ioctl_arglen()` が最後に `_IOC_SIZE(cmd)` を返すようになったので、サイズを入れると usrsock のデーモン(GS2200M)が wg0 宛ての ioctl を横取りする。`_SIOC(nr)`(サイズ 0)のままにし、理由をヘッダと `netdev_wireguard_ioctl()` のコメントとコミットメッセージに書いた。**dev@ で聞く論点** |
+| `e2900759ce` txdone を VLAN の子に無条件で伝える / `netdev_upper_vlan_foreach()` が `net_lock` でなくデバイスロックを取る | コミット 2 の早期 return とぶつかる | upstream の新しい形の上に、同じ早期 return を入れ直した。d_lock は再帰ミューテックスなので同じスレッドからの再入でデッドロックはしないが、非 Ethernet の親に VLAN の子が無いことは変わらない。コメントとメッセージを新しいロックに合わせた(netdev_upperhalf)。`NET_LL_TUN` を `ip_input()` に渡す変更は、`netdev_upper_input()` に移った switch に入れ直した |
+| `9a4364d3ce` iob: eliminate iob_qentry_s resource pool | `IOB_NCHAINS` が無くなり、IOB キューにチェーンヘッドが要らなくなった | `mm/iob/Kconfig` の `default IOB_NBUFFERS if NET_WIREGUARD` と、`wireguard.c` の `#error`(`IOB_NCHAINS < 1`)を**削除**(driver)。9 月の Kconfig の穴(Spresense で `IOB_NCHAINS=0`)は、upstream の変更でそもそも起きなくなった |
+| `e4f87dfba5` iob_tryadd_queue() の削除 / `iob_add_queue()` が void に | RX キューへの追加が失敗しなくなった | `netpkt_tryadd_queue()` とその失敗分岐を `netpkt_add_queue()` に置き換え(driver)。キューの長さの上限は、もともと IOB プールの大きさで決まっている |
+| `dbd7c938b7` !fs/poll: Use struct pollfd_s for the kernel side | `psock_poll()` の型が変わった | `struct pollfd` → `struct pollfd_s`、`<nuttx/poll.h>` を追加(driver)。`arg` / `cb` は同じ |
+| TX quota の廃止(`lower->quota[]`) | 「一杯なら `-EBUSY` を返し、上位層が積み直す」方式に | `quota[]` の設定 2 行と、使われなくなった `WG_RX_QUOTA` を削除(driver)。`wg_transmit()` は常にパケットをその場で処理し(キューに積むか捨てる)、`txdone` を呼んで `OK` を返すので、`-EBUSY` を返すことはなく、動きは変わらない |
+| checkpatch の新しい規則: ヘッダで `EXTERN` を定義しない | `include/nuttx/net/wireguard.h` | `extern "C"` だけの形に(ioctls) |
+| checkpatch の新しい規則: Make.defs を変えたら同じディレクトリの CMakeLists.txt も | `drivers/net/Make.defs` は新しいディレクトリの Make.defs を include するだけ | CMake 側は、同じコミットで足した `drivers/net/wireguard/CMakeLists.txt` を `nuttx_add_subdirectory()` が拾うので揃っている。そのことを書いた上で `[skip-cmake-parity]` を付けた(driver のメッセージ) |
+| apps: Kconfig にも SPDX の見出しが必須に | `system/wg/Kconfig` | `system/ping/Kconfig` と同じ Apache-2.0 の見出しを付けた(system/wg) |
+| `4bd1de85db` !sched: remove CONFIG_SMP_NCPUS | ドライバは使っていない。試験スクリプトの CPU 数の読み取りが壊れた(SMP のイメージを 1 hart で起動して止まる) | `scripts/kernel/verify-knetnsh-wg.sh` を `CONFIG_NCPUS` に対応させ、行が無いときは 4 とした |
+
+競合を解いたファイル: `drivers/net/netdev_upperhalf.c`、`net/netdev/netdev_ioctl.c`(bridge の分岐と並べた)、
+`LICENSE`、`drivers/net/Make.defs`、`net/Kconfig`、`mm/iob/Kconfig`、`tools/nxstyle.c`。apps は競合なし。
+
+### 7.3 検査結果(すべて Docker。sim は x86_64 の gcc 13、RISC-V は xPack `riscv-none-elf-gcc` 14.3.0 = upstream CI と同じ)
+
+| 項目 | 結果 |
+|---|---|
+| `verify-pr-series.sh`(各コミットを 1 つずつ checkout して `checkpatch.sh -c -u -g` とメッセージ検査。codespell・cvt2utf・cmake-format あり) | **全 11 コミット PASS**(署名は未要求) |
+| コミットごとのビルド(sim:wireguard の defconfig、`EXTRAFLAGS="-Wno-cpp -Werror"`。nuttx 側は apps を upstream のまま、apps 側は nuttx の PR-D 先端) | **全 11 コミット PASS**。`NET_WIREGUARD=y` になるのはドライバのコミットから |
+| sim 一式 `verify-sim-wg-suite.sh`(nuttx `a01cb092cf` + apps `359a94fb1`。相手は Linux カーネルの WireGuard) | **全 PASS**: runtime / ioctl / KAT / negotiation / multipeer / replay / zeroize / keyfile faults |
+| BUILD_KERNEL `rv-virt:knetnsh64`(1 CPU)+ `verify-knetnsh-wg.sh` | **PASS**(両方向のトンネル、flood と再設定と down/up の後に復旧)。この 1 回だけ Ubuntu の `gcc-riscv64-unknown-elf` でビルドした |
+| BUILD_KERNEL `rv-virt:knetnsh64_smp`(`CONFIG_NCPUS=4`、QEMU `-smp 4`) | **PASS**(同上、4 CPU) |
+| BUILD_PROTECTED `rv-virt:pnsh64`(`build-pnsh-wg.sh` + `verify-pnsh-wg.sh` を 20 回) | **20 回中 20 回 PASS**(MPU の境界を越えた設定、Linux とのトンネル、down/up。例外・アサートなし)。QEMU の MPU モデルで、実シリコンではない |
+| CMake/Ninja(`build-cmake-wg.sh sim:nsh`) | **PASS**。`wireguard.c.o` `wg_crypto.c.o` `wg_noise.c.o` `wg_tai64n.c.o` `wg_main.c.o` を確認 |
+
+**環境の罠(WireGuard とは無関係):** Ubuntu の `gcc-riscv64-unknown-elf` では、**WireGuard なしの
+upstream の `rv-virt:pnsh64` も** `libs/libc/signal/sig_longjmp.c` の `setjmp.h` で止まる。upstream CI と
+同じ xPack の `riscv-none-elf-gcc` 14.3.0 では通る。RISC-V の試験は xPack で行うこと。
+
+### 7.4 まだやっていないこと
+- 実機(G5)。署名後の SHA で ESP32-S3 と Spresense を取り直す
+- macOS、公式 CI イメージ、xtensa など他アーキテクチャのビルド
+- fork への push(`pr-2612/*`)
