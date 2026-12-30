@@ -385,6 +385,9 @@ upstream に出すには master で動くことが要る。`--build-arg NUTTX_RE
 
 **原因(循環):**
 
+> **訂正(2026-12-29):** 下の 1. の「12.7.0 はスケジューラ自身の tick カウンタ」は誤り。12.7.0 の `sched_processtick.c` も `wd_timer(clock_systime_ticks())` で、違いは `include/nuttx/clock.h` にあった。12.7.0 では、カーネル内の `clock_systime_ticks()` がマクロで `g_system_ticks` に置き換わっていて RTC を見なかった。そのマクロを消したのが upstream の `4a51c21afce`(#15139、12.10.0 以降)。実機のログで確認済み(#24、#25、`docs/upstream/rtc-hires-wdog-regression-draft.md`)。2.〜4. はそのまま正しい。
+
+
 1. master の `sched_processtick.c` は watchdog を `wd_timer(clock_systime_ticks())` で回す(12.7.0 はスケジューラ自身の tick カウンタ)。`CONFIG_RTC_HIRES=y` ではこの値が `clock_systime_timespec()` = RTC 由来
 2. `clock_systime_timespec()` は `g_rtc_enabled` が立つまで `{0, 0}` を返す → 毎 tick `wd_timer(0)`、watchdog が一つも満了しない
 3. cxd56 は `CONFIG_CXD56_RTC_LATEINIT` で外部 RTC の同期待ちを **watchdog の再試行(200 ms × 15)**でやり、そのコールバックで `g_rtc_enabled` を立てる

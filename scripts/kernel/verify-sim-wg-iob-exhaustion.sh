@@ -94,11 +94,32 @@ diagnostics() {
   sed 's/\x1b\[[0-9;]*[[:alpha:]]//g; s/\r//g' /tmp/nuttx.out
 }
 
-# "ntotal nfree nwait nthrottle" as four numbers on one line. NSH ends lines
-# with CR; without stripping it the anchored pattern never matches and the
-# sample silently comes back empty, which reads like a passing check.
+# "ntotal nfree nwait nthrottle" as four numbers on one line.
+#
+# Since upstream a6f8041bad ("mm/iob: Refactor IOB to use mempool") there is
+# no /proc/iobinfo. The IOBs live in a mempool named g_iob1, and writing
+# "info" to /proc/mempool prints, through syslog (the sim console),
+#
+#                    total    bsize    nused    nfree  nwaiter maxalloc throttle
+#       g_iob1:       5760      240        0       24        0        0       24
+#
+# so ntotal = nused + nfree. nwaiter is the tasks blocked right now, as
+# nwait was. Older trees still have /proc/iobinfo; use it when present.
+# NSH ends lines with CR; without stripping it the anchored pattern never
+# matches and the sample silently comes back empty, which reads like a
+# passing check.
 iobinfo() {
-  local before
+  local before out
+  before="$(wc -l </tmp/nuttx.out)"
+  send "echo info > /proc/mempool" 0.8
+  out="$(tail -n +"$((before + 1))" /tmp/nuttx.out | sed 's/\x1b\[K//g; s/\r//g' |
+    sed -n 's/^ *g_iob1: *[0-9][0-9]*  *[0-9][0-9]*  *\([0-9][0-9]*\)  *\([0-9][0-9]*\)  *\([0-9][0-9]*\)  *[0-9][0-9]*  *\([0-9][0-9]*\) *$/\1 \2 \3 \4/p' |
+    head -1)"
+  if [ -n "${out}" ]; then
+    set -- ${out}
+    echo "$(($1 + $2)) $2 $3 $4"
+    return
+  fi
   before="$(wc -l </tmp/nuttx.out)"
   send "cat /proc/iobinfo" 0.8
   tail -n +"$((before + 1))" /tmp/nuttx.out | sed 's/\x1b\[K//g; s/\r//g' |

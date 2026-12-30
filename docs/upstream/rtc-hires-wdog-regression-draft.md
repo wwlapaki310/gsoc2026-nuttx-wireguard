@@ -4,7 +4,7 @@ Found while building this repository's `spresense:wifi`-based image against
 NuttX `master` (bda22516, 2026-09-17). **The released `nuttx-13.0.1`
 (cec617df) has the same hang**; the same configuration boots on NuttX 12.7.0. Nothing here is specific to WireGuard; the board hangs before
 `nsh_main()` with the stock `spresense:wifi` defconfig. Status: **draft, not
-filed** (2026-09-17).
+filed** (2026-09-17; cause corrected and confirmed on hardware 2026-12-29).
 
 Suggested title: `sched/clock: RTC_HIRES boards that enable the RTC from a
 watchdog never boot (clock_systime_ticks() is 0 until the RTC is up)`
@@ -31,15 +31,25 @@ statement is never reached.
 
 Three pieces, each fine on its own:
 
-1. `sched/sched/sched_processtick.c` now runs the watchdog list with
+1. Kernel code reads the time with `clock_systime_ticks()` (the watchdog
+   list in `sched_processtick.c`, `nxsched_usleep()`, ...). On 12.7.0,
+   `include/nuttx/clock.h` mapped that, inside the kernel, straight to the
+   scheduler's own counter:
 
    ```c
-   wd_timer(clock_systime_ticks());
+   #ifdef __HAVE_KERNEL_GLOBALS
+   ...
+   #  ifndef CONFIG_SYSTEM_TIME64
+   #    define clock_systime_ticks() g_system_ticks
    ```
 
-   On 12.7.0 the argument was the scheduler's own tick counter. With
-   `CONFIG_RTC_HIRES=y`, `clock_systime_ticks()` is derived from
-   `clock_systime_timespec()`, which is RTC time.
+   so the kernel never looked at the RTC for this. Commit `4a51c21afce`
+   ("sched/clock: call up_timer_gettime() to get higher resolution",
+   apache/nuttx#15139, 2024-12, first released in 12.10.0) removed the
+   macro. Since then `clock_systime_ticks()` always goes through
+   `clock_systime_timespec()`, which with `CONFIG_RTC_HIRES=y` is RTC time.
+   (`sched_processtick.c` passes `clock_systime_ticks()` to `wd_timer()` on
+   12.7.0 too; an earlier version of this draft blamed that line, wrongly.)
 
 2. `sched/clock/clock_systime_timespec.c` (RTC_HIRES branch) returns
    `{0, 0}` until `g_rtc_enabled` is set:
@@ -77,6 +87,27 @@ up (it folds that into the base-time offset), so returning the scheduler's
 tick counter until then is what the driver already expects, not a change of
 contract.
 
+## Hardware evidence (2026-12-29)
+
+Stock `spresense:wifi`, no debug options, plus two `syslog()` lines in
+`cxd56_rtc.c` (at each RTC check, and when `g_rtc_enabled` is set). Cold
+boot (backup-RAM magic not yet written):
+
+| Image | RTC check log | Result |
+|---|---|---|
+| `nuttx-12.7.0`, unpatched | `retry=0 ticks=0`, `retry=1 ticks=21`, `retry=2 ticks=42` | the retry watchdog fires every 200 ms and boot continues |
+| `nuttx-13.0.1`, unpatched | `retry=0 ticks=0`, then nothing (237 bytes of output in total) | no retry ever runs; no NSH |
+| `master`, with the fix below | `retry=0 ticks=0`, `retry=1 ticks=21`, `retry=2 ticks=42` | the retry watchdog fires again, as on 12.7.0 |
+
+(12.7.0 and the first patched master image later asserted in `gs2200m.c`
+`_read_data_len()`. That was a configuration mismatch, not the RTC and not
+a NuttX bug: this board's Wi-Fi add-on is an iS110B v1.0C, and
+`spresense:wifi` defaults to `WIFI_BOARD_IS110B_HARDWARE_VERSION_10A`,
+whose pin mapping makes the first SPI read fail. With
+`CONFIG_WIFI_BOARD_IS110B_HARDWARE_VERSION_10C=y`, patched `master`
+(30119f81) enables the RTC after 9 retries and reaches NSH with the GS2200M
+driver in, no assertion.)
+
 ## Proposed fix (sched)
 
 Return the scheduler tick counter instead of zero while the RTC is not yet
@@ -99,6 +130,25 @@ With this one change `spresense:wifi` on `master` and on `nuttx-13.0.1` boots, `
 runs, the GS2200M associates, and the WireGuard handshake with the Windows
 client completes in ~10 s, followed by telnet and HTTP through the tunnel.
 Verified on hardware (Spresense main board + iS110B v1.0C).
+
+Verified again on 2026-12-29 on `master` with the GS2200M driver disabled
+(same `RTC_HIRES` + `LATEINIT` configuration, so the add-on board cannot
+interfere): unpatched, the log stops after `retry=0` and there is no NSH;
+patched, the retry watchdog fires every 200 ms, the RTC is enabled after 9
+retries (1.89 s on the tick clock) and NSH comes up.
+
+**Open point for review: one backwards step at RTC enable.** Once
+`g_rtc_enabled` is set, `clock_systime_timespec()` is
+`up_rtc_gettime() - g_basetime`, and on cxd56 `up_rtc_gettime()` sets
+`g_basetime` to the saved offset it has just added, so system time becomes
+the raw RTC counter. In the patched run above that counter read 1.21 s when
+the tick clock had reached 1.89 s, so system time stepped back by about
+0.7 s once. Unpatched, the same switch is a step forward from 0, so this is
+not new behaviour of the RTC driver, but the fallback makes it visible: a
+watchdog armed against the tick clock before the switch expires up to that
+much later. A complete fix may want `cxd56_rtc_initialize()` to keep the
+system time continuous across the switch; raise it with the reviewers
+rather than guess the intended semantics of `g_rtc_save->offset`.
 
 An alternative is for `sched_processtick.c` to keep feeding `wd_timer()`
 with `clock_get_sched_ticks()` regardless of `CONFIG_RTC_HIRES`; that is a
@@ -146,10 +196,12 @@ that an application relying on the 12.7.0 behaviour will notice:
 
 ## Before filing
 
-- `git log -S'wd_timer(clock_systime_ticks())' -- sched/sched/sched_processtick.c`
-  to cite the commit that changed the argument, and check whether other
-  `RTC_HIRES` + late-init boards (anything calling `clock_systime_timespec()`
-  from a watchdog before `g_rtc_enabled`) show the same hang.
+- The cause commit is `4a51c21afce` (#15139); cite it and Cc its author.
+  On `master` the watchdog list is driven by hrtimer
+  (`hrtimer_process(clock_systime_nsec())`, which also goes through
+  `clock_systime_timespec()`), so the cycle is still there.
+- Check whether other `RTC_HIRES` + late-init boards (anything enabling the
+  RTC from a watchdog before `g_rtc_enabled`) show the same hang.
 - Confirm whether the CI for `spresense:wifi` still passes on `master`;
   a build-only CI would not catch this, which is presumably why it landed.
 - The Dockerfile applies both patches only when the pre-patch pattern is
