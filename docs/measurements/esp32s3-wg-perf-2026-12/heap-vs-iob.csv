@@ -1,0 +1,5 @@
+iob_nbuffers,iob_bufsize,heap_total_bytes,heap_used_bytes,heap_free_bytes,heap_maxused_bytes,note
+100,400,268568,86040,182528,156216,"default; `free` on the board after a full measurement run (611c277c1b)"
+160,400,243128,88440,154688,139112,"after a full measurement run"
+240,400,209208,91640,117568,141024,"after a full measurement run"
+320,400,175288,94840,80448,150528,"after a full measurement run"

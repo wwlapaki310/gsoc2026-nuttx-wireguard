@@ -1,0 +1,71 @@
+/****************************************************************************
+ * boards/xtensa/esp32s3/esp32s3-devkit/src/etc/init.d/rcS
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.  The
+ * ASF licenses this file to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance with the
+ * License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations
+ * under the License.
+ *
+ ****************************************************************************/
+
+#include <nuttx/config.h>
+
+/* StackChan demo start-up with the in-kernel WireGuard driver
+ * (drivers/net/wireguard + apps/system/wg).
+ *
+ * nsh_init.c runs this after netinit_bringup(), so Wi-Fi (wapi.conf saved
+ * with "wapi save_config wlan0") is already associating.
+ *
+ * Nothing here may print.  The console is the USB-Serial/JTAG port, whose
+ * transmit buffer never drains while no PC is reading it (a battery-powered
+ * StackChan).  About 256 bytes of output fill it and init_main then blocks
+ * on the write for good, so anything after that line never runs: with the
+ * old verbose script the tunnel was never brought up unless a terminal was
+ * opened.  Every command's output therefore goes to /dev/null; look at
+ * state from a telnet session or the console afterwards (wg show, date).
+ *
+ * webserver and stackchan come first and do not depend on the tunnel: NSH
+ * stops a script at the first failing line, so a missing /data/wg0.conf must
+ * not keep the face from coming up.
+ */
+
+#ifdef CONFIG_EXAMPLES_WEBSERVER
+webserver > /dev/null &
+#endif
+
+#ifdef CONFIG_EXAMPLES_STACKCHAN
+stackchan start > /dev/null
+#endif
+
+#ifdef CONFIG_SYSTEM_NTPC
+/* The initiator's TAI64N timestamp comes from CLOCK_REALTIME, which this
+ * board starts at the build's START_YEAR on every reset.  A peer that has
+ * seen a later timestamp from this key drops the handshake, so set the
+ * clock from NTP (numeric server, no DNS needed) before wg0 comes up.
+ */
+
+sleep 5
+ntpcstart > /dev/null
+sleep 5
+#endif
+
+#ifdef CONFIG_SYSTEM_WG
+/* A tunnel that fails to come up does not stop the script (and, being
+ * silent, is found with "wg show" afterwards).
+ */
+
+if [ -f CONFIG_SYSTEM_WG_CONFIG_PATH ]; then
+  wg setconf CONFIG_SYSTEM_WG_CONFIG_PATH > /dev/null
+  wg up > /dev/null
+fi
+#endif

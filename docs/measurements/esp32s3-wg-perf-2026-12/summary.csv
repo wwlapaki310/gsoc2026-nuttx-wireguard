@@ -1,0 +1,505 @@
+label,path,metric,description,unit,runs,mean,min,max
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_idle_pct,"CPU busy, no traffic",%,3,5.73,5.4,6.1
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,3,72.53,70.3,76.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,3,90.73,87.8,93.7
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,3,0.0,0.0,0.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,3,35.67,29.0,41.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,3,15.33,13.5,16.9
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,3,14.0,12.0,16.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,3,35.67,29.0,41.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,3,0.0,0.0,0.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,3,48.0,43.0,54.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,3,20.17,19.1,21.6
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,3,19.33,18.0,21.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,3,48.0,43.0,54.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,3,0.85,0.82,0.88
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,3,0.94,0.94,0.95
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,3,0.95,0.94,0.96
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,3,92.67,91.6,93.7
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,3,1.47,1.27,1.67
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,3,20.0,20.0,20.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,3,36444.0,36444.0,36444.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,3,2.11,2.09,2.12
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,3,3.3,3.3,3.3
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,3,2.04,2.02,2.05
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,3,3893.0,3861.0,3917.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_idle_pct,"CPU busy, no traffic",%,3,2.73,1.9,3.9
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,3,61.37,55.3,66.3
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,3,83.0,74.0,88.8
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,3,0.0,0.0,0.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,3,23.33,22.0,25.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,3,9.87,7.7,12.4
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,3,8.67,6.0,12.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,3,23.33,22.0,25.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,3,0.0,0.0,0.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,3,29.0,25.0,37.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,3,10.2,9.9,10.7
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,3,9.33,8.0,10.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,3,29.0,25.0,37.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,3,1.67,1.58,1.84
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,3,1.64,1.59,1.71
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,3,1.65,1.6,1.71
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,3,1.9,1.8,2.1
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,3,19.62,19.58,19.64
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,3,20.0,20.0,20.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,3,36444.0,36444.0,36444.0
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,3,3.76,3.65,3.88
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,3,0.53,-0.5,2.1
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,3,3.74,3.67,3.88
+611c277c1b TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,3,7143.67,6990.0,7418.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,5.3,5.3,5.3
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,89.9,89.9,89.9
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,98.9,98.9,98.9
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,58.0,58.0,58.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,14.0,14.0,14.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,12.0,12.0,12.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,58.0,58.0,58.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,47.0,47.0,47.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,29.5,29.5,29.5
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,29.0,29.0,29.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,47.0,47.0,47.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,0.96,0.96,0.96
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.22,1.22,1.22
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.22,1.22,1.22
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,92.2,92.2,92.2
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,1.57,1.57,1.57
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.1,2.1,2.1
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,2.4,2.4,2.4
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,2.05,2.05,2.05
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,3918.0,3918.0,3918.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,2.3,2.3,2.3
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,74.8,74.8,74.8
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,95.9,95.9,95.9
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,36.0,36.0,36.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,9.8,9.8,9.8
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,8.0,8.0,8.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,36.0,36.0,36.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,29.0,29.0,29.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,14.7,14.7,14.7
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,14.0,14.0,14.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,29.0,29.0,29.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.96,1.96,1.96
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,2.38,2.38,2.38
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,2.38,2.38,2.38
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,18.4,18.4,18.4
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,16.32,16.32,16.32
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.6,3.6,3.6
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,0.0,0.0,0.0
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.6,3.6,3.6
+"611c277c1b fix, DELAYED_ACK off + IOB_NBUFFERS 160",wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,6883.0,6883.0,6883.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,5.0,5.0,5.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,89.7,89.7,89.7
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,100.0,100.0,100.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,27.0,27.0,27.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,14.3,14.3,14.3
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,14.0,14.0,14.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,27.0,27.0,27.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,45.0,45.0,45.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,27.2,27.2,27.2
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,27.0,27.0,27.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,45.0,45.0,45.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.31,1.31,1.31
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.25,1.25,1.25
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.25,1.25,1.25
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,94.2,94.2,94.2
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,1.17,1.17,1.17
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.12,2.12,2.12
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,2.4,2.4,2.4
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,2.07,2.07,2.07
+"611c277c1b fix, IOB_NBUFFERS 160",wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,3958.0,3958.0,3958.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,2.7,2.7,2.7
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,72.1,72.1,72.1
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,96.4,96.4,96.4
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,46.0,46.0,46.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,9.9,9.9,9.9
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,8.0,8.0,8.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,46.0,46.0,46.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,37.0,37.0,37.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,13.8,13.8,13.8
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,13.0,13.0,13.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,37.0,37.0,37.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,2.5,2.5,2.5
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,2.43,2.43,2.43
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,2.44,2.44,2.44
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,0.3,0.3,0.3
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,19.95,19.95,19.95
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.77,3.77,3.77
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,-0.5,-0.5,-0.5
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.79,3.79,3.79
+"611c277c1b fix, IOB_NBUFFERS 160",wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,7213.0,7213.0,7213.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,6.2,6.2,6.2
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,98.1,98.1,98.1
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,100.0,100.0,100.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,32.0,32.0,32.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,11.3,11.3,11.3
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,11.0,11.0,11.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,32.0,32.0,32.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,63.0,63.0,63.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,41.5,41.5,41.5
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,43.0,43.0,43.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,63.0,63.0,63.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.53,1.53,1.53
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.37,1.37,1.37
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.37,1.37,1.37
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,92.3,92.3,92.3
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,1.54,1.54,1.54
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.02,2.02,2.02
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,1.5,1.5,1.5
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,1.99,1.99,1.99
+"611c277c1b fix, IOB_NBUFFERS 240",wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,3820.0,3820.0,3820.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,3.0,3.0,3.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,84.5,84.5,84.5
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,100.0,100.0,100.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,35.0,35.0,35.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,8.6,8.6,8.6
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,7.0,7.0,7.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,35.0,35.0,35.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,40.0,40.0,40.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,20.4,20.4,20.4
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,40.0,40.0,40.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,3.36,3.36,3.36
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,2.72,2.72,2.72
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,2.72,2.72,2.72
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,0.2,0.2,0.2
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,19.96,19.96,19.96
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.43,3.43,3.43
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.43,3.43,3.43
+"611c277c1b fix, IOB_NBUFFERS 240",wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,6570.0,6570.0,6570.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,4.4,4.4,4.4
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,100.0,100.0,100.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,100.0,100.0,100.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,19.0,19.0,19.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,9.9,9.9,9.9
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,9.0,9.0,9.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,19.0,19.0,19.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,101.0,101.0,101.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,53.9,53.9,53.9
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,55.0,55.0,55.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,101.0,101.0,101.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.77,1.77,1.77
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.45,1.45,1.45
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.46,1.46,1.46
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,91.0,91.0,91.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,1.79,1.79,1.79
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.13,2.13,2.13
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,2.3,2.3,2.3
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,2.08,2.08,2.08
+"611c277c1b fix, IOB_NBUFFERS 320",wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,4011.0,4011.0,4011.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,3.9,3.9,3.9
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,97.1,97.1,97.1
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,97.4,97.4,97.4
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,21.0,21.0,21.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,7.3,7.3,7.3
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,6.0,6.0,6.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,21.0,21.0,21.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,55.0,55.0,55.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,32.3,32.3,32.3
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,34.0,34.0,34.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,55.0,55.0,55.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,4.0,4.0,4.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,2.87,2.87,2.87
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,2.88,2.88,2.88
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,8.3,8.3,8.3
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,18.34,18.34,18.34
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.61,3.61,3.61
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,0.0,0.0,0.0
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.61,3.61,3.61
+"611c277c1b fix, IOB_NBUFFERS 320",wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,6905.0,6905.0,6905.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,5.1,5.1,5.1
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,67.3,67.3,67.3
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,98.8,98.8,98.8
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,28.0,28.0,28.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,14.0,14.0,14.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,13.0,13.0,13.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,28.0,28.0,28.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,48.0,48.0,48.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,19.3,19.3,19.3
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,18.0,18.0,18.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,48.0,48.0,48.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,0.75,0.75,0.75
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,0.92,0.92,0.92
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,0.92,0.92,0.92
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,93.8,93.8,93.8
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,1.25,1.25,1.25
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.13,2.13,2.13
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,3.3,3.3,3.3
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,2.06,2.06,2.06
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,3935.0,3935.0,3935.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,3.2,3.2,3.2
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,75.8,75.8,75.8
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,86.0,86.0,86.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,28.0,28.0,28.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,10.6,10.6,10.6
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,11.0,11.0,11.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,28.0,28.0,28.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,15.0,15.0,15.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,9.7,9.7,9.7
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,9.0,9.0,9.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,15.0,15.0,15.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.57,1.57,1.57
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.62,1.62,1.62
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.62,1.62,1.62
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,1.1,1.1,1.1
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,19.78,19.78,19.78
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.38,3.38,3.38
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,0.0,0.0,0.0
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.38,3.38,3.38
+"611c277c1b fix, NET_TCP_DELAYED_ACK off",wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,6461.0,6461.0,6461.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,3.8,3.8,3.8
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,73.7,73.7,73.7
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,95.2,95.2,95.2
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,61.0,61.0,61.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,13.8,13.8,13.8
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,10.0,10.0,10.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,61.0,61.0,61.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,47.0,47.0,47.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,20.0,20.0,20.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,19.0,19.0,19.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,47.0,47.0,47.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,0.83,0.83,0.83
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,0.97,0.97,0.97
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,0.97,0.97,0.97
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,78.0,78.0,78.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,4.41,4.41,4.41
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,2.21,2.21,2.21
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,3.2,3.2,3.2
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,2.14,2.14,2.14
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,4090.0,4090.0,4090.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,2.1,2.1,2.1
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,57.8,57.8,57.8
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,78.9,78.9,78.9
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,21.0,21.0,21.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,8.4,8.4,8.4
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,8.0,8.0,8.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,21.0,21.0,21.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,42.0,42.0,42.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,10.3,10.3,10.3
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,10.0,10.0,10.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,42.0,42.0,42.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.67,1.67,1.67
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.7,1.7,1.7
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.7,1.7,1.7
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,32.1,32.1,32.1
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,13.57,13.57,13.57
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,4.42,4.42,4.42
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,8.8,8.8,8.8
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,4.03,4.03,4.03
+7448ad1b6a TX backpressure fix +NETDEV_STATISTICS,wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,7717.0,7717.0,7717.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,cpu_idle_pct,"CPU busy, no traffic",%,3,5.43,4.2,6.3
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,3,69.5,66.9,73.3
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,3,91.7,90.5,92.4
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,3,0.0,0.0,0.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,3,27.33,25.0,29.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,3,13.77,11.0,15.7
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,3,13.67,10.0,16.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,3,27.33,25.0,29.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,3,0.0,0.0,0.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,3,47.67,37.0,61.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,3,19.8,19.3,20.3
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,3,19.0,19.0,19.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,3,47.67,37.0,61.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,3,0.8,0.75,0.84
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,3,0.96,0.94,0.97
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,3,0.96,0.94,0.98
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,3,91.23,87.7,94.2
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,3,1.76,1.17,2.46
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,3,20.0,20.0,20.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,3,36444.0,36444.0,36444.0
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,3,4.69,4.54,4.94
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,3,79.67,78.6,81.4
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,3,0.95,0.92,0.97
+a01cb092cf baseline +NETDEV_STATISTICS,wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,3,1807.0,1754.0,1847.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,cpu_idle_pct,"CPU busy, no traffic",%,3,3.13,2.6,4.1
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,3,62.17,59.3,65.4
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,3,90.07,87.4,93.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,3,0.0,0.0,0.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,3,28.0,17.0,38.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,3,10.07,8.6,10.8
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,3,9.67,8.0,11.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,3,28.0,17.0,38.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,3,0.0,0.0,0.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,3,24.0,21.0,26.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,3,10.5,9.6,11.8
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,3,10.0,9.0,12.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,3,24.0,21.0,26.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,3,50.0,50.0,50.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,3,1.54,1.48,1.65
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,3,1.68,1.64,1.7
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,3,1.68,1.64,1.7
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,3,13.7,8.1,17.7
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,3,17.26,16.46,18.39
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,3,20.0,20.0,20.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,3,36444.0,36444.0,36444.0
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,3,3.45,3.31,3.67
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,3,0.1,0.0,0.3
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,3,3.45,3.31,3.67
+a01cb092cf baseline +NETDEV_STATISTICS,wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,3,6609.33,6340.0,7026.0
+baseline,wg0,cpu_idle_pct,"CPU busy, no traffic",%,1,2.3,2.3,2.3
+baseline,wg0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,69.3,69.3,69.3
+baseline,wg0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,83.1,83.1,83.1
+baseline,wg0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,0.0,0.0,0.0
+baseline,wg0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,356.0,356.0,356.0
+baseline,wg0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,19.8,19.8,19.8
+baseline,wg0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,11.0,11.0,11.0
+baseline,wg0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,356.0,356.0,356.0
+baseline,wg0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+baseline,wg0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+baseline,wg0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+baseline,wg0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,36.0,36.0,36.0
+baseline,wg0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,18.7,18.7,18.7
+baseline,wg0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,19.0,19.0,19.0
+baseline,wg0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,36.0,36.0,36.0
+baseline,wg0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+baseline,wg0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+baseline,wg0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,0.84,0.84,0.84
+baseline,wg0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,0.93,0.93,0.93
+baseline,wg0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,0.93,0.93,0.93
+baseline,wg0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,83.9,83.9,83.9
+baseline,wg0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,3.22,3.22,3.22
+baseline,wg0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+baseline,wg0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+baseline,wg0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,4.68,4.68,4.68
+baseline,wg0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,79.7,79.7,79.7
+baseline,wg0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,0.95,0.95,0.95
+baseline,wg0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,1797.0,1797.0,1797.0
+baseline,wlan0,cpu_idle_pct,"CPU busy, no traffic",%,1,4.6,4.6,4.6
+baseline,wlan0,cpu_tcp_rx_pct,"CPU busy, during TCP PC->board",%,1,60.8,60.8,60.8
+baseline,wlan0,cpu_tcp_tx_pct,"CPU busy, during TCP board->PC",%,1,78.5,78.5,78.5
+baseline,wlan0,ping_idle_loss_pct,"Windows ping to board, no traffic",%,1,4.0,4.0,4.0
+baseline,wlan0,ping_idle_max_ms,"Windows ping to board, no traffic",ms,1,18.0,18.0,18.0
+baseline,wlan0,ping_idle_mean_ms,"Windows ping to board, no traffic",ms,1,7.5,7.5,7.5
+baseline,wlan0,ping_idle_p50_ms,"Windows ping to board, no traffic",ms,1,7.0,7.0,7.0
+baseline,wlan0,ping_idle_p99_ms,"Windows ping to board, no traffic",ms,1,18.0,18.0,18.0
+baseline,wlan0,ping_idle_recv,"Windows ping to board, no traffic",packets,1,48.0,48.0,48.0
+baseline,wlan0,ping_idle_sent,"Windows ping to board, no traffic",packets,1,50.0,50.0,50.0
+baseline,wlan0,ping_load_loss_pct,"Windows ping to board, while board sends TCP",%,1,0.0,0.0,0.0
+baseline,wlan0,ping_load_max_ms,"Windows ping to board, while board sends TCP",ms,1,51.0,51.0,51.0
+baseline,wlan0,ping_load_mean_ms,"Windows ping to board, while board sends TCP",ms,1,10.5,10.5,10.5
+baseline,wlan0,ping_load_p50_ms,"Windows ping to board, while board sends TCP",ms,1,9.0,9.0,9.0
+baseline,wlan0,ping_load_p99_ms,"Windows ping to board, while board sends TCP",ms,1,51.0,51.0,51.0
+baseline,wlan0,ping_load_recv,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+baseline,wlan0,ping_load_sent,"Windows ping to board, while board sends TCP",packets,1,50.0,50.0,50.0
+baseline,wlan0,tcp_rx_mbps,"TCP PC->board, reported by board",Mbit/s,1,1.85,1.85,1.85
+baseline,wlan0,tcp_tx_board_mbps,"TCP board->PC, reported by board",Mbit/s,1,1.61,1.61,1.61
+baseline,wlan0,tcp_tx_mbps,"TCP board->PC, received by PC",Mbit/s,1,1.62,1.62,1.62
+baseline,wlan0,udp_rx_loss_pct,"UDP PC->board, offered but not received",%,1,67.3,67.3,67.3
+baseline,wlan0,udp_rx_mbps,"UDP PC->board, reported by board",Mbit/s,1,6.53,6.53,6.53
+baseline,wlan0,udp_rx_offered_mbps,"UDP PC->board, offered by PC",Mbit/s,1,20.0,20.0,20.0
+baseline,wlan0,udp_rx_offered_pkts,"UDP PC->board, datagrams sent by PC",packets,1,36444.0,36444.0,36444.0
+baseline,wlan0,udp_tx_board_mbps,"UDP board->PC, accepted by board sendto()",Mbit/s,1,3.63,3.63,3.63
+baseline,wlan0,udp_tx_loss_pct,"UDP board->PC, lost between board and PC",%,1,0.0,0.0,0.0
+baseline,wlan0,udp_tx_mbps,"UDP board->PC, received by PC",Mbit/s,1,3.63,3.63,3.63
+baseline,wlan0,udp_tx_pkts,"UDP board->PC, datagrams received by PC",packets,1,6948.0,6948.0,6948.0

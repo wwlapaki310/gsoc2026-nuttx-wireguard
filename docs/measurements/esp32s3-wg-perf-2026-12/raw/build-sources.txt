@@ -1,0 +1,21 @@
+== esp32s3-kwg-txfix
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-t1-noack
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-t2-iob160
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-t3-both
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-t4-iob240
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-t5-iob320
+nuttx 611c277c1b fixup! drivers/net/wireguard: push back on the stack when the TX queue is full
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.
+== esp32s3-kwg-stats
+nuttx a01cb092cf Documentation: Add the system/wg command.
+apps  359a94fb1 LICENSE: Add the STROBE X25519 used by system/wg.

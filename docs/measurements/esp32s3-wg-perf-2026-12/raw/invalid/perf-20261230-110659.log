@@ -1,0 +1,625 @@
+>>> 
+
+nsh> [K
+nsh> [K
+>>> uname -a
+uname -a
+NuttX  13.1.1 a01cb092cf-dirty Dec 30 2026 00:51:30 xtensa esp32s3-devkit
+nsh> [K
+nsh> [K
+>>> ifconfig wlan0
+ifconfig wlan0
+wlan0	Link encap:Ethernet HWaddr a4:cb:8f:df:e9:54 at RUNNING mtu 1500
+	inet addr:192.168.0.152 DRaddr:192.168.0.1 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    0000ca41 00000000 00000000 373771e         
+	    IPv4     ARP      Dropped 
+	    0000c895 00000025 00000187
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00008ef2 00008c3c 000002b8 00000000 2204a12          
+	Total Errors: 000002b8
+
+nsh> [K
+nsh> [K
+>>> ifconfig wg0
+ifconfig wg0
+wg0	Link encap:UNSPEC at RUNNING mtu 1420
+	inet addr:10.10.0.2 DRaddr:0.0.0.0 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    00002ce0 00000000 00000000 ab2b44          
+	    IPv4     ARP      Dropped 
+	    00002ce0 00000000 00001368
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00002238 00002238 0000001b 00000000 6d227c           
+	Total Errors: 00000022
+
+nsh> [K
+nsh> [K
+>>> ping -c 3 10.10.0.1
+ping -c 3 10.10.0.1
+PING 10.10.0.1 56 bytes of data
+56 bytes from 10.10.0.1: icmp_seq=0 time=90.0 ms
+56 bytes from 10.10.0.1: icmp_seq=1 time=110.0 ms
+56 bytes from 10.10.0.1: icmp_seq=2 time=40.0 ms
+3 packets transmitted, 3 received, 0% packet loss, time 3000 ms
+rtt min/avg/max/mdev = 40.000/80.000/110.000/29.439 ms
+nsh> [K
+nsh> [K
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  97.5% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   1.1% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.3% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> ifconfig
+ifconfig
+wg0	Link encap:UNSPEC at RUNNING mtu 1420
+	inet addr:10.10.0.2 DRaddr:0.0.0.0 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    00002ce3 00000000 00000000 ab2c40          
+	    IPv4     ARP      Dropped 
+	    00002ce3 00000000 00001368
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    0000223b 0000223b 0000001b 00000000 6d2378           
+	Total Errors: 00000022
+
+wlan0	Link encap:Ethernet HWaddr a4:cb:8f:df:e9:54 at RUNNING mtu 1500
+	inet addr:192.168.0.152 DRaddr:192.168.0.1 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    0000ca48 00000000 00000000 3737be2         
+	    IPv4     ARP      Dropped 
+	    0000c899 00000026 00000189
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00008ef6 00008c40 000002b8 00000000 2204c3a          
+	Total Errors: 000002b8
+
+             IPv4   TCP   UDP  ICMP
+Received     f57c  3c55  b812  00d3
+Dropped      0042  0000  0000  0006
+  IPv4        VHL: 0000   Frg: 0000
+  Checksum   0000  0000  0000  0000
+  TCP         ACK: 0000   SYN: 0000
+              RST: 0000  0000
+              HDR: 0000
+  Type       0000  ----  ----  0006
+Sent         a7db  6b53  3bb5  00d3
+  Rexmit     ----  0004  ----  ----
+nsh> [K
+nsh> [K
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  97.1% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   2.7% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.1% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -c 192.168.0.216 -B 192.168.0.152 --time=20 &
+iperf -c 192.168.0.216 -B 192.168.0.152 --time=20 &
+iperf [95:100]
+nsh> [K
+nsh> [K     IP: 192.168.0.152
+
+ mode=tcp-client sip=192.168.0.152:5001,dip=192.168.0.216:5001, interval=3, time=20
+
+           Interval         Transfer         Bandwidth
+
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  22.4% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  34.1% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   1.7% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   7.5% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   0.5% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+   95    95     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -c 192.168.0.216 -B 192.168.0.152 --time=20
+   98    95     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0001872  36.8%  35.1% iperf_traffic 0x42073304 0x3fcc2910
+  104    95     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008152 0001552  19.0%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K   9.00-  12.00 sec     589824 Bytes    1.57 Mbits/sec
+
+...   12.00-  15.00 sec     622592 Bytes    1.66 Mbits/sec
+  15.00-  18.00 sec     589824 Bytes    1.57 Mbits/sec
+  18.00-  21.00 sec     638976 Bytes    1.70 Mbits/sec
+   0.00-  21.00 sec    4210688 Bytes    1.60 Mbits/sec
+iperf exit
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  96.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.2% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.1% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -c 192.168.0.216 -B 192.168.0.152 -u --len=1372 --time=20
+iperf -c 192.168.0.216 -B 192.168.0.152 -u --len=1372 --time=20
+     IP: 192.168.0.152
+
+ mode=udp-client sip=192.168.0.152:5001,dip=192.168.0.216:5001, interval=3, time=20
+
+           Interval         Transfer         Bandwidth
+
+   0.00-   3.01 sec    1275960 Bytes    3.39 Mbits/sec
+   3.01-   6.01 sec    1254008 Bytes    3.34 Mbits/sec
+   6.01-   9.01 sec    1260868 Bytes    3.36 Mbits/sec
+   9.01-  12.01 sec    1278704 Bytes    3.41 Mbits/sec
+  12.01-  15.01 sec    1267728 Bytes    3.38 Mbits/sec
+  15.01-  18.01 sec    1284192 Bytes    3.42 Mbits/sec
+  18.01-  21.01 sec    1266356 Bytes    3.38 Mbits/sec
+   0.00-  21.01 sec    8887816 Bytes    3.38 Mbits/sec
+iperf exit
+nsh> [K
+nsh> [K
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  93.4% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   2.9% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.4% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.2% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -s -B 192.168.0.152 --interval=20 &
+iperf -s -B 192.168.0.152 --interval=20 &
+iperf [110:100]
+nsh> [K
+nsh> [K     IP: 192.168.0.152
+
+ mode=tcp-server sip=192.168.0.152:5001,dip=0.0.0.0:5001, interval=20, time=0
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  29.9% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  28.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   2.4% init_main
+    6     0    10 100 RR       Kthread   - Ready              0000000000000000 0001968 0001424  72.3%  23.7% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   1.7% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  110   110     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003992 0001968  49.2%   0.0% iperf -s -B 192.168.0.152 --interval=20
+  111   110     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0002096  41.2%  15.6% iperf_traffic 0x42073304 0x3fcc2910
+  114   110     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001712  20.9%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K
+...    0.00-  20.01 sec    4026900 Bytes    1.61 Mbits/sec
+closed by the peer: 192.168.0.216:57308
+   0.00-  20.01 sec    4026900 Bytes    1.61 Mbits/sec
+iperf exit
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  93.7% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   2.2% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.0% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   1.5% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.2% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -s -u -B 192.168.0.152 --interval=20 &
+iperf -s -u -B 192.168.0.152 --interval=20 &
+iperf [120:100]
+nsh> [K
+nsh> [K     IP: 192.168.0.152
+
+ mode=udp-server sip=192.168.0.152:5001,dip=0.0.0.0:5001, interval=20, time=0
+want recv=16384
+
+... accept: 192.168.0.216:59478
+
+           Interval         Transfer         Bandwidth
+
+   0.00-  20.00 sec   36292144 Bytes   14.52 Mbits/sec
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  17.4% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  41.8% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   0.8% init_main
+    6     0    10 100 RR       Kthread   - Ready              0000000000000000 0001968 0001424  72.3%  22.1% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   0.0% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  120   120     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -s -u -B 192.168.0.152 --interval=20
+  121   120     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0001872  36.8%  15.8% iperf_traffic 0x42073304 0x3fcc2910
+  122   120     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001664  20.3%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K
+>>> iperf -a 120
+iperf -a 120
+   0.00-  20.00 sec   36292144 Bytes   14.52 Mbits/sec
+iperf exit
+
+>>> iperf -c 192.168.0.216 -B 192.168.0.152 --time=60 &
+iperf -c 192.168.0.216 -B 192.168.0.152 --time=60 &
+iperf [126:100]
+nsh> [K
+nsh> [K     IP: 192.168.0.152
+
+ mode=tcp-client sip=192.168.0.152:5001,dip=192.168.0.216:5001, interval=3, time=60
+
+           Interval         Transfer         Bandwidth
+
+
+...    0.00-   3.00 sec     491520 Bytes    1.31 Mbits/sec
+   3.00-   6.00 sec     589824 Bytes    1.57 Mbits/sec
+   6.00-   9.00 sec     606208 Bytes    1.62 Mbits/sec
+   9.00-  12.00 sec     638976 Bytes    1.70 Mbits/sec
+  12.00-  15.00 sec     622592 Bytes    1.66 Mbits/sec
+  15.00-  18.00 sec     606208 Bytes    1.62 Mbits/sec
+  18.00-  21.00 sec     606208 Bytes    1.62 Mbits/sec
+  21.00-  24.00 sec     622592 Bytes    1.66 Mbits/sec
+  24.00-  27.00 sec     606208 Bytes    1.62 Mbits/sec
+  27.00-  30.00 sec     573440 Bytes    1.53 Mbits/sec
+  30.00-  33.00 sec     622592 Bytes    1.66 Mbits/sec
+  33.00-  36.00 sec     589824 Bytes    1.57 Mbits/sec
+  36.00-  39.00 sec     589824 Bytes    1.57 Mbits/sec
+  39.00-  42.00 sec     622592 Bytes    1.66 Mbits/sec
+  42.00-  45.00 sec     573440 Bytes    1.53 Mbits/sec
+  45.00-  48.00 sec     606208 Bytes    1.62 Mbits/sec
+  48.00-  51.00 sec     606208 Bytes    1.62 Mbits/sec
+  51.00-  54.00 sec     622592 Bytes    1.66 Mbits/sec
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  16.5% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  36.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   2.9% init_main
+    6     0    10 100 RR       Kthread   - Ready              0000000000000000 0001968 0001424  72.3%   5.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   0.0% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  126   126     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -c 192.168.0.216 -B 192.168.0.152 --time=60
+  127   126     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0001872  36.8%  37.8% iperf_traffic 0x42073304 0x3fcc2910
+  130   126     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008152 0001552  19.0%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K  54.00-  57.00 sec     589824 Bytes    1.57 Mbits/sec
+
+>>> iperf -a 126
+iperf -a 126
+   0.00-  57.00 sec   11386880 Bytes    1.60 Mbits/sec
+iperf exit
+
+>>> ps
+iperf: process 126 did not stop
+Abort iperf process: 126
+ERROR: abort incomplete: 110
+nsh> [K
+nsh> [Kps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  92.6% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   2.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.8% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   3.7% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -c 10.10.0.1 -B 10.10.0.2 --time=20 &
+iperf -c 10.10.0.1 -B 10.10.0.2 --time=20 &
+iperf [137:100]
+nsh> [K
+nsh> [K     IP: 10.10.0.2
+
+ mode=tcp-client sip=10.10.0.2:5001,dip=10.10.0.1:5001, interval=3, time=20
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  96.6% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.6% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   1.9% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.5% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  137   137     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -c 10.10.0.1 -B 10.10.0.2 --time=20
+  138   137     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0001520  29.9%   0.0% iperf_traffic 0x42073304 0x3fcc2910
+nsh> [K
+nsh> [K
+... 
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  96.4% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   4.1% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.0% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  137   137     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -c 10.10.0.1 -B 10.10.0.2 --time=20
+  138   137     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0001520  29.9%   0.0% iperf_traffic 0x42073304 0x3fcc2910
+nsh> [K
+nsh> [K
+>>> iperf -a 137
+iperf -a 137
+iperf exit
+
+>>> iperf -c 10.10.0.1 -B 10.10.0.2 -u --len=1372 --time=20
+iperf: process 137 did not stop
+Abort iperf process: 137
+ERROR: abort incomplete: 110
+nsh> [K
+nsh> [Kiperf -c 10.10.0.1 -B 10.10.0.2 -u --len=1372 --time=20
+     IP: 10.10.0.2
+
+ mode=udp-client sip=10.10.0.2:5001,dip=10.10.0.1:5001, interval=3, time=20
+
+           Interval         Transfer         Bandwidth
+
+   0.00-   3.01 sec   36440320 Bytes   96.85 Mbits/sec
+   3.01-   6.01 sec   36123388 Bytes   96.33 Mbits/sec
+   6.01-   9.01 sec   35835268 Bytes   95.56 Mbits/sec
+   9.01-  12.01 sec   36524012 Bytes   97.40 Mbits/sec
+  12.01-  15.01 sec   36019116 Bytes   96.05 Mbits/sec
+  15.01-  18.01 sec   36489712 Bytes   97.31 Mbits/sec
+  18.01-  21.01 sec   35987560 Bytes   95.97 Mbits/sec
+   0.00-  21.01 sec  253419376 Bytes   96.49 Mbits/sec
+iperf exit
+nsh> [K
+nsh> [K
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  94.8% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.8% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.3% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   3.2% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -s -B 10.10.0.2 --interval=20 &
+iperf -s -B 10.10.0.2 --interval=20 &
+iperf [152:100]
+nsh> [K
+nsh> [K     IP: 10.10.0.2
+
+ mode=tcp-server sip=10.10.0.2:5001,dip=0.0.0.0:5001, interval=20, time=0
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  33.6% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  17.6% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   4.3% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   2.6% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%  38.9% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  152   152     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003992 0001968  49.2%   0.0% iperf -s -B 10.10.0.2 --interval=20
+  153   152     5 100 RR       pthread   - Ready              0000000000000000 0005080 0002240  44.0%   5.6% iperf_traffic 0x42073304 0x3fcc2a80
+  154   152     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001552  19.0%   0.0% iperf_report 0x42073810 0x3fcc2a80
+nsh> [K
+nsh> [K
+...    0.00-  20.00 sec    1865700 Bytes    0.75 Mbits/sec
+closed by the peer: 10.10.0.1:61000
+   0.00-  20.00 sec    1865700 Bytes    0.75 Mbits/sec
+iperf exit
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  92.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   1.9% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   3.8% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   4.7% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
+>>> iperf -s -u -B 10.10.0.2 --interval=20 &
+iperf -s -u -B 10.10.0.2 --interval=20 &
+iperf [157:100]
+nsh> [K
+nsh> [K     IP: 10.10.0.2
+
+ mode=udp-server sip=10.10.0.2:5001,dip=0.0.0.0:5001, interval=20, time=0
+want recv=16384
+
+... accept: 10.10.0.1:56627
+
+           Interval         Transfer         Bandwidth
+
+   0.00-  20.00 sec    5452328 Bytes    2.18 Mbits/sec
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%   0.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  40.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   0.9% init_main
+    6     0    10 100 RR       Kthread   - Ready              0000000000000000 0001968 0001424  72.3%   5.2% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%  47.2% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  157   157     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -s -u -B 10.10.0.2 --interval=20
+  158   157     5 100 RR       pthread   - Ready              0000000000000000 0005080 0001872  36.8%   2.0% iperf_traffic 0x42073304 0x3fcc2910
+  159   157     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001552  19.0%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K
+>>> iperf -a 157
+iperf -a 157
+   0.00-  20.00 sec    5452328 Bytes    2.18 Mbits/sec
+iperf exit
+
+>>> iperf -c 10.10.0.1 -B 10.10.0.2 --time=60 &
+iperf -c 10.10.0.1 -B 10.10.0.2 --time=60 &
+iperf [168:100]
+nsh> [K
+nsh> [K     IP: 10.10.0.2
+
+ mode=tcp-client sip=10.10.0.2:5001,dip=10.10.0.1:5001, interval=3, time=60
+
+           Interval         Transfer         Bandwidth
+
+
+...    0.00-   3.00 sec     344064 Bytes    0.92 Mbits/sec
+   3.00-   6.00 sec     344064 Bytes    0.92 Mbits/sec
+   6.00-   9.00 sec     360448 Bytes    0.96 Mbits/sec
+   9.00-  12.00 sec     344064 Bytes    0.92 Mbits/sec
+  12.00-  15.00 sec     344064 Bytes    0.92 Mbits/sec
+  15.00-  18.00 sec     376832 Bytes    1.00 Mbits/sec
+  18.00-  21.00 sec     360448 Bytes    0.96 Mbits/sec
+  21.00-  24.00 sec     344064 Bytes    0.92 Mbits/sec
+  24.00-  27.00 sec     360448 Bytes    0.96 Mbits/sec
+  27.00-  30.00 sec     344064 Bytes    0.92 Mbits/sec
+  30.00-  33.00 sec     360448 Bytes    0.96 Mbits/sec
+  33.00-  36.00 sec     360448 Bytes    0.96 Mbits/sec
+  36.00-  39.00 sec     360448 Bytes    0.96 Mbits/sec
+  39.00-  42.00 sec     327680 Bytes    0.87 Mbits/sec
+  42.00-  45.00 sec     360448 Bytes    0.96 Mbits/sec
+  45.00-  48.00 sec     360448 Bytes    0.96 Mbits/sec
+  48.00-  51.00 sec     360448 Bytes    0.96 Mbits/sec
+  51.00-  54.00 sec     360448 Bytes    0.96 Mbits/sec
+
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%   9.4% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%  24.2% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   2.2% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   4.4% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Ready              0000000000000000 0006080 0002000  32.8%  38.4% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+  168   168     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003976 0001968  49.4%   0.0% iperf -c 10.10.0.1 -B 10.10.0.2 --time=60
+  169   168     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0002048  40.3%  20.9% iperf_traffic 0x42073304 0x3fcc2910
+  170   168     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001568  19.2%   0.0% iperf_report 0x42073810 0x3fcc2910
+nsh> [K
+nsh> [K  54.00-  57.00 sec     344064 Bytes    0.92 Mbits/sec
+
+>>> iperf -a 168
+iperf -a 168
+   0.00-  57.00 sec    6717440 Bytes    0.94 Mbits/sec
+iperf exit
+
+>>> ifconfig
+iperf: process 168 did not stop
+Abort iperf process: 168
+ERROR: abort incomplete: 110
+nsh> [K
+nsh> [Kifconfig
+wg0	Link encap:UNSPEC at RUNNING mtu 1420
+	inet addr:10.10.0.2 DRaddr:0.0.0.0 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    00005604 00000000 00000000 143674c         
+	    IPv4     ARP      Dropped 
+	    00005604 00000000 00002886
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00031557 00031557 00000032 00000000 104589e4         
+	Total Errors: 0002d1c7
+
+wlan0	Link encap:Ethernet HWaddr a4:cb:8f:df:e9:54 at RUNNING mtu 1500
+	inet addr:192.168.0.152 DRaddr:192.168.0.1 Mask:255.255.255.0
+
+	RX: Received Fragment Errors   Bytes   
+	    0001b2ee 00000000 00000000 79c9e84         
+	    IPv4     ARP      Dropped 
+	    0001b01d 00000040 00000291
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    000113f2 0001113c 000002b8 00000000 425242e          
+	Total Errors: 000002b8
+
+             IPv4   TCP   UDP  ICMP
+Received     0621  7834  8be8  019b
+Dropped      006a  0000  0000  0006
+  IPv4        VHL: 0000   Frg: 0000
+  Checksum   0000  0000  0000  0000
+  TCP         ACK: 0000   SYN: 0000
+              RST: 0000  0000
+              HDR: 0000
+  Type       0000  ----  ----  0006
+Sent         1f29  d55f  482f  019b
+  Rexmit     ----  0008  ----  ----
+nsh> [K
+nsh> [K
+>>> free
+free
+      total       used       free    maxused    maxfree  nused  nfree name
+     268568      83000     185568     146920     184984    173      3 Umem
+nsh> [K
+nsh> [K
+>>> ps
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  97.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf690
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002208  33.4%   0.0% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   0.0% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001424  72.3%   0.0% netdev-wlan0 0x3fcb9ee0 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001584  80.8%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002000  32.8%   2.8% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004040 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K
