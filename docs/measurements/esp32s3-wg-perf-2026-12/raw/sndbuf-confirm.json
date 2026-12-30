@@ -1,0 +1,96 @@
+[
+ {
+  "nuttx": "c9028e2ec5",
+  "extra": "",
+  "runs": [
+   {
+    "mbit_s": 3.6,
+    "cpu_pct": 99.4
+   },
+   {
+    "mbit_s": 3.47,
+    "cpu_pct": 100.0
+   },
+   {
+    "mbit_s": 3.45,
+    "cpu_pct": 100.0
+   }
+  ]
+ },
+ {
+  "nuttx": "24457324fd",
+  "extra": "",
+  "runs": [
+   {
+    "mbit_s": 1.96,
+    "cpu_pct": 82.9
+   },
+   {
+    "mbit_s": 1.96,
+    "cpu_pct": 87.3
+   },
+   {
+    "mbit_s": 1.97,
+    "cpu_pct": 88.0
+   }
+  ]
+ },
+ {
+  "nuttx": "cc6d5de3c5",
+  "extra": "",
+  "runs": [
+   {
+    "mbit_s": 1.85,
+    "cpu_pct": 84.9
+   },
+   {
+    "mbit_s": 1.9,
+    "cpu_pct": 89.5
+   },
+   {
+    "mbit_s": 1.86,
+    "cpu_pct": 77.4
+   }
+  ]
+ },
+ {
+  "nuttx": "cc6d5de3c5",
+  "extra": "NET_SEND_BUFSIZE=8192",
+  "runs": [
+   {
+    "mbit_s": 2.96,
+    "cpu_pct": 100.0
+   },
+   {
+    "mbit_s": 3.03,
+    "cpu_pct": 95.9
+   },
+   {
+    "mbit_s": 2.96,
+    "cpu_pct": 96.4
+   }
+  ]
+ },
+ {
+  "nuttx": "cc6d5de3c5",
+  "extra": "NET_SEND_BUFSIZE=16384",
+  "runs": [
+   {
+    "mbit_s": null,
+    "cpu_pct": 0.7
+   },
+   {
+    "mbit_s": 3.31,
+    "cpu_pct": 100.0
+   },
+   {
+    "mbit_s": 3.26,
+    "cpu_pct": 95.6
+   },
+   {
+    "mbit_s": 3.31,
+    "cpu_pct": 97.1
+   }
+  ]
+ }
+]

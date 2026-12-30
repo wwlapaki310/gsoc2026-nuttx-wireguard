@@ -298,3 +298,75 @@ run,label,interface,counter,description,start,end,delta
 20261230-122744,"611c277c1b fix, IOB_NBUFFERS 320",wlan0,tx_timeouts,,0,0,0
 20261230-122744,"611c277c1b fix, IOB_NBUFFERS 320",wlan0,tx_bytes,,2290,61521430,61519140
 20261230-122744,"611c277c1b fix, IOB_NBUFFERS 320",wlan0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_packets,packets received,3,10779,10776
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_fragments,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_errors,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_bytes,,252,7283840,7283588
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_ipv4,,3,10779,10776
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_arp,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_dropped,received packets the stack dropped,0,4275,4275
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_queued,packets the stack handed to the driver,4,34550,34546
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_sent,packets the driver reported done (netdev_lower_txdone),4,24907,24903
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_errors,wg0: outer UDP sendto() failures; wlan0: driver TX errors,1,2,1
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_timeouts,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_bytes,,328,45848720,45848392
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",2,12,10
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_packets,packets received,55,64749,64694
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_fragments,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_errors,,0,0,0
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_bytes,,14268,70737395,70723127
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_ipv4,,16,64445,64429
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_arp,,9,25,16
+20261230-163244,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_dropped,received packets the stack dropped,30,279,249
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_packets,packets received,10782,21442,10660
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_fragments,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_errors,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_bytes,,7284092,14579920,7295828
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_ipv4,,10782,21442,10660
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_arp,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_dropped,received packets the stack dropped,4275,8291,4016
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_queued,packets the stack handed to the driver,34553,68315,33762
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_sent,packets the driver reported done (netdev_lower_txdone),24910,49538,24628
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_errors,wg0: outer UDP sendto() failures; wlan0: driver TX errors,2,2,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_timeouts,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_bytes,,45848972,90817484,44968512
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",12,16,4
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_packets,packets received,64768,129438,64670
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_fragments,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_errors,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_bytes,,70743776,141680855,70937079
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_ipv4,,64452,128859,64407
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_arp,,25,41,16
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_dropped,received packets the stack dropped,291,538,247
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_queued,packets the stack handed to the driver,48768,97578,48810
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_sent,packets the driver reported done (netdev_lower_txdone),48770,97580,48810
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_errors,wg0: outer UDP sendto() failures; wlan0: driver TX errors,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_timeouts,,0,0,0
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_bytes,,62480974,125193822,62712848
+20261230-164106,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_packets,packets received,21445,31506,10061
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_fragments,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_errors,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_bytes,,14580172,21033288,6453116
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_ipv4,,21445,31506,10061
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_arp,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,rx_dropped,received packets the stack dropped,8291,12727,4436
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_queued,packets the stack handed to the driver,68318,102586,34268
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_sent,packets the driver reported done (netdev_lower_txdone),49541,74285,24744
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_errors,wg0: outer UDP sendto() failures; wlan0: driver TX errors,2,2,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_timeouts,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,tx_bytes,,90817736,136465496,45647760
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wg0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",16,20,4
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_packets,packets received,129450,192830,63380
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_fragments,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_errors,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_bytes,,141682637,210948607,69265970
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_ipv4,,128865,191986,63121
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_arp,,41,57,16
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,rx_dropped,received packets the stack dropped,544,787,243
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_queued,packets the stack handed to the driver,97581,146773,49192
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_sent,packets the driver reported done (netdev_lower_txdone),97583,146758,49175
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_errors,wg0: outer UDP sendto() failures; wlan0: driver TX errors,0,17,17
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_timeouts,,0,0,0
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,tx_bytes,,125194332,188845336,63651004
+20261230-164928,"611c277c1b fix, NET_SEND_BUFSIZE 16384",wlan0,total_errors,"wg0: packets wg_transmit() dropped (queue full, no peer, ...)",0,17,17

@@ -1,0 +1,103 @@
+start 27679e9cea
+Previous HEAD position was 34e0663e2d tools/nxstyle: Whitelist Micro XRCE-DDS uxrCustomTransport prefix.
+Switched to branch 'master'
+34e0663e2d rates [(3.81, 97.5), (3.79, 98.2)]
+endpoint 34e0663e2d -> good
+resume
+27679e9cea attempt 1 exception SerialTimeoutException('Write timeout')
+27679e9cea attempt 2 exception SerialTimeoutException('Write timeout')
+27679e9cea -> None: Bisecting: 4727 revisions left to test after this (roughly 12 steps)
+38ad0ecbde attempt 1 exception SerialTimeoutException('Write timeout')
+38ad0ecbde attempt 2 exception SerialTimeoutException('Write timeout')
+38ad0ecbde -> None: Bisecting: 4727 revisions left to test after this (roughly 12 steps)
+5232b935e5 rates [(1.81, 75.9), (1.82, 75.4)]
+5232b935e5 -> bad: Bisecting: 3422 revisions left to test after this (roughly 12 steps)
+ec41b833e2 rates [(None, 1.2), (3.94, 98.7), (3.91, 99.5)]
+ec41b833e2 -> good: Bisecting: 1711 revisions left to test after this (roughly 11 steps)
+6a93560820 rates [(3.87, 95.8), (3.86, 100.0)]
+6a93560820 -> good: Bisecting: 855 revisions left to test after this (roughly 10 steps)
+44503a2258 rates [(1.87, 75.7), (1.67, 27.5)]
+44503a2258 -> bad: Bisecting: 427 revisions left to test after this (roughly 9 steps)
+9b7d80456b rates [(1.9, 78.5), (1.85, 71.4)]
+9b7d80456b -> bad: Bisecting: 213 revisions left to test after this (roughly 8 steps)
+ae571a4ff8 rates [(4.0, 100.0), (3.87, 97.4)]
+ae571a4ff8 -> good: Bisecting: 106 revisions left to test after this (roughly 7 steps)
+609427d386 rates [(2.02, 88.7), (2.03, 88.1)]
+609427d386 -> bad: Bisecting: 52 revisions left to test after this (roughly 6 steps)
+15a2d70245 rates [(None, 0.7), (None, 0.8), (None, 0.0), (None, 1.1)]
+15a2d70245 -> None: Bisecting: 52 revisions left to test after this (roughly 6 steps)
+62aeaae859 rates [(None, 0.7), (None, 1.5), (None, 0.9), (None, 1.1)]
+62aeaae859 -> None: Bisecting: 52 revisions left to test after this (roughly 6 steps)
+300a648ea4 rates [(1.96, 86.2), (2.02, 87.5)]
+300a648ea4 -> bad: Bisecting: 51 revisions left to test after this (roughly 6 steps)
+1a1a960112 rates [(None, 0.7), (0.01, 0.9), (0.01, 1.1)]
+1a1a960112 -> bad: Bisecting: 24 revisions left to test after this (roughly 5 steps)
+48b7eae0b4 rates [(2.23, 90.9), (2.17, 85.0)]
+48b7eae0b4 -> bad: Bisecting: 12 revisions left to test after this (roughly 4 steps)
+c9028e2ec5 rates [(2.94, 99.4), (3.59, 99.4)]
+c9028e2ec5 -> good: Bisecting: 6 revisions left to test after this (roughly 3 steps)
+8acce32bca rates [(2.05, 84.2), (2.03, 83.8)]
+8acce32bca -> bad: Bisecting: 2 revisions left to test after this (roughly 2 steps)
+44b956382d rates [(2.05, 88.2), (2.1, 90.2)]
+44b956382d -> bad: Bisecting: 1 revision left to test after this (roughly 1 step)
+24457324fd rates [(None, 0.7), (1.92, 77.0), (1.95, 88.9)]
+24457324fd -> bad: 24457324fdb17fab752ff57b7fae833e3f2c6a0d is the first bad commit
+# bad: [24457324fdb17fab752ff57b7fae833e3f2c6a0d] net/tcp: Limit the buffers of a connection by default.
+git bisect bad 24457324fdb17fab752ff57b7fae833e3f2c6a0d
+# first bad commit: [24457324fdb17fab752ff57b7fae833e3f2c6a0d] net/tcp: Limit the buffers of a connection by default.
+24457324fdb17fab752ff57b7fae833e3f2c6a0d
+Marco Casaroli Fri Nov 20 17:19:08 2026 +0100
+net/tcp: Limit the buffers of a connection by default.
+
+Since ea5d2c9ae49, tcp_datahandler() drops the received data while
+fewer than CONFIG_IOB_THROTTLE IOBs are free.  With
+CONFIG_NET_SEND_BUFSIZE and CONFIG_NET_RECV_BUFSIZE at 0 (the default),
+one connection can take all IOBs above the throttle with its write
+buffers or with its read-ahead.  Over the loopback device the write
+buffers of the sender then hold the pool, the receiver drops every
+segment, and the transfer stops; the write buffers free their IOBs only
+when the dropped data is acknowledged.  In the same way the read-ahead
+of one connection that the application does not read can take the IOBs
+of all other connections.
+
+When the options are 0, a TCP connection now uses a default limit for
+its write buffers and for its read-ahead: 1/8 of the IOBs above the
+throttle each, and at least one segment of the largest MSS.  One
+connection then cannot take the pool: the receiver of a local transfer
+finds IOBs, and other connections keep theirs.  The drop of ea5d2c9ae49
+stays for the case that many connections use the pool together.
+
+The code of the options is now always compiled in TCP: the send wait in
+psock_tcp_send(), POLLOUT, FIONSPACE and the window of
+tcp_calc_rcvsize().  SO_RCVBUF and SO_SNDBUF (with write buffers) are
+now available for TCP sockets also when the options are 0, so that an
+application can change the limit of a connection.  FIONSPACE no longer
+reports a negative space when SO_SNDBUF is set below the queued data.
+UDP is not changed: its socket options and limits still need the
+options > 0.
+
+psock_tcp_send() checked the limit only before each write buffer, and a
+write buffer takes up to four segments (tcp_max_wrb_size()): one step
+could queue almost four segments beyond the limit.  With the default
+limit, two threads that send to each other over the loopback device at
+the same time then took all IOBs with their write buffers, the received
+segments were dropped, and the transfer went on only at the
+retransmission timeouts.  A step now queues no more than the limit
+allows.
+
+Assisted-by: Claude Code:claude-opus-5-5
+Signed-off-by: Marco Casaroli <marco.casaroli@gmail.com>
+
+
+ net/Kconfig                 |  9 +++++++--
+ net/inet/inet_sockif.c      | 42 ++++++++++++++++++++++++++++++------------
+ net/procfs/net_tcp.c        |  6 +++---
+ net/tcp/tcp.h               | 34 ++++++++++++++++++++++++++++------
+ net/tcp/tcp_conn.c          | 18 ++++--------------
+ net/tcp/tcp_ioctl.c         | 13 +++++--------
+ net/tcp/tcp_recvwindow.c    |  2 --
+ net/tcp/tcp_send_buffered.c | 26 +++++++++++++-------------
+ net/tcp/tcp_wrbuffer.c      |  2 --
+ 9 files changed, 90 insertions(+), 62 deletions(-)
+
+BISECT_DONE
