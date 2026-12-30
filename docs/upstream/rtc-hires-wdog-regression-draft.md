@@ -194,6 +194,20 @@ that an application relying on the 12.7.0 behaviour will notice:
   it. The unmapped -257 leaking to user space as `errno` may be worth its
   own small report (`spiffs_map_errno()` is not applied on that path).
 
+## Upstream-ready branch (2026-12-30)
+
+Local branch `fix/rtc-hires-tick-fallback`, one commit `74ec7f8670` on
+`cc6d5de3c5`, unsigned; PR body in [pr-drafts.md](pr-drafts.md) (PR-K0).
+`checkpatch.sh` passes; stock `spresense:wifi` (+ iS110B v1.0C) builds.
+
+**The hang needs a cold boot.** After flashing (`flash_writer` reboots the
+board), both the patched branch and unpatched `cc6d5de3c5` reached NSH: the
+backup-RAM magic from the previous boot is still there, so the RTC is
+enabled without the retry watchdog. The before/after logs for the PR must
+be taken after a power cycle (USB unplugged and plugged again), which
+needs someone at the board. Images: `output/spresense-rtcfix-control/`
+(unpatched) and `output/spresense-rtcfix/` (patched).
+
 ## Before filing
 
 - The cause commit is `4a51c21afce` (#15139); cite it and Cc its author.

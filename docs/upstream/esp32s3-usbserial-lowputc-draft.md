@@ -3,7 +3,7 @@
 Found while preparing the long run of the WireGuard driver on an ESP32-S3
 DevKit (Step 4 of #23). Not specific to WireGuard. Status: **draft, not
 filed** (2026-12-30). Patch: [`patches/esp32s3-usbserial-lowputc.patch`](patches/esp32s3-usbserial-lowputc.patch),
-local branch `esp32s3/usbserial-lowputc` on `cc6d5de3c5` (unsigned; the
+branch `esp32s3/usbserial-lowputc` on `cc6d5de3c5`, pushed to the fork (unsigned; the
 owner adds `Signed-off-by` and decides `Assisted-by`).
 
 Suggested title: `arch/xtensa/esp32s3: Print low-level output on the
@@ -49,9 +49,11 @@ the WireGuard series:
 - Before: `echo info > /proc/mempool` prints nothing.
 - After: it prints the pool table (`g_iob1`, `g_wrbuffer`, ...) on the
   console, interleaved correctly with NSH.
-- Boot, Wi-Fi, NSH and the tunnel work as before; a 7-minute load cycle
-  (TCP both ways, UDP into the board) ran clean. The 12-hour run on this
-  image is in progress; update this line with its result.
+- Boot, Wi-Fi, NSH and the tunnel work as before. A 37-minute run on this
+  image (three load cycles with TCP both ways and UDP into the board, one
+  Wi-Fi drop) had no hang, no reboot and no lost USB console
+  (`docs/measurements/soak-2026-12-30/`). The planned 12-hour run was cut
+  short by the owner's decision.
 - `tools/checkpatch.sh -g HEAD~1..HEAD`: all checks pass.
 
 ## Review points

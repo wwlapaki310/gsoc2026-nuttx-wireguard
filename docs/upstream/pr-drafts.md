@@ -5,7 +5,7 @@ Ready-to-paste PR bodies, laid out exactly as the official PR template
 read at upstream `4bc1ab2fd7` on 2026-10-12): **Summary / Impact / Testing /
 PR verification Self-Check**. These are drafts: the author opens the PRs.
 
-Last updated: 2026-10-12. Branches, SHAs, CI reproduction and the rules each
+Last updated: 2026-12-30 (PR-K1 refreshed for `pr-2612b/*`, PR-K0 and PR-L added at the end; the other bodies are still the 2026-10-12 text and need the same refresh before use). Branches, SHAs, CI reproduction and the rules each
 section answers are in [submission-checklist.md](submission-checklist.md)
 §6 「公式ルールとの照合 (2026-10-12)」.
 
@@ -31,8 +31,10 @@ How to use:
 - Do not paste `.config`, keys, PSKs, Wi-Fi credentials or public endpoint
   addresses into any log (checklist §3 (b)).
 
-Order and dependencies (merge-strategy.md §2):
-PR-C → (dev@) → PR-K1 ; PR-N ; then PR-A (nuttx-apps) paired with PR-D.
+Order and dependencies (merge-strategy.md §2, owner's decision 2026-12-30:
+small independent fixes first):
+PR-K0 (RTC) and PR-L (USB console) any time ; PR-C → (dev@) → PR-K1 ; PR-N ;
+then PR-A (nuttx-apps) paired with PR-D.
 
 ---
 
@@ -168,10 +170,10 @@ Target: apache/nuttx, branch `pr-latest/nxstyle-wg` (1 commit).
 
 ## PR-K1 — `drivers/net/wireguard: Add the WireGuard device.`
 
-Target: apache/nuttx, branch `pr-latest/wireguard-driver` (6 commits on top of
-PR-C). Open it after PR-C is merged and the branch is rebased; until then, add
-`depends-on: apache/nuttx/pull/<PR-C>` so CI builds with the fix. Use the
-title of the device commit, not of the first (whitespace-only) commit.
+Target: apache/nuttx, branch `pr-2612b/wireguard-driver` (5 commits on top of
+PR-C, upstream base `cc6d5de3c5`, unsigned as of 2026-12-30). Open it after
+PR-C is merged and the branch is rebased; until then, add
+`depends-on: apache/nuttx/pull/<PR-C>` so CI builds with the fix.
 
 ```markdown
 ## Summary
@@ -179,26 +181,31 @@ title of the device commit, not of the first (whitespace-only) commit.
   * Why: NuttX has no VPN. This adds WireGuard as a virtual network device,
     wg0, so a NuttX device can join a WireGuard network with any standard
     peer (Linux kernel module, wireguard-go, boringtun, another NuttX).
+    Closes #9362.
   * What: drivers/net/wireguard/ (new), drivers/net/netdev_upperhalf.c,
-    net/netdev/netdev_ioctl.c and netdev_register.c, include/nuttx/net/
-    ioctl.h and wireguard.h (new ABI), net/Kconfig, mm/iob/Kconfig,
-    drivers/drivers_initialize.c, LICENSE, boards/sim (sim:wireguard),
-    Documentation/os/drivers/special/net/wireguard.rst.
+    net/netdev/netdev_ioctl.c, include/nuttx/net/ioctl.h and wireguard.h
+    (new ABI), net/Kconfig, drivers/drivers_initialize.c, LICENSE,
+    boards/sim (sim:wireguard), Documentation/os/drivers/special/net/
+    wireguard.rst.
   * How: wg0 is a NET_LL_TUN netdev_lowerhalf driver. It owns a kernel UDP
     socket and an RX kernel thread; outbound datagrams are queued as
     immutable buffers and sent only outside the device lock, so it works on
-    buffered UDP, unbuffered UDP and usrsock. Keys and peers are set at run
-    time through five flat, pointer-free ioctls (0x0046..0x004a); the
-    private key is write-only. Cryptography is NuttX's crypto/ (BLAKE2s,
+    buffered UDP, unbuffered UDP and usrsock. When that queue is full,
+    transmit returns -EBUSY before encrypting and the upper half retries
+    after netdev_lower_txdone(), so a fast sender is held back instead of
+    losing packets. Keys and peers are set at run time through five flat,
+    pointer-free ioctls (0x0049..0x004d); the private key is write-only.
+    The numbers carry no size on purpose: net_ioctl_arglen() returns
+    _IOC_SIZE(), and a sized number would be forwarded to a usrsock daemon
+    instead of reaching wg0. Cryptography is NuttX's crypto/ (BLAKE2s,
     ChaCha20-Poly1305, Curve25519). The protocol core (wg_noise.c:
     Noise_IKpsk2, key schedule, anti-replay, cookies) is derived from
     wireguard-lwip under BSD-3-Clause, hence ALLOW_BSD_COMPONENTS and the
     LICENSE entry.
-  * Commits: (1) whitespace-only nxstyle fixes in the two netdev files the
-    later commits touch; (2) netdev_upperhalf passes NET_LL_TUN packets to
-    ip_input() and skips the VLAN walk for non-Ethernet devices; (3) the
-    ioctl ABI; (4) the device; (5) sim:wireguard, the configuration that
-    compiles the driver in CI; (6) documentation. Each commit builds.
+  * Commits: (1) netdev_upperhalf passes NET_LL_TUN packets to ip_input()
+    and skips the VLAN walk for non-Ethernet devices; (2) the ioctl ABI;
+    (3) the device; (4) sim:wireguard, the configuration that compiles the
+    driver in CI; (5) documentation. Each commit builds.
   * Bundling (CONTRIBUTING 1.7.9): the protocol core has no use and no way
     to be tested without the device, so they are one PR. This is not a
     breaking change: everything is under CONFIG_NET_WIREGUARD (default n).
@@ -211,41 +218,66 @@ depends-on: apache/nuttx/pull/<PR-C>
 ## Impact
 
   * Is new feature added? Is existing feature changed? YES: new
-    CONFIG_NET_WIREGUARD device. Existing netdev_upperhalf behaviour changes
-    only when CONFIG_NET_WIREGUARD is set.
+    CONFIG_NET_WIREGUARD device. netdev_upperhalf changes only for
+    NET_LL_TUN lower halves.
   * Impact on user? NO for existing configurations.
-  * Impact on build? YES: new Kconfig options; IOB_NCHAINS defaults to
-    IOB_NBUFFERS when NET_WIREGUARD is enabled.
+  * Impact on build? YES: new Kconfig options under NET_WIREGUARD.
   * Impact on hardware? NO arch or board code changes (new sim config only).
-  * Impact on documentation? YES: wireguard.rst added in this PR.
+  * Impact on documentation? YES: wireguard.rst added in this PR. It also
+    states that on a usrsock board (Spresense + GS2200M) application
+    sockets go to the daemon, so only kernel-answered traffic such as ICMP
+    uses the tunnel there.
   * Impact on security? YES: adds an encrypted tunnel. The private key is
     write-only through the ioctl ABI; session keys are zeroed on down.
     Known limitation: TAI64N after a reboot on boards without reliable
     time (documented in wireguard.rst).
-  * Impact on compatibility? NO. New ioctl numbers 0x0046..0x004a do not
-    overlap existing ones (checked against <upstream SHA>).
+  * Impact on compatibility? NO. The ioctl numbers 0x0049..0x004d do not
+    overlap existing ones (checked against cc6d5de3c5; CAN took
+    0x0046..0x0048).
   * Anything else to consider or add? BUILD_PROTECTED: builds and runs on
-    rv-virt:pnsh64 (QEMU). There the configuration ioctls run on the wg
-    task's user stack, so apache/nuttx-apps#<PR-A> sets a larger default
-    wg stack for protected builds.
+    rv-virt:pnsh64 (QEMU MPU model only, not on silicon). There the
+    configuration ioctls run on the wg task's user stack, so
+    apache/nuttx-apps#<PR-A> sets a larger default wg stack for protected
+    builds.
 
 ## Testing
 
   I confirm that changes are verified on local setup and works as intended:
-  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container on Windows 11), GCC 13.3, RISC-V GCC <ver>.
-  * Target(s): sim:wireguard; rv-virt:knetnsh64 / knetnsh64_smp (BUILD_KERNEL);
-    <ESP32-S3 board:config>; <Spresense board:config>.
-  * Peer: Linux kernel WireGuard.
+  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container on Windows 11),
+    GCC 13.3; RISC-V xPack riscv-none-elf-gcc 14.3.0; Xtensa
+    xtensa-esp32s3-elf-gcc esp-12.2.0_20230208; ARM arm-none-eabi-gcc 13.2.1.
+  * Target(s): sim:wireguard; rv-virt:knetnsh64 / knetnsh64_smp
+    (BUILD_KERNEL); rv-virt:pnsh64 (BUILD_PROTECTED, QEMU);
+    esp32s3-devkit:wifi + CONFIG_NET_WIREGUARD (real Wi-Fi);
+    spresense:wifi + iS110B v1.0C (real Wi-Fi, usrsock).
+  * Peers: Linux kernel WireGuard (sim, QEMU); WireGuard for Windows
+    (hardware).
 
   Testing logs before change: not applicable (new device).
 
   Testing logs after change:
 
   ```
-  <HW LOG ESP32-S3: SHA, uname -a, ifconfig wg0, wg show, ping both ways>
-  <HW LOG Spresense: same; note the cxd56 RTC_HIRES patch used to boot>
-  sim suite (verify-sim-wg-suite.sh): <result line>
+  <HW LOG ESP32-S3: SHA, uname -a, ifconfig wg0, wg show (public lines only), ping both ways>
+  <HW LOG Spresense: same; built with apache/nuttx#<PR-K0>, without which spresense:wifi does not boot from cold>
+  sim suite (verify-sim-wg-suite.sh): PASS: complete sim suite
+  per-commit sim:wireguard build, -Werror: 8/8 PASS
   ```
+
+  Reference figures, one ESP32-S3 DevKit, one access point, one PC, three
+  runs (docs: <link to the measurement README>). They describe this set-up,
+  not WireGuard on NuttX in general:
+
+  | | wlan0 | wg0 |
+  |---|---|---|
+  | TCP board -> PC, default config | 1.65 Mbit/s | 0.95 Mbit/s |
+  | TCP board -> PC, CONFIG_NET_SEND_BUFSIZE=16384 | 2.95 Mbit/s | 1.59 Mbit/s |
+  | UDP board -> PC, received | 3.7 Mbit/s | 2.0 Mbit/s (3 % loss) |
+
+  With the default send buffer both paths are limited by the per-connection
+  TCP buffer limit of #22089 (3000 bytes with this board's IOB pool), not by
+  the tunnel. ChaCha20-Poly1305 on the board takes 370 us per 1420-byte
+  packet (about 31 Mbit/s), so crypto uses 5-7 % of the CPU at these rates.
 
 ## PR verification Self-Check
 
@@ -360,6 +392,136 @@ depends-on: apache/nuttx/pull/<PR-N>
   ```
   <HW LOG: wg genkey | wg pubkey matches wg show "public key:" (no private key in the log)>
   <HW LOG: wg setconf / wg show / ping both ways>
+  ```
+
+## PR verification Self-Check
+
+  (same five boxes as PR-C)
+```
+
+---
+
+## PR-K0 — `sched/clock: Report the tick counter until the RTC is enabled.`
+
+Target: apache/nuttx, branch `fix/rtc-hires-tick-fallback` (1 commit,
+`74ec7f8670` on `cc6d5de3c5`, unsigned). Independent of WireGuard. Issue
+text and evidence: [rtc-hires-wdog-regression-draft.md](rtc-hires-wdog-regression-draft.md).
+
+```markdown
+## Summary
+
+  * Why: since 4a51c21afce (#15139) the kernel's clock_systime_ticks() is
+    derived from clock_systime_timespec(). With CONFIG_RTC_HIRES that
+    returns 0 until the RTC is enabled, so before then no timer expires.
+    cxd56 with CONFIG_CXD56_RTC_LATEINIT enables the RTC from a watchdog
+    that retries every 200 ms until the 32 kHz clock is stable; that
+    watchdog never expires, and spresense:wifi hangs before NSH after a
+    cold boot on nuttx-13.0.1 and on master. It boots on nuttx-12.7.0.
+  * What: sched/clock/clock_systime_timespec.c only.
+  * How: while the RTC is not enabled, report the scheduler tick counter
+    instead of 0. cxd56_rtc_initialize() already computes its offset as if
+    the uptime before the RTC were available this way.
+  * Open point for review: when the RTC becomes enabled, system time
+    switches from the tick clock to the RTC and can step back once (0.7 s
+    in our run). Unpatched, the same switch is a step forward from 0.
+    Whether cxd56_rtc_initialize() should keep time continuous is a
+    question for the RTC maintainers.
+  * <optional> AI disclosure paragraph.
+
+## Impact
+
+  * Is new feature added? Is existing feature changed? Changed: the
+    system time before the RTC is enabled, only with CONFIG_RTC_HIRES.
+  * Impact on user? YES for RTC_HIRES boards that enable the RTC late:
+    they boot again. NO for others.
+  * Impact on build? NO.
+  * Impact on hardware? Affects RTC_HIRES boards (cxd56).
+  * Impact on documentation? NO.
+  * Impact on security? NO.
+  * Impact on compatibility? See the open point above.
+
+## Testing
+
+  * Build Host: Linux x86_64 container (Ubuntu 24.04), arm-none-eabi-gcc 13.2.1.
+  * Target: spresense:wifi with CONFIG_WIFI_BOARD_IS110B_HARDWARE_VERSION_10C
+    (the default 10A does not match this add-on board).
+
+  Testing logs before change (cold boot, power cycled):
+
+  ```
+  <HW LOG: unpatched cc6d5de3c5, RTC check log stops after retry=0, no NSH>
+  ```
+
+  Testing logs after change (cold boot, power cycled):
+
+  ```
+  <HW LOG: 74ec7f8670, retries every 200 ms, RTC enabled, NSH>
+  ```
+
+  A warm reset (for example the reboot after flash_writer) does not
+  reproduce the hang: the backup-RAM magic is already written and the RTC
+  is enabled without the retry. On 2026-12-30 both images booted after
+  flashing, so the logs above must come from a power cycle.
+
+## PR verification Self-Check
+
+  (same five boxes as PR-C)
+```
+
+---
+
+## PR-L — `arch/xtensa/esp32s3: Print low-level output on the USB-Serial/JTAG console.`
+
+Target: apache/nuttx, branch `esp32s3/usbserial-lowputc` (1 commit,
+`b56a07c6f2` on `cc6d5de3c5`, unsigned). Independent of WireGuard. Notes:
+[esp32s3-usbserial-lowputc-draft.md](esp32s3-usbserial-lowputc-draft.md).
+
+```markdown
+## Summary
+
+  * Why: with CONFIG_ESP32S3_USBSERIAL as the console, CONSOLE_UART is not
+    defined and xtensa_lowputc() did nothing. up_putc(), and with it the
+    default syslog channel and assertion and panic output, printed nothing:
+    a board that crashed was silent.
+  * What: arch/xtensa/src/esp32s3/esp32s3_lowputc.c only.
+  * How: send the character through esp32s3_usbserial_write() in that
+    case, as esp_lowputc.c does for the RISC-V Espressif chips.
+  * <optional> AI disclosure paragraph.
+
+## Impact
+
+  * Is new feature added? Is existing feature changed? Changed: low-level
+    output now appears on a USB-Serial/JTAG console.
+  * Impact on user? YES: syslog and crash output become visible.
+  * Impact on build? NO.
+  * Impact on hardware? ESP32-S3 with ESP32S3_USBSERIAL only.
+  * Impact on documentation? NO.
+  * Impact on security? NO.
+  * Impact on compatibility? esp32s3_usbserial_write() waits for room in
+    the endpoint, as the RISC-V version does: with no host reading the
+    port, low-level output can block once the FIFO is full.
+
+## Testing
+
+  * Build Host: Linux x86_64 container (Ubuntu 24.04), xtensa-esp32s3-elf-gcc
+    esp-12.2.0_20230208.
+  * Target: esp32s3-devkit:wifi with ESP32S3_USBSERIAL=y and UART0 console
+    off (the DevKit's native USB port).
+
+  Testing logs before change:
+
+  ```
+  nsh> echo info > /proc/mempool
+  nsh>
+  ```
+
+  Testing logs after change:
+
+  ```
+  nsh> echo info > /proc/mempool
+                     total    bsize    nused    nfree  nwaiter maxalloc throttle
+        g_iob1:      42400      424        0      100        0        0       60
+  ...
   ```
 
 ## PR verification Self-Check

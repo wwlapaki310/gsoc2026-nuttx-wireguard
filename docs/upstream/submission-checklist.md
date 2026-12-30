@@ -718,3 +718,39 @@ upstream の `rv-virt:pnsh64` も** `libs/libc/signal/sig_longjmp.c` の `setjmp
 - 実機(G5)。署名後の SHA で ESP32-S3 と Spresense を取り直す
 - macOS、公式 CI イメージ、xtensa など他アーキテクチャのビルド
 - fork への push(`pr-2612/*`)
+
+## 8. 2026-12-30: TX の修正を入れた候補(`pr-2612b/*`)と、小さい PR 2 本
+
+### 8.1 何を変えたか
+
+- **TX のバックプレッシャー修正**(`perf/wg-tx-backpressure` の `7448ad1b6a` + `611c277c1b`)を、ドライバを足すコミットにまとめた。送信の列が一杯なら、暗号化の前に `-EBUSY` を返す。上位層はパケットを持ったまま待ち、`netdev_lower_txdone()` の後に送り直す。コミットメッセージにも 1 文足した。§7.2 の表の「TX quota の廃止」の行にある「`-EBUSY` を返すことはない」は、ここで変わった
+- ドライバの文書(`wireguard.rst`)に、usrsock のボード(Spresense + GS2200M)ではアプリのソケットがデーモンに渡り、wg0 を通るのはカーネル自身が返すもの(ICMP など)だけ、という制約を 1 段落足した
+- コードの木は、ESP32-S3 で測った `perf/wg-tx-backpressure` と**同じ**(文書の 8 行だけ違う)
+- `pr-2612/*` はそのまま残した。新しいブランチは `pr-2612b/*`。fork に push 済み、**未署名**
+
+| PR | ブランチ | コミット |
+|---|---|---|
+| PR-C | `pr-2612b/crypto-chachapoly` | `17fde2c5f3` / `ce01673bdc`(`pr-2612` と同じ) |
+| PR-K1 | `pr-2612b/wireguard-driver` | `bf60aa3bbf` / `a3fcf75c82` / `e7402c3265` driver / `b056a1d55e` sim / `b40e53d722` Documentation |
+| PR-D | `pr-2612b/doc-system-wg` | `32282699ad` |
+| PR-A | apps `pr-2612/system-wg` | `ad2e9fb85` / `359a94fb1`(変更なし) |
+| PR-K0 | `fix/rtc-hires-tick-fallback` | `74ec7f8670`(#9 の修正。`cc6d5de3c5` の上) |
+| PR-L | `esp32s3/usbserial-lowputc` | `b56a07c6f2`(ESP32-S3 の USB コンソール。`cc6d5de3c5` の上) |
+
+### 8.2 検査結果
+
+| 項目 | 結果 |
+|---|---|
+| `verify-pr-series.sh`(PR-C 2、PR-K1 5、PR-D 1、PR-A 2、PR-K0 1) | **全 PASS**(署名は未要求)。PR-A は PR-N の nxstyle(`/opt/tools-nx`)で検査 |
+| コミットごとのビルド(sim:wireguard、`-Wno-cpp -Werror`、apps は upstream `ef381fa27`) | **8/8 PASS**。文書の段落を足す前の SHA で実施(コードは同じ) |
+| sim 一式 `verify-sim-wg-suite.sh`(文書の段落を足す前の先端 `32de7ce94d` + apps `359a94fb1`) | **PASS: complete sim suite** |
+| PR-K0: checkpatch、stock `spresense:wifi`(iS110B v1.0C)のビルド | PASS。実機では**書き込み後の再起動では差が出ない**(修正なしでも起動する)。冷えた起動(電源の抜き差し)での前後のログは**まだ**。人手が要る |
+| PR-L: checkpatch / nxstyle、ESP32-S3 実機 | PASS。`/proc/mempool` の表が出る。37 分の連続運転で USB 切れ 0 回 |
+| RISC-V の KERNEL / PROTECTED、CMake | **やり直していない**(§7.3 は `pr-2612`。違いはドライバの TX 経路の 29 行)。出す前にやり直す |
+
+### 8.3 まだやっていないこと
+
+- 署名(`Signed-off-by:`、`Assisted-by:`)と、その後の G5(ESP32-S3 と Spresense の実機ログ)
+- PR-K0 の冷えた起動での前後のログ
+- `pr-2612b` での RISC-V の KERNEL / PROTECTED、CMake の再試験
+- PR-C / PR-N / PR-D / PR-A の本文(`pr-drafts.md`)を、10/12 の内容から新しいものに直すこと
