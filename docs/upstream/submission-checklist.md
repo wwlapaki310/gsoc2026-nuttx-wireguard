@@ -36,7 +36,8 @@ git -C nuttx-apps fetch origin 'refs/heads/pr-latest/*:refs/heads/pr-latest/*' '
 git -C nuttx fetch upstream && git -C nuttx-apps fetch upstream
 ```
 
-- **Windows で Docker にソースを渡すとき**は、改行を LF のままにする。`core.autocrlf=true` のまま取り出すと、ビルドが `bash` で止まる。作業用のツリーを `git worktree add` で作ったら、`git -c core.autocrlf=false -c core.eol=lf checkout-index -a -f` で取り出し直す
+- **Windows で Docker にソースを渡すとき**は、改行を LF のままにする。`core.autocrlf=true` のまま取り出すと、ビルドが `bash
+` で止まる。作業用のツリーを `git worktree add` で作ったら、`git -c core.autocrlf=false -c core.eol=lf checkout-index -a -f` で取り出し直す
 - **鍵**(`%USERPROFILE%\stackchan-wg\`)、**Wi-Fi の情報**、**デモ用のファームウェア**(`%USERPROFILE%\stackchan-build\`)はリポジトリに入っていない。新しい PC では、`scripts/stackchan/wg_setup.py` を初めて動かしたときに鍵が新しく作られる。その場合は、ボード側の設定もやり直す
 - Docker のイメージは、管理用リポジトリの `Dockerfile` から作る(`README.md` の手順)。ESP32-S3 の PROTECTED 版用のブートローダーを作るには、ESP-IDF の Python の部品(`tools/requirements/requirements.core.txt`)と `IDF_COMPONENT_MANAGER=0` が要る
 
@@ -746,11 +747,15 @@ upstream の `rv-virt:pnsh64` も** `libs/libc/signal/sig_longjmp.c` の `setjmp
 | sim 一式 `verify-sim-wg-suite.sh`(文書の段落を足す前の先端 `32de7ce94d` + apps `359a94fb1`) | **PASS: complete sim suite** |
 | PR-K0: checkpatch、stock `spresense:wifi`(iS110B v1.0C)のビルド | PASS。実機では**書き込み後の再起動では差が出ない**(修正なしでも起動する)。冷えた起動(電源の抜き差し)での前後のログは**まだ**。人手が要る |
 | PR-L: checkpatch / nxstyle、ESP32-S3 実機 | PASS。`/proc/mempool` の表が出る。37 分の連続運転で USB 切れ 0 回 |
-| RISC-V の KERNEL / PROTECTED、CMake | **やり直していない**(§7.3 は `pr-2612`。違いはドライバの TX 経路の 29 行)。出す前にやり直す |
+| RISC-V の KERNEL / PROTECTED(xPack `riscv-none-elf-gcc` 14.3.0、nuttx `32282699ad` + apps `359a94fb1`) | **全 PASS**:rv-virt:knetnsh64 と knetnsh64_smp(4 CPU)のビルドと Linux の WireGuard との双方向の試験、rv-virt:pnsh64 のビルドと試験 5/5 |
+| CMake/Ninja(`build-cmake-wg.sh sim:nsh`、同じ木) | **PASS** |
+| 文書(`32282699ad`、python 3.10、`pipenv sync && pipenv run make html`、upstream の `doc.yml` と同じ手順) | **build succeeded**(`-W` で警告 0) |
+| PR-C の修正前後(`verify-prc-before-after.sh`、sim:nsh + CRYPTO + ALGTEST、`-Werror`) | 修正後 `crypto test OK`。KAT はそのまま `chachapoly.c` だけ `cc6d5de3c5` に戻すと `Failed chacha20poly1305 encrypt #1` / `crypto test failed` |
+| PR-N の前後(apps `ef381fa27..359a94fb1` に checkpatch) | `cc6d5de3c5` の tools では `wg_x25519.c/.h` に nxstyle の指摘 448 件、`ad33cca335` の tools では 0 件(残るのは未署名の `Missing Signed-off-by` だけ) |
+
+RISC-V の容器(`wgk:2612-rv`)には `curl` と `unzip` が無く、rv-virt が使う openamp(libmetal / open-amp `v2025.10.0`)の取得で落ちる。ホストで zip を取って `/opt/dlcache/` に置き、それを返すだけの `curl` と、python の `zipfile` で展開する `unzip` を `/usr/local/bin/` に置いて回した。コードには関係しない。
 
 ### 8.3 まだやっていないこと
 
 - 署名(`Signed-off-by:`、`Assisted-by:`)と、その後の G5(ESP32-S3 と Spresense の実機ログ)
 - PR-K0 の冷えた起動での前後のログ
-- `pr-2612b` での RISC-V の KERNEL / PROTECTED、CMake の再試験
-- PR-C / PR-N / PR-D / PR-A の本文(`pr-drafts.md`)を、10/12 の内容から新しいものに直すこと

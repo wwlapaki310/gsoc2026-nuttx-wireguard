@@ -5,7 +5,7 @@ Ready-to-paste PR bodies, laid out exactly as the official PR template
 read at upstream `4bc1ab2fd7` on 2026-10-12): **Summary / Impact / Testing /
 PR verification Self-Check**. These are drafts: the author opens the PRs.
 
-Last updated: 2026-12-30 (PR-K1 refreshed for `pr-2612b/*`, PR-K0 and PR-L added at the end; the other bodies are still the 2026-10-12 text and need the same refresh before use). Branches, SHAs, CI reproduction and the rules each
+Last updated: 2026-12-30 (all bodies refreshed for `pr-2612b/*`: Testing of PR-C and PR-N rerun on base `cc6d5de3c5`; PR-K0 and PR-L added at the end). Branches, SHAs, CI reproduction and the rules each
 section answers are in [submission-checklist.md](submission-checklist.md)
 §6 「公式ルールとの照合 (2026-10-12)」.
 
@@ -14,7 +14,7 @@ How to use:
 - Every `<...>` is a placeholder the author fills in. `<HW LOG>` blocks are
   required (CONTRIBUTING 1.3 / 1.7.2 / 1.9: build **and runtime logs on at
   least one real hardware target**; sim/QEMU do not count). No hardware log
-  has been taken on the 2026-10-12 SHAs yet.
+  has been taken on the signed SHAs yet (none are signed as of 2026-12-30).
 - The PR title is the first commit's topic (CONTRIBUTING 2.2). Keep the
   `area: Capitalised context.` form.
 - Dependencies are declared with **line-anchored `depends-on:` lines outside
@@ -40,7 +40,7 @@ then PR-A (nuttx-apps) paired with PR-D.
 
 ## PR-C — `crypto/chachapoly: Place the 64-bit nonce in the last eight bytes.`
 
-Target: apache/nuttx, branch `pr-latest/crypto-chachapoly` (2 commits).
+Target: apache/nuttx, branch `pr-2612b/crypto-chachapoly` (2 commits, `17fde2c5f3` / `ce01673bdc` on `cc6d5de3c5`).
 
 ```markdown
 ## Summary
@@ -85,20 +85,22 @@ Target: apache/nuttx, branch `pr-latest/crypto-chachapoly` (2 commits).
 ## Testing
 
   I confirm that changes are verified on local setup and works as intended:
-  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container on Windows 11), GCC 13.3.
-  * Target(s): sim:nsh + CONFIG_CRYPTO + CONFIG_CRYPTO_ALGTEST; <HW board:config>.
+  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container on Windows 11), GCC 13.3.0.
+  * Target(s): sim:nsh + CONFIG_CRYPTO + CONFIG_CRYPTO_ALGTEST (+ crypto
+    debug output), built with -Wno-cpp -Werror; <HW board:config>.
 
-  Testing logs before change (testmngr vectors on the old chachapoly.c, sim):
+  Testing logs before change (the new vectors with the chachapoly.c of the
+  base commit cc6d5de3c5, sim):
 
   ```
   test_chacha20poly1305: ERROR: Failed chacha20poly1305 encrypt #1
-  crypto test failed
+  up_cryptoinitialize: ERROR: crypto test failed
   ```
 
-  Testing logs after change:
+  Testing logs after change (ce01673bdc):
 
   ```
-  sim: up_cryptoinitialize: crypto test OK
+  up_cryptoinitialize: crypto test OK
   <HW LOG: board, NuttX SHA, boot log with "crypto test OK">
   ```
 
@@ -115,7 +117,7 @@ Target: apache/nuttx, branch `pr-latest/crypto-chachapoly` (2 commits).
 
 ## PR-N — `tools/nxstyle: Skip the vendored X25519 in system/wg.`
 
-Target: apache/nuttx, branch `pr-latest/nxstyle-wg` (1 commit).
+Target: apache/nuttx, branch `pr-2612/nxstyle-wg` (1 commit, `ad33cca335`).
 
 ```markdown
 ## Summary
@@ -145,20 +147,25 @@ Target: apache/nuttx, branch `pr-latest/nxstyle-wg` (1 commit).
 ## Testing
 
   I confirm that changes are verified on local setup and works as intended:
-  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container), GCC 13.3.
-  * Target(s): none (host tool).
+  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container), GCC 13.3.0.
+  * Target(s): none (host tool). Checked with tools/checkpatch.sh of
+    cc6d5de3c5 with and without this commit, on the apps branch of
+    apache/nuttx-apps#<PR-A> (ef381fa27..359a94fb1).
 
-  Testing logs before change (nuttx master checkpatch on the apps PR):
-
-  ```
-  /opt/apps/system/wg/wg_x25519.c:105:2: error: Left bracket not on separate line
-  ...
-  ```
-
-  Testing logs after change:
+  Testing logs before change (checkpatch.sh -c -u -m -g ef381fa27..359a94fb1
+  in the apps tree, tools of cc6d5de3c5):
 
   ```
-  checkpatch.sh -c -u -m -g on the apps PR: no file errors
+  system/wg/wg_x25519.c:71:50: error: Left bracket not on separate line
+  system/wg/wg_x25519.c:71:62: error: Right bracket not on separate line
+  ...  (448 errors, all in wg_x25519.c and wg_x25519.h)
+  ```
+
+  Testing logs after change (same command, tools of ad33cca335):
+
+  ```
+  no nxstyle errors (the unsigned test branch still reports only
+  "Missing Signed-off-by")
   ```
 
 ## PR verification Self-Check
@@ -288,7 +295,7 @@ depends-on: apache/nuttx/pull/<PR-C>
 
 ## PR-D — `Documentation: Add the system/wg command.`
 
-Target: apache/nuttx, branch `pr-latest/doc-system-wg` (1 commit on top of
+Target: apache/nuttx, branch `pr-2612b/doc-system-wg` (1 commit, `32282699ad`, on top of
 PR-K1). CONTRIBUTING 1.8: documentation for nuttx-apps code goes in a separate
 nuttx PR. Open it together with PR-A and link the two. A Documentation-only PR
 runs only the docs job (`doc.yml`; `build.yml` and `check.yml` ignore
@@ -317,7 +324,8 @@ after PR-K1 is merged and the branch is rebased.
 ## Testing
 
   * Build Host(s): Linux x86_64, python 3.10, pipenv sync (Documentation/Pipfile.lock).
-  * `make html` (SPHINXOPTS includes -W): <result line>
+  * `pipenv sync && pipenv run make html` (SPHINXOPTS includes -W), as in
+    doc.yml, on 32282699ad: build succeeded (rerun on the rebased branch).
 
 ## PR verification Self-Check
 
@@ -328,7 +336,7 @@ after PR-K1 is merged and the branch is rebased.
 
 ## PR-A — `system/wg: Add a WireGuard configuration command.`
 
-Target: apache/nuttx-apps, branch `pr-latest/system-wg` (2 commits). Its check
+Target: apache/nuttx-apps, branch `pr-2612/system-wg` (2 commits, `ad2e9fb85` / `359a94fb1` on `ef381fa27`). Its check
 job uses the nxstyle of nuttx master, so PR-N must be merged first. Its build
 job applies the `depends-on:` PRs.
 
@@ -375,10 +383,14 @@ depends-on: apache/nuttx/pull/<PR-N>
 ## Testing
 
   I confirm that changes are verified on local setup and works as intended:
-  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container), GCC 13.3.
-  * Target(s): sim:wireguard; rv-virt:knetnsh64 (wg as a separate ELF);
-    rv-virt:pnsh64 (BUILD_PROTECTED, QEMU);
-    <ESP32-S3 board:config>; <Spresense board:config>.
+  * Build Host(s): Linux x86_64 (Ubuntu 24.04 container), GCC 13.3.0;
+    RISC-V xPack riscv-none-elf-gcc 14.3.0; Xtensa xtensa-esp32s3-elf-gcc
+    esp-12.2.0_20230208; ARM arm-none-eabi-gcc 13.2.1.
+  * Target(s): sim:wireguard (each commit with -Wno-cpp -Werror, and the
+    sim test suite against Linux kernel WireGuard); rv-virt:knetnsh64 (wg as
+    a separate ELF); rv-virt:pnsh64 (BUILD_PROTECTED, QEMU);
+    esp32s3-devkit:wifi and spresense:wifi + iS110B v1.0C, both with
+    CONFIG_NET_WIREGUARD and CONFIG_SYSTEM_WG, peer WireGuard for Windows.
   * BUILD_PROTECTED: a system call runs on the caller's user stack, so the
     wg stack must also hold the driver's ioctl path (an X25519 scalar
     multiplication when a private key or a peer is set) and the trap and
