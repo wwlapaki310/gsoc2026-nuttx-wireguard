@@ -204,9 +204,13 @@ Local branch `fix/rtc-hires-tick-fallback`, one commit `74ec7f8670` on
 board), both the patched branch and unpatched `cc6d5de3c5` reached NSH: the
 backup-RAM magic from the previous boot is still there, so the RTC is
 enabled without the retry watchdog. The before/after logs for the PR must
-be taken after a power cycle (USB unplugged and plugged again), which
-needs someone at the board. Images: `output/spresense-rtcfix-control/`
-(unpatched) and `output/spresense-rtcfix/` (patched).
+be taken after a power cycle (USB unplugged and plugged again).
+Images: `output/spresense-rtcfix-control/` (unpatched) and
+`output/spresense-rtcfix/` (patched).
+
+**Cold boot, 2026-12-30:** unpatched `cc6d5de3c5` stops after the
+`cxd56_farapiinitialize` lines and never reaches NSH; `74ec7f8670` boots to
+NSH. Logs: [evidence/rtc-coldboot-2026-12-30](evidence/rtc-coldboot-2026-12-30/README.md).
 
 ## Before filing
 

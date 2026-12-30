@@ -745,7 +745,7 @@ upstream の `rv-virt:pnsh64` も** `libs/libc/signal/sig_longjmp.c` の `setjmp
 | `verify-pr-series.sh`(PR-C 2、PR-K1 5、PR-D 1、PR-A 2、PR-K0 1) | **全 PASS**(署名は未要求)。PR-A は PR-N の nxstyle(`/opt/tools-nx`)で検査 |
 | コミットごとのビルド(sim:wireguard、`-Wno-cpp -Werror`、apps は upstream `ef381fa27`) | **8/8 PASS**。文書の段落を足す前の SHA で実施(コードは同じ) |
 | sim 一式 `verify-sim-wg-suite.sh`(文書の段落を足す前の先端 `32de7ce94d` + apps `359a94fb1`) | **PASS: complete sim suite** |
-| PR-K0: checkpatch、stock `spresense:wifi`(iS110B v1.0C)のビルド | PASS。実機では**書き込み後の再起動では差が出ない**(修正なしでも起動する)。冷えた起動(電源の抜き差し)での前後のログは**まだ**。人手が要る |
+| PR-K0: checkpatch、stock `spresense:wifi`(iS110B v1.0C)のビルド | PASS。実機では**書き込み後の再起動では差が出ない**(修正なしでも起動する)。冷えた起動(USB の抜き差し)では**修正なしは起動が止まり、修正ありは NSH まで起動**(2026-12-30、[evidence/rtc-coldboot-2026-12-30](evidence/rtc-coldboot-2026-12-30/README.md)) |
 | PR-L: checkpatch / nxstyle、ESP32-S3 実機 | PASS。`/proc/mempool` の表が出る。37 分の連続運転で USB 切れ 0 回 |
 | RISC-V の KERNEL / PROTECTED(xPack `riscv-none-elf-gcc` 14.3.0、nuttx `32282699ad` + apps `359a94fb1`) | **全 PASS**:rv-virt:knetnsh64 と knetnsh64_smp(4 CPU)のビルドと Linux の WireGuard との双方向の試験、rv-virt:pnsh64 のビルドと試験 5/5 |
 | CMake/Ninja(`build-cmake-wg.sh sim:nsh`、同じ木) | **PASS** |
@@ -758,4 +758,3 @@ RISC-V の容器(`wgk:2612-rv`)には `curl` と `unzip` が無く、rv-virt が
 ### 8.3 まだやっていないこと
 
 - 署名(`Signed-off-by:`、`Assisted-by:`)と、その後の G5(ESP32-S3 と Spresense の実機ログ)
-- PR-K0 の冷えた起動での前後のログ

@@ -460,20 +460,29 @@ text and evidence: [rtc-hires-wdog-regression-draft.md](rtc-hires-wdog-regressio
 
   Testing logs before change (cold boot, power cycled):
 
+  Unpatched cc6d5de3c5; the boot stops here, and NSH does not answer a
+  newline sent 25 s later:
+
   ```
-  <HW LOG: unpatched cc6d5de3c5, RTC check log stops after retry=0, no NSH>
+  cxd56_farapiinitialize: Mismatched version: loader(20585) != Self(20596)
+  cxd56_farapiinitialize: Please update loader and gnssfw firmwares!!
   ```
 
   Testing logs after change (cold boot, power cycled):
 
   ```
-  <HW LOG: 74ec7f8670, retries every 200 ms, RTC enabled, NSH>
+  cxd56_farapiinitialize: Mismatched version: loader(20585) != Self(20596)
+  cxd56_farapiinitialize: Please update loader and gnssfw firmwares!!
+
+  NuttShell (NSH) NuttX-13.1.1
+  nsh>
   ```
 
   A warm reset (for example the reboot after flash_writer) does not
   reproduce the hang: the backup-RAM magic is already written and the RTC
-  is enabled without the retry. On 2026-12-30 both images booted after
-  flashing, so the logs above must come from a power cycle.
+  is enabled without the retry. Both images boot after flashing; the logs
+  above were taken after pulling the USB cable (the board's only power).
+  The farapi lines are the usual warning about an old loader.
 
 ## PR verification Self-Check
 
