@@ -17,6 +17,8 @@ They are not a benchmark of WireGuard on NuttX in general.
 | `ping-samples.csv` | Every individual ping round-trip time (50 per test). |
 | `netdev-counters.csv` | `ifconfig` counters for `wlan0` and `wg0` at the start and end of each run, and the difference. Only for builds with `CONFIG_NETDEV_STATISTICS`. |
 | `heap-vs-iob.csv` | Heap left on the board for each `CONFIG_IOB_NBUFFERS` value. |
+| `crypto-bench.csv` | On-target timing of the driver's crypto primitives (`wgbench`), two runs. |
+| `stack-version-tcp.csv` | `wlan0` TCP board → PC with no WireGuard at all, nuttx-13.0.1 against the master the series is based on. |
 | `raw/*.json` | The script's record of each run: build label, every parsed number, the ping samples and the `ifconfig` output. |
 | `raw/*.log` | The board console of each run. Keys and Wi-Fi credentials are filtered out. Only tunnel addresses appear. |
 | `raw/build-sources.txt` | nuttx and nuttx-apps commits of each image. |
@@ -96,6 +98,41 @@ Each buffer costs about 424 B of heap (`IOB_BUFSIZE` 400 + header).
 1. **The tunnel roughly halves throughput** on this board: TCP 1.65 → 0.95 Mbit/s, UDP 3.7 → 2.0 Mbit/s. The CPU is near its limit, and crypto runs in software (NuttX `crypto/` ChaCha20-Poly1305, no accelerator).
 2. **UDP through `wg0` lost 80 % before the fix, 3 % after.** `wg_transmit()` dropped packets when its 4-entry TX queue was full and still reported success, so the stack kept handing it more. The driver's error counter in `netdev-counters.csv` (7709 drops in 20 s) matches the missing datagrams (about 7300). The fix returns `-EBUSY` *before* encrypting, so no nonce is spent. The upper half requeues the packet and stops, and the driver calls `netdev_lower_txdone()` when a slot frees. It is on the local branch `perf/wg-tx-backpressure` and not yet part of the submitted series. TCP was unaffected because its congestion control backs off on loss.
 3. **TCP is limited by the IOB pool, not by WireGuard.** Even `wlan0` alone reaches only 1.65 Mbit/s with 100 buffers. With more buffers both paths improve about equally: `wlan0` 1.65 → 2.88 Mbit/s, `wg0` 0.95 → 1.46 Mbit/s. Delayed ACK made no difference. The price is heap (about 102 KB more at 320) and latency under load (ping p50 19 → 55 ms on `wg0`, because more data queues ahead of the ping).
+
+## Crypto cost (`wgbench`)
+
+`scripts/kernel/wgbench` is a small FLAT-only app that times the kernel functions the driver calls, on the board, with the network idle. It is built into the image with `BENCH=1 build-esp32s3-kwg-perf.sh`. Two runs agree to within 1 %:
+
+| Primitive | Size | Time per call | Rate |
+|---|---|---|---|
+| ChaCha20-Poly1305 encrypt | 64 B | 33 µs | 15 Mbit/s |
+| | 512 B | 142 µs | 29 Mbit/s |
+| | 1420 B | 370 µs | 31 Mbit/s |
+| ChaCha20-Poly1305 decrypt | 1420 B | 371 µs | 31 Mbit/s |
+| BLAKE2s | 64 B / 1420 B | 14 µs / 251 µs | 36 / 45 Mbit/s |
+| X25519, one scalar multiplication | — | 14.2 ms | — |
+
+At the 1–2 Mbit/s `wg0` actually carries, the AEAD takes about 5–7 % of the CPU. **Software crypto is not what limits the tunnel on this board.** The talk's guess that crypto would be the next bottleneck is not supported. A handshake needs a few scalar multiplications per side, so X25519 costs tens of milliseconds per handshake, once every two minutes.
+
+## The NuttX version matters more than WireGuard
+
+The same `wlan0` TCP test, with no WireGuard in the image, on the two NuttX versions (`stack-version-tcp.csv`). The images were flashed alternately, two runs per flash:
+
+| NuttX | TCP board → PC | CPU busy |
+|---|---|---|
+| nuttx-13.0.1 (`cec617dfbc`) | 3.54, 3.56, 3.72, 3.25 Mbit/s | 97–100 % |
+| master `cc6d5de3c5` (base of the submitted series) | 1.97, 1.84, 1.83 Mbit/s | 75–87 % |
+
+On master the board sends about half as much while its CPU is *less* busy, so it is waiting on something rather than computing. This is an upstream change between the 13.0.1 branch point and `cc6d5de3c5`. It is not related to WireGuard. More IOBs recover part of it (above). A bisect is in progress; see the section below once it is filled in.
+
+## Comparing with the apps implementation
+
+The talk quoted about 260 KiB/s (about 2.1 Mbit/s) TCP for the earlier apps implementation (`nuttx_port/apps/netutils/wireguard`, NET_TUN). It could not be remeasured under identical conditions:
+
+- **It does not build on current master.** It uses the `struct pollfd` `arg`/`cb` fields, which upstream has removed. The kernel driver has no such dependency.
+- On nuttx-13.0.1 (`scripts/kernel/build-esp32s3-apps-perf.sh`) it builds and the tunnel comes up. But the measurement script does not fit 13.0.1's older `iperf`: different options, and servers that do not exit. After one partial run the board stopped sending entirely. No `wg0` numbers were obtained.
+
+Given the section above, a 13.0.1 figure would not be comparable with the master figures anyway.
 
 ## Open points
 

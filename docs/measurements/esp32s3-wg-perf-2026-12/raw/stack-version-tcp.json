@@ -1,0 +1,74 @@
+[
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-13.0.1/nuttx.bin",
+  "uname": [
+   "NuttX  13.0.1 cec617df Dec 30 2026 05:04:28 xtensa esp32s3-devkit"
+  ],
+  "run": 1,
+  "tcp_tx_mbps": 3.54,
+  "cpu_busy_pct": 99.4
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-13.0.1/nuttx.bin",
+  "uname": [
+   "NuttX  13.0.1 cec617df Dec 30 2026 05:04:28 xtensa esp32s3-devkit"
+  ],
+  "run": 2,
+  "tcp_tx_mbps": 3.56,
+  "cpu_busy_pct": 100.0
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-master/nuttx.bin",
+  "uname": [
+   "NuttX  13.1.1 cc6d5de3c5 Dec 30 2026 05:08:40 xtensa esp32s3-devkit"
+  ],
+  "run": 1,
+  "tcp_tx_mbps": null,
+  "cpu_busy_pct": 0.0
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-master/nuttx.bin",
+  "uname": [
+   "NuttX  13.1.1 cc6d5de3c5 Dec 30 2026 05:08:40 xtensa esp32s3-devkit"
+  ],
+  "run": 2,
+  "tcp_tx_mbps": 1.97,
+  "cpu_busy_pct": 86.7
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-13.0.1/nuttx.bin",
+  "uname": [
+   "NuttX  13.0.1 cec617df Dec 30 2026 05:04:28 xtensa esp32s3-devkit"
+  ],
+  "run": 1,
+  "tcp_tx_mbps": 3.72,
+  "cpu_busy_pct": 99.4
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-13.0.1/nuttx.bin",
+  "uname": [
+   "NuttX  13.0.1 cec617df Dec 30 2026 05:04:28 xtensa esp32s3-devkit"
+  ],
+  "run": 2,
+  "tcp_tx_mbps": 3.25,
+  "cpu_busy_pct": 96.5
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-master/nuttx.bin",
+  "uname": [
+   "NuttX  13.1.1 cc6d5de3c5 Dec 30 2026 05:08:40 xtensa esp32s3-devkit"
+  ],
+  "run": 1,
+  "tcp_tx_mbps": 1.84,
+  "cpu_busy_pct": 75.2
+ },
+ {
+  "image": "C:/Users/wwlap/workspace/gsoc2026-nuttx-wireguard/output/esp32s3-plain-master/nuttx.bin",
+  "uname": [
+   "NuttX  13.1.1 cc6d5de3c5 Dec 30 2026 05:08:40 xtensa esp32s3-devkit"
+  ],
+  "run": 2,
+  "tcp_tx_mbps": 1.83,
+  "cpu_busy_pct": 84.4
+ }
+]

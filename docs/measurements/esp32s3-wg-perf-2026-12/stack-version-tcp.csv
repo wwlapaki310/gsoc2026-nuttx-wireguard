@@ -1,0 +1,9 @@
+nuttx,apps,order,run,tcp_tx_wlan0_mbps,cpu_busy_pct,note
+cec617dfbc (nuttx-13.0.1),be1ae4e89 (nuttx-13.0.1),1,1,3.54,99.4,no WireGuard; PC-side byte count
+cec617dfbc (nuttx-13.0.1),be1ae4e89 (nuttx-13.0.1),1,2,3.56,100.0,no WireGuard; PC-side byte count
+"cc6d5de3c5 (master, base of pr-2612/*)",ef381fa27,2,1,,0.0,no WireGuard; PC-side byte count; no data (iperf connected late after boot)
+"cc6d5de3c5 (master, base of pr-2612/*)",ef381fa27,2,2,1.97,86.7,no WireGuard; PC-side byte count
+cec617dfbc (nuttx-13.0.1),be1ae4e89 (nuttx-13.0.1),3,1,3.72,99.4,no WireGuard; PC-side byte count
+cec617dfbc (nuttx-13.0.1),be1ae4e89 (nuttx-13.0.1),3,2,3.25,96.5,no WireGuard; PC-side byte count
+"cc6d5de3c5 (master, base of pr-2612/*)",ef381fa27,4,1,1.84,75.2,no WireGuard; PC-side byte count
+"cc6d5de3c5 (master, base of pr-2612/*)",ef381fa27,4,2,1.83,84.4,no WireGuard; PC-side byte count

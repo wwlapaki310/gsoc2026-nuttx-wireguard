@@ -1,0 +1,19 @@
+run,primitive,bytes,calls,us_per_call,MB_per_s,Mbit_per_s
+1,chachapoly encrypt,64,60144,33.3,1.925,15.4
+1,chachapoly encrypt,512,14064,142.2,3.600,28.8
+1,chachapoly encrypt,1420,5408,369.8,3.840,30.72
+1,chachapoly decrypt,64,58512,34.2,1.872,14.98
+1,chachapoly decrypt,512,14000,142.9,3.584,28.67
+1,chachapoly decrypt,1420,5392,370.9,3.828,30.62
+1,blake2s,64,140304,14.3,4.490,35.92
+1,blake2s,1420,7968,251.0,5.657,45.26
+1,x25519 (one scalarmult),0,144,14236.1,,
+2,chachapoly encrypt,64,60128,33.3,1.924,15.39
+2,chachapoly encrypt,512,14144,141.4,3.621,28.97
+2,chachapoly encrypt,1420,5392,370.9,3.828,30.62
+2,chachapoly decrypt,64,58640,34.1,1.876,15.01
+2,chachapoly decrypt,512,14016,142.7,3.588,28.7
+2,chachapoly decrypt,1420,5392,370.9,3.828,30.62
+2,blake2s,64,140064,14.3,4.482,35.86
+2,blake2s,1420,7952,251.5,5.646,45.17
+2,x25519 (one scalarmult),0,144,14166.7,,

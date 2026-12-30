@@ -1,0 +1,13 @@
+NuttX  13.1.1 611c277c1b-dirty Dec 30 2026 04:44:48 xtensa esp32s3-devkit
+nsh> [Kwgbench
+wgbench: min 2000 ms per case
+chachapoly encrypt        64 B     60128 calls       33.3 us/call    1.924 MB/s
+chachapoly encrypt       512 B     14144 calls      141.4 us/call    3.621 MB/s
+chachapoly encrypt      1420 B      5392 calls      370.9 us/call    3.828 MB/s
+chachapoly decrypt        64 B     58640 calls       34.1 us/call    1.876 MB/s
+chachapoly decrypt       512 B     14016 calls      142.7 us/call    3.588 MB/s
+chachapoly decrypt      1420 B      5392 calls      370.9 us/call    3.828 MB/s
+blake2s                   64 B    140064 calls       14.3 us/call    4.482 MB/s
+blake2s                 1420 B      7952 calls      251.5 us/call    5.646 MB/s
+x25519 (one scalarmult)     0 B       144 calls    14166.7 us/call    0.000 MB/s
+wgbench: done

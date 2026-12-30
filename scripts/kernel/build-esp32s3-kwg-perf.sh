@@ -8,6 +8,7 @@
 #   NUTTX_BRANCH  nuttx branch to build      (default pr-2612/doc-system-wg)
 #   APPS_BRANCH   apps branch                 (default pr-2612/system-wg)
 #   OUT           output dir under /work/output (default esp32s3-kwg-perf)
+#   BENCH         1 = add scripts/kernel/wgbench (crypto micro-benchmark)
 #   EXTRA         extra kconfig-tweak arguments, applied last, e.g.
 #                 "--enable NETDEV_STATISTICS --set-val IOB_NBUFFERS 200"
 set -euo pipefail
@@ -15,11 +16,13 @@ NUTTX_BRANCH=${NUTTX_BRANCH:-pr-2612/doc-system-wg}
 APPS_BRANCH=${APPS_BRANCH:-pr-2612/system-wg}
 OUT=${OUT:-esp32s3-kwg-perf}
 EXTRA=${EXTRA:-}
+BENCH=${BENCH:-0}
 git config --global --add safe.directory '*'
 rm -rf /opt/nuttx /opt/apps
 git clone -q --shared -b "$NUTTX_BRANCH" /src/nuttx /opt/nuttx
 git clone -q --shared -b "$APPS_BRANCH"  /src/apps  /opt/apps
 echo "nuttx $(git -C /opt/nuttx rev-parse --short HEAD)  apps $(git -C /opt/apps rev-parse --short HEAD)"
+if [ "$BENCH" = 1 ]; then cp -r /work/scripts/kernel/wgbench /opt/apps/examples/wgbench; fi
 
 B=/opt/nuttx/boards/xtensa/esp32s3/esp32s3-devkit/src
 mkdir -p $B/etc/init.d
@@ -58,6 +61,9 @@ t --enable NETUTILS_IPERF; t --set-val NETUTILS_IPERF_STACKSIZE 4096
 t --enable SCHED_CPULOAD_SYSCLK
 t --enable STACK_COLORATION
 t --enable FS_PROCFS
+if [ "$BENCH" = 1 ]; then
+  t --enable EXAMPLES_WGBENCH
+fi
 if grep -q '^CONFIG_SYSTEM_NXINIT=y' .config; then
   t --disable SYSTEM_NXINIT; t --set-str INIT_ENTRYPOINT nsh_main
 fi
@@ -81,6 +87,9 @@ for c in NET_TUN UART0_SERIAL_CONSOLE SYSTEM_NXINIT; do
   ! grep -q "^CONFIG_$c=y" .config || { echo "FAIL: CONFIG_$c must be off"; fail=1; }
 done
 grep -E '^CONFIG_(NETDEV_STATISTICS|SCHED_CPULOAD[A-Z_]*|NET_WIREGUARD[A-Z_]*|SYSTEM_WG[A-Z_]*|INIT_ENTRYPOINT|NET_TCP_RECVWNDO|IOB_NBUFFERS|IOB_BUFSIZE)=' .config
+if [ "$BENCH" = 1 ] && ! grep -q '^CONFIG_EXAMPLES_WGBENCH=y' .config; then
+  echo "FAIL: missing CONFIG_EXAMPLES_WGBENCH"; fail=1
+fi
 [ $fail = 0 ]
 
 make -j"$(nproc)" >/tmp/build.log 2>&1 || { tail -60 /tmp/build.log; exit 1; }

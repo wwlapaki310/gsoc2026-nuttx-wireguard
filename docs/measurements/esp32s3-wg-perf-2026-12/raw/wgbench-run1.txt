@@ -1,0 +1,12 @@
+nsh> wgbench
+wgbench: min 2000 ms per case
+chachapoly encrypt        64 B     60144 calls       33.3 us/call    1.925 MB/s
+chachapoly encrypt       512 B     14064 calls      142.2 us/call    3.600 MB/s
+chachapoly encrypt      1420 B      5408 calls      369.8 us/call    3.840 MB/s
+chachapoly decrypt        64 B     58512 calls       34.2 us/call    1.872 MB/s
+chachapoly decrypt       512 B     14000 calls      142.9 us/call    3.584 MB/s
+chachapoly decrypt      1420 B      5392 calls      370.9 us/call    3.828 MB/s
+blake2s                   64 B    140304 calls       14.3 us/call    4.490 MB/s
+blake2s                 1420 B      7968 calls      251.0 us/call    5.657 MB/s
+x25519 (one scalarmult)     0 B       144 calls    14236.1 us/call    0.000 MB/s
+wgbench: done
