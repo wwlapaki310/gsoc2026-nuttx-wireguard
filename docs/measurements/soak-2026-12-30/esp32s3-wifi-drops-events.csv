@@ -1,0 +1,9 @@
+time,elapsed_s,event,detail
+2026-12-30T23:37:18,5,START,NuttX  13.1.1 a3dc2697ab-dirty Dec 30 2026 08:03:16 xtensa esp32s3-devkit; wlan0 192.168.0.152; 12.0 h
+2026-12-30T23:37:32,18,WIFI_DROP,ifdown for 30 s
+2026-12-30T23:38:48,94,WIFI_BACK,"{""how"": ""ifdown"", ""secs"": 30, ""assoc_after_s"": 31, ""wg0_after_s"": 40, ""wlan0_addr_same"": true}"
+2026-12-30T23:38:48,94,WIFI_DROP,disconnect for 240 s
+2026-12-30T23:43:36,382,WIFI_BACK,"{""how"": ""disconnect"", ""secs"": 240, ""assoc_after_s"": 23, ""wg0_after_s"": 26, ""wlan0_addr_same"": true}"
+2026-12-30T23:43:36,382,WIFI_DROP,ifdown for 240 s
+2026-12-30T23:48:32,678,WIFI_BACK,"{""how"": ""ifdown"", ""secs"": 240, ""assoc_after_s"": 31, ""wg0_after_s"": 35, ""wlan0_addr_same"": true}"
+2026-12-30T23:48:51,697,END,"{""hang"": 0, ""reboot"": 0, ""serial_lost"": 0, ""load_cycles"": 0, ""wifi_drops"": 4, ""wifi_drop_failed"": 0, ""handshakes"": 3, ""hours"": 0.19}"

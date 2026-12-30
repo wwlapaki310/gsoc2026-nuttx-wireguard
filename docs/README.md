@@ -2,6 +2,7 @@
 
 ## 現行カーネル版の入口（2026-09-27）
 
+- **[本家に出す準備の現状 (2026-12-31、ここだけ見ればよい)](upstream/STATUS.md)**
 - [残件・作業順・完了条件](upstream/remaining-work.md)
 - [現行設計](upstream/in-kernel-design.md) / [検証マトリクス](upstream/verification-matrix.md)
 - [両ボード実機報告のレビュー](upstream/hardware-followup-2026-09-27.md)

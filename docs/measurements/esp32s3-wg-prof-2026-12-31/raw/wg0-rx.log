@@ -1,0 +1,98 @@
+iperf -s -B 10.10.0.2 --interval=20 &
+iperf [40:100]
+nsh> [K
+nsh> [K     IP: 10.10.0.2
+
+ mode=tcp-server sip=10.10.0.2:5001,dip=0.0.0.0:5001, interval=20, time=0
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  25.3% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf6e0
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002256  34.1%  22.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   1.9% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001264  64.2%   4.5% netdev-wlan0 0x3fcb9f30 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001792  91.4%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002032  33.4%  42.4% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004048 0001216  30.0%   0.0% telnetd
+   40    40     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0004000 0001968  49.2%   0.0% iperf -s -B 10.10.0.2 --interval=20
+   41    40     5 100 RR       pthread   - Waiting  Semaphore 0000000000000000 0005080 0002272  44.7%   4.2% iperf_traffic 0x42073368 0x3fcc2870
+   42    40     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008152 0001552  19.0%   0.0% iperf_report 0x42073874 0x3fcc2870
+nsh> [K
+nsh> [Kwgprof xmit n=227 cyc=34282035 pct=4.75
+wgprof copyout n=227 cyc=1362851 pct=0.18
+wgprof prep n=227 cyc=1281858 pct=0.17
+wgprof enc n=227 cyc=15511271 pct=2.15
+wgprof enq n=227 cyc=6069318 pct=0.84
+wgprof send n=227 cyc=161220513 pct=22.37
+wgprof wake n=451 cyc=367344381 pct=50.99
+wgprof poll n=451 cyc=6727975 pct=0.93
+wgprof timers n=451 cyc=4385568 pct=0.60
+wgprof recv n=230 cyc=9598604 pct=1.33
+wgprof proc n=230 cyc=78138776 pct=10.84
+wgprof dec n=230 cyc=53865914 pct=7.47
+wgprof deliv n=230 cyc=10646796 pct=1.47
+wgprof rxready n=230 cyc=96024468 pct=13.32
+wgprof span=720424287 types=0/0/0/227 init=0 fail=0
+wgprof xmit n=223 cyc=33607923 pct=4.66
+wgprof copyout n=223 cyc=1201367 pct=0.16
+wgprof prep n=223 cyc=1248173 pct=0.17
+wgprof enc n=223 cyc=14995309 pct=2.08
+wgprof enq n=224 cyc=6401305 pct=0.88
+wgprof send n=224 cyc=157942466 pct=21.92
+wgprof wake n=445 cyc=374623181 pct=52.01
+wgprof poll n=445 cyc=6755817 pct=0.93
+wgprof timers n=445 cyc=3956786 pct=0.54
+wgprof recv n=228 cyc=9783783 pct=1.35
+wgprof proc n=228 cyc=92289745 pct=12.81
+wgprof dec n=227 cyc=52096364 pct=7.23
+wgprof deliv n=226 cyc=10362114 pct=1.43
+wgprof rxready n=228 cyc=92993203 pct=12.91
+wgprof span=720282897 types=0/1/0/223 init=0 fail=0
+wgprof xmit n=230 cyc=34544412 pct=4.78
+wgprof copyout n=230 cyc=1259531 pct=0.17
+wgprof prep n=230 cyc=1287977 pct=0.17
+wgprof enc n=230 cyc=15508150 pct=2.14
+wgprof enq n=230 cyc=6223516 pct=0.86
+wgprof send n=230 cyc=163254921 pct=22.60
+wgprof wake n=458 cyc=369107460 pct=51.11
+wgprof poll n=458 cyc=6300034 pct=0.87
+wgprof timers n=458 cyc=4231397 pct=0.58
+wgprof recv n=233 cyc=9825695 pct=1.36
+wgprof proc n=233 cyc=78305996 pct=10.84
+wgprof dec n=233 cyc=54011273 pct=7.47
+wgprof deliv n=233 cyc=10606192 pct=1.46
+wgprof rxready n=233 cyc=96671352 pct=13.38
+wgprof span=722115495 types=0/0/0/230 init=0 fail=0
+   0.00-  20.01 sec    2152740 Bytes    0.86 Mbits/sec
+closed by the peer: 10.10.0.1:54656
+   0.00-  20.01 sec    2152740 Bytes    0.86 Mbits/sec
+iperf exit
+wgprof xmit n=186 cyc=28168851 pct=3.57
+wgprof copyout n=186 cyc=1155444 pct=0.14
+wgprof prep n=186 cyc=1046584 pct=0.13
+wgprof enc n=186 cyc=12764340 pct=1.62
+wgprof enq n=186 cyc=4940100 pct=0.62
+wgprof send n=186 cyc=131983065 pct=16.75
+wgprof wake n=373 cyc=296756921 pct=37.68
+wgprof poll n=373 cyc=5365017 pct=0.68
+wgprof timers n=373 cyc=4041912 pct=0.51
+wgprof recv n=188 cyc=7756541 pct=0.98
+wgprof proc n=188 cyc=62746700 pct=7.96
+wgprof dec n=188 cyc=43194237 pct=5.48
+wgprof deliv n=188 cyc=8524024 pct=1.08
+wgprof rxready n=188 cyc=77087314 pct=9.78
+wgprof span=787504777 types=0/0/0/186 init=0 fail=0
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  92.7% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf6e0
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002256  34.1%   1.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   0.7% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001264  64.2%   0.0% netdev-wlan0 0x3fcb9f30 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001792  91.4%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002032  33.4%   4.5% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004048 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K

@@ -1,0 +1,1 @@
+NuttX  13.1.1 c0ec095d80-dirty Dec 30 2026 15:18:12 xtensa esp32s3-devkit

@@ -5,7 +5,7 @@ Ready-to-paste PR bodies, laid out exactly as the official PR template
 read at upstream `4bc1ab2fd7` on 2026-10-12): **Summary / Impact / Testing /
 PR verification Self-Check**. These are drafts: the author opens the PRs.
 
-Last updated: 2026-12-30 (all bodies refreshed for `pr-2612b/*`: Testing of PR-C and PR-N rerun on base `cc6d5de3c5`; PR-K0 and PR-L added at the end). Branches, SHAs, CI reproduction and the rules each
+Last updated: 2026-12-31 (signed branches `pr-2612s/*`; ESP32-S3 hardware log on the signed SHAs; Testing of PR-C and PR-N rerun on base `cc6d5de3c5`; PR-K0 and PR-L at the end). Branches, SHAs, CI reproduction and the rules each
 section answers are in [submission-checklist.md](submission-checklist.md)
 §6 「公式ルールとの照合 (2026-10-12)」.
 
@@ -14,7 +14,8 @@ How to use:
 - Every `<...>` is a placeholder the author fills in. `<HW LOG>` blocks are
   required (CONTRIBUTING 1.3 / 1.7.2 / 1.9: build **and runtime logs on at
   least one real hardware target**; sim/QEMU do not count). No hardware log
-  has been taken on the signed SHAs yet (none are signed as of 2026-12-30).
+  has been taken on the signed SHAs: ESP32-S3 on 2026-12-31
+  ([evidence/g5-2026-12-31](evidence/g5-2026-12-31/esp32s3-g5.log)).
 - The PR title is the first commit's topic (CONTRIBUTING 2.2). Keep the
   `area: Capitalised context.` form.
 - Dependencies are declared with **line-anchored `depends-on:` lines outside
@@ -25,9 +26,12 @@ How to use:
   The mandatory disclosure is the `Assisted-by:` trailer on every commit
   (CONTRIBUTING 1.5). The paragraph is offered because the ASF guidance asks
   contributors to indicate tool use. The author decides whether to include it
-  and keeps it identical to the trailers: `Assisted-by: Claude Code:claude-opus-5-5`
-  (the speaker reported "Claude Opus 5.5", not yet confirmed; records also mention
-  Codex, so add `Assisted-by: Codex:<MODEL_VERSION>` and name it here if it was used).
+  and keeps it identical to the trailers. The signed branches `pr-2612s/*`
+  carry, as in the author's merged NXDoom commits (apache/nuttx-apps#3869):
+  `Assisted-by: Claude:claude-opus-5-5` then `Signed-off-by: satoru akita <...>`,
+  and **no `Co-Authored-By:`** (a reviewer asked for it to be removed there).
+  Older records also mention Codex: if it was used, add
+  `Assisted-by: Codex:<MODEL_VERSION>` before submitting.
 - Do not paste `.config`, keys, PSKs, Wi-Fi credentials or public endpoint
   addresses into any log (checklist §3 (b)).
 
@@ -40,7 +44,7 @@ then PR-A (nuttx-apps) paired with PR-D.
 
 ## PR-C — `crypto/chachapoly: Place the 64-bit nonce in the last eight bytes.`
 
-Target: apache/nuttx, branch `pr-2612b/crypto-chachapoly` (2 commits, `17fde2c5f3` / `ce01673bdc` on `cc6d5de3c5`).
+Target: apache/nuttx, branch `pr-2612s/crypto-chachapoly` (2 signed commits, `493c649c47` / `fd4780eb75` on `cc6d5de3c5`; same tree as `pr-2612b`).
 
 ```markdown
 ## Summary
@@ -61,7 +65,7 @@ Target: apache/nuttx, branch `pr-2612b/crypto-chachapoly` (2 commits, `17fde2c5f
     XChaCha20-Poly1305 vector that also covers HChaCha20. They run from
     crypto_test() under CONFIG_CRYPTO_ALGTEST.
   * Related: needed by the WireGuard network device (a later PR). No issue.
-  * <optional> Generative AI tooling (Claude Code, claude-opus-5-5) assisted
+  * <optional> Generative AI tooling (Claude, claude-opus-5-5) assisted
     with this change; every commit carries an Assisted-by: trailer. I have
     reviewed and tested all of it and take responsibility for it.
 
@@ -101,8 +105,12 @@ Target: apache/nuttx, branch `pr-2612b/crypto-chachapoly` (2 commits, `17fde2c5f
 
   ```
   up_cryptoinitialize: crypto test OK
-  <HW LOG: board, NuttX SHA, boot log with "crypto test OK">
   ```
+
+  On hardware the fix is exercised by the WireGuard tunnel of
+  apache/nuttx#<PR-K1>: ESP32-S3 against WireGuard for Windows, every data
+  packet after the first of a session (counter >= 1) decrypts on both
+  sides (log in that PR).
 
 ## PR verification Self-Check
 
@@ -117,7 +125,7 @@ Target: apache/nuttx, branch `pr-2612b/crypto-chachapoly` (2 commits, `17fde2c5f
 
 ## PR-N — `tools/nxstyle: Skip the vendored X25519 in system/wg.`
 
-Target: apache/nuttx, branch `pr-2612/nxstyle-wg` (1 commit, `ad33cca335`).
+Target: apache/nuttx, branch `pr-2612s/nxstyle-wg` (1 signed commit, `6f55527767` on `cc6d5de3c5`).
 
 ```markdown
 ## Summary
@@ -164,8 +172,7 @@ Target: apache/nuttx, branch `pr-2612/nxstyle-wg` (1 commit, `ad33cca335`).
   Testing logs after change (same command, tools of ad33cca335):
 
   ```
-  no nxstyle errors (the unsigned test branch still reports only
-  "Missing Signed-off-by")
+  no errors ("All checks pass" with the signed apps commits)
   ```
 
 ## PR verification Self-Check
@@ -177,8 +184,13 @@ Target: apache/nuttx, branch `pr-2612/nxstyle-wg` (1 commit, `ad33cca335`).
 
 ## PR-K1 — `drivers/net/wireguard: Add the WireGuard device.`
 
-Target: apache/nuttx, branch `pr-2612b/wireguard-driver` (5 commits on top of
-PR-C, upstream base `cc6d5de3c5`, unsigned as of 2026-12-30). Open it after
+Target: apache/nuttx, branch `pr-2612s/wireguard-driver` (5 signed commits on top of
+PR-C, upstream base `cc6d5de3c5`; `c3690b047f` .. `1342b282aa`, driver `f194b9961f`).
+Compared with `pr-2612b`, the driver commit no longer carries the three
+test-only Kconfig options and their code (kept on the fork branch
+`pr-2612c/test-hooks` for the regression tests), and it calls
+`explicit_bzero()` / `timingsafe_bcmp()` directly instead of through
+one-line wrappers. Open it after
 PR-C is merged and the branch is rebased; until then, add
 `depends-on: apache/nuttx/pull/<PR-C>` so CI builds with the fix.
 
@@ -265,10 +277,36 @@ depends-on: apache/nuttx/pull/<PR-C>
   Testing logs after change:
 
   ```
-  <HW LOG ESP32-S3: SHA, uname -a, ifconfig wg0, wg show (public lines only), ping both ways>
-  <HW LOG Spresense: same; built with apache/nuttx#<PR-K0>, without which spresense:wifi does not boot from cold>
+  ESP32-S3 DevKit, esp32s3-devkit:wifi + CONFIG_NET_WIREGUARD and
+  CONFIG_SYSTEM_WG, this series (c963ad98c5) + apache/nuttx-apps#<PR-A>,
+  peer WireGuard for Windows over the same access point:
+
+  nsh> uname -a
+  NuttX  13.1.1 c963ad98c5-dirty Dec 30 2026 15:34:10 xtensa esp32s3-devkit
+  nsh> ifconfig wg0
+  wg0     Link encap:UNSPEC at RUNNING mtu 1420
+          inet addr:10.10.0.2 DRaddr:0.0.0.0 Mask:255.255.255.0
+  nsh> wg show
+  interface: wg0
+    public key: [board public key]
+    listening port: 51820
+  peer: [PC public key]
+    endpoint: 192.168.0.216:51820
+    latest handshake: 9 seconds ago
+    transfer: 320 B received, 320 B sent
+    persistent keepalive: every 25 seconds
+  nsh> ping -c 5 10.10.0.1
+  5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+  rtt min/avg/max/mdev = 10.000/12.000/20.000/4.000 ms
+
+  PC> ping -n 5 10.10.0.2
+  Packets: Sent = 5, Received = 5, Lost = 0 (0% loss), average 9 ms
+
+  ("-dirty": the build adds a headless rcS to the board directory.)
   sim suite (verify-sim-wg-suite.sh): PASS: complete sim suite
-  per-commit sim:wireguard build, -Werror: 8/8 PASS
+  per-commit sim:wireguard build, -Wno-cpp -Werror: PASS
+  rv-virt:knetnsh64 / knetnsh64_smp (BUILD_KERNEL) against Linux kernel
+  WireGuard, rv-virt:pnsh64 (BUILD_PROTECTED) 5/5, CMake sim:nsh: PASS
   ```
 
   Reference figures, one ESP32-S3 DevKit, one access point, one PC, three
@@ -295,7 +333,7 @@ depends-on: apache/nuttx/pull/<PR-C>
 
 ## PR-D — `Documentation: Add the system/wg command.`
 
-Target: apache/nuttx, branch `pr-2612b/doc-system-wg` (1 commit, `32282699ad`, on top of
+Target: apache/nuttx, branch `pr-2612s/doc-system-wg` (1 signed commit, `c963ad98c5`, on top of
 PR-K1). CONTRIBUTING 1.8: documentation for nuttx-apps code goes in a separate
 nuttx PR. Open it together with PR-A and link the two. A Documentation-only PR
 runs only the docs job (`doc.yml`; `build.yml` and `check.yml` ignore
@@ -336,7 +374,7 @@ after PR-K1 is merged and the branch is rebased.
 
 ## PR-A — `system/wg: Add a WireGuard configuration command.`
 
-Target: apache/nuttx-apps, branch `pr-2612/system-wg` (2 commits, `ad2e9fb85` / `359a94fb1` on `ef381fa27`). Its check
+Target: apache/nuttx-apps, branch `pr-2612s/system-wg` (2 signed commits, `73c31191a` / `3c83e663b` on `ef381fa27`). Its check
 job uses the nxstyle of nuttx master, so PR-N must be merged first. Its build
 job applies the `depends-on:` PRs.
 
@@ -378,7 +416,10 @@ depends-on: apache/nuttx/pull/<PR-N>
   * Anything else to consider or add? wg_x25519.c keeps the STROBE body
     unchanged; the adaptation block defines X25519_SUPPORT_VERIFY 0 and
     silences a GCC -Wstringop-overread false positive so it builds with
-    -Werror.
+    -Werror. The base64 code for keys is local on purpose: the
+    base64_decode() of netutils/codecs turns an invalid character into zero
+    bits, and a mistyped key must be refused, not silently changed (stated
+    in a comment in wg_main.c).
 
 ## Testing
 
@@ -402,9 +443,22 @@ depends-on: apache/nuttx/pull/<PR-N>
   Testing logs after change:
 
   ```
-  <HW LOG: wg genkey | wg pubkey matches wg show "public key:" (no private key in the log)>
-  <HW LOG: wg setconf / wg show / ping both ways>
+  ESP32-S3 (esp32s3-devkit:wifi), apps 3c83e663b, nuttx
+  apache/nuttx#<PR-K1>:
+
+  nsh> wg genkey | wg pubkey
+  [a 44-character public key]
+  nsh> wg show
+  interface: wg0
+    public key: [board public key]
+    listening port: 51820
+  peer: [PC public key]
+    latest handshake: 9 seconds ago
+  nsh> ping -c 5 10.10.0.1
+  5 packets transmitted, 5 received, 0% packet loss
   ```
+
+  The configuration was loaded at boot from /data/wg0.conf by wg setconf.
 
 ## PR verification Self-Check
 
@@ -415,8 +469,8 @@ depends-on: apache/nuttx/pull/<PR-N>
 
 ## PR-K0 — `sched/clock: Report the tick counter until the RTC is enabled.`
 
-Target: apache/nuttx, branch `fix/rtc-hires-tick-fallback` (1 commit,
-`74ec7f8670` on `cc6d5de3c5`, unsigned). Independent of WireGuard. Issue
+Target: apache/nuttx, branch `pr-2612s/rtc-tick-fallback` (1 signed commit,
+`4f3a248fd1` on `cc6d5de3c5`; same tree as `fix/rtc-hires-tick-fallback`). Independent of WireGuard. Issue
 text and evidence: [rtc-hires-wdog-regression-draft.md](rtc-hires-wdog-regression-draft.md).
 
 ```markdown
@@ -493,8 +547,8 @@ text and evidence: [rtc-hires-wdog-regression-draft.md](rtc-hires-wdog-regressio
 
 ## PR-L — `arch/xtensa/esp32s3: Print low-level output on the USB-Serial/JTAG console.`
 
-Target: apache/nuttx, branch `esp32s3/usbserial-lowputc` (1 commit,
-`b56a07c6f2` on `cc6d5de3c5`, unsigned). Independent of WireGuard. Notes:
+Target: apache/nuttx, branch `pr-2612s/esp32s3-usbserial-lowputc` (1 signed commit,
+`0f40c4c3d7` on `cc6d5de3c5`; same tree as `esp32s3/usbserial-lowputc`). Independent of WireGuard. Notes:
 [esp32s3-usbserial-lowputc-draft.md](esp32s3-usbserial-lowputc-draft.md).
 
 ```markdown

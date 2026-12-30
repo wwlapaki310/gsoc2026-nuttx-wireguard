@@ -1,0 +1,58 @@
+iperf -c 192.168.0.216 -B 192.168.0.152 --time=20 &
+iperf [15:100]
+nsh> [K
+nsh> [K     IP: 192.168.0.152
+
+ mode=tcp-client sip=192.168.0.152:5001,dip=192.168.0.216:5001, interval=3, time=20
+
+           Interval         Transfer         Bandwidth
+
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%   0.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf6e0
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002256  34.1%  42.2% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002528  31.1%   1.9% init_main
+    6     0    10 100 RR       Kthread   - Ready              0000000000000000 0001968 0001232  62.6%   8.3% netdev-wlan0 0x3fcb9f30 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001792  91.4%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002016  33.1%   0.0% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004048 0001216  30.0%   0.0% telnetd
+   15    15     5 100 RR       Task      - Waiting  Semaphore 000000000000a404 0003984 0001968  49.3%   0.0% iperf -c 192.168.0.216 -B 192.168.0.152 --time=20
+   18    15     5 100 RR       pthread   - Waiting  Mutex:6   0000000000000000 0005080 0001872  36.8%  47.8% iperf_traffic 0x42073368 0x3fcc2870
+   24    15     5 101 RR       pthread   - Waiting  Semaphore 000000000000a404 0008160 0001568  19.2%   0.0% iperf_report 0x42073874 0x3fcc2870
+nsh> [K
+nsh> [K   9.00-  12.00 sec    1064960 Bytes    2.84 Mbits/sec
+  12.00-  15.00 sec    1081344 Bytes    2.88 Mbits/sec
+wgprof xmit n=1 cyc=72813 pct=0.00
+wgprof copyout n=1 cyc=7792 pct=0.00
+wgprof prep n=1 cyc=5550 pct=0.00
+wgprof enc n=1 cyc=518193 pct=0.06
+wgprof enq n=1 cyc=30678 pct=0.00
+wgprof send n=1 cyc=8318968 pct=1.07
+wgprof wake n=33 cyc=12258330 pct=1.59
+wgprof poll n=33 cyc=616445 pct=0.07
+wgprof timers n=33 cyc=1087510 pct=0.14
+wgprof recv n=0 cyc=0 pct=0.00
+wgprof proc n=0 cyc=0 pct=0.00
+wgprof dec n=0 cyc=0 pct=0.00
+wgprof deliv n=0 cyc=0 pct=0.00
+wgprof rxready n=0 cyc=0 pct=0.00
+wgprof span=770957712 types=0/0/0/1 init=0 fail=0
+  15.00-  18.00 sec    1064960 Bytes    2.84 Mbits/sec
+  18.00-  21.00 sec    1097728 Bytes    2.93 Mbits/sec
+   0.00-  21.00 sec    7536640 Bytes    2.87 Mbits/sec
+iperf exit
+ps
+  TID   PID  PPID PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK            STACK    USED FILLED    CPU COMMAND
+    0     0    10   0 FIFO     Kthread   - Ready              0000000000000000 0003040 0000880  28.9%  97.0% Idle_Task
+    1     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0000992  50.4%   0.0% lpwork 0x3fc94748 0x3fc947a0
+    3     0    10 252 RR       Kthread   - Waiting  Semaphore 0000000000000000 0004520 0000944  20.8%   0.0% esp_timer 0x3fcaf6e0
+    4     0    10 253 RR       Kthread   - Waiting  MQ empty  0000000000000000 0006608 0002256  34.1%   0.5% wifi
+    5     5     0 100 RR       Task      - Running            0000000000000000 0008120 0002560  31.5%   2.8% init_main
+    6     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0001968 0001232  62.6%   0.0% netdev-wlan0 0x3fcb9f30 0
+    7     7     5 100 RR       Task      - Waiting  Signal    0000000000000000 0001960 0001792  91.4%!  0.0% NTP_daemon 216.239.35.12
+   11     0    10 100 RR       Kthread   - Waiting  Semaphore 0000000000000000 0006080 0002016  33.1%   1.7% wg_rx 0
+   12    12     5 100 RR       Task      - Waiting  Semaphore 0000000000020000 0004048 0001216  30.0%   0.0% telnetd
+nsh> [K
+nsh> [K

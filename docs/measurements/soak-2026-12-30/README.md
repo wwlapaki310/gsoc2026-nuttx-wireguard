@@ -49,8 +49,23 @@ that is the NTP client's default stack, not part of this series.
 
 **Wi-Fi drop** (`wapi disconnect wlan0` for 30 s, then `wapi reconnect wlan0`
 from the saved configuration): associated again after 23 s, `wg0` carried a
-ping after 26 s, same DHCP address. The 240-second drops and the `ifdown`
-variant were not reached before the run was stopped.
+ping after 26 s, same DHCP address.
+
+The other three drops were run on their own afterwards (2026-12-30 23:37,
+`soak-esp32s3.py --drops-only --drops-from 1`, same image, no load,
+[esp32s3-wifi-drops-events.csv](esp32s3-wifi-drops-events.csv)):
+
+| Drop | Wi-Fi associated again | `wg0` ping again | DHCP address |
+|---|---|---|---|
+| `wapi disconnect`, 30 s (above) | 23 s | 26 s | same |
+| `ifdown wlan0`, 30 s | 31 s | 40 s | same |
+| `wapi disconnect`, 240 s | 23 s | 26 s | same |
+| `ifdown wlan0`, 240 s | 31 s | 35 s | same |
+
+The times count from the reconnect command, not from the start of the drop.
+240 s is longer than REJECT_AFTER_TIME (180 s), so the old session had
+expired and only a new handshake could bring the tunnel back. Three
+handshakes were seen during the run. No hang, reboot or lost console.
 
 The board stopped twice in earlier long loads (#25). That did not happen in
 37 minutes; a short run may not catch it.

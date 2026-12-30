@@ -520,7 +520,15 @@ class Soak:
         self.event('START', '%s; wlan0 %s; %.1f h' % (self.uname, lan, self.a.hours))
         self.ensure_tunnel()
         self.abort_iperf()
-        end = self.t0 + self.a.hours * 3600
+        if self.a.drops_only:               # only the drops, back to back
+            self.counts['wifi_drops'] = self.a.drops_from
+            for _ in range(len(self.DROPS) - self.a.drops_from):
+                if not self.wifi_drop():
+                    self.recover()
+                self.summary()
+            end = 0
+        else:
+            end = self.t0 + self.a.hours * 3600
         while time.time() < end:
             if not self.cycle():
                 self.recover()
@@ -541,6 +549,10 @@ def main():
     ap.add_argument('--cycle', type=int, default=900, help='seconds per load cycle')
     ap.add_argument('--interval', type=int, default=60, help='seconds between samples')
     ap.add_argument('--udp-mbit', type=float, default=10.0)
+    ap.add_argument('--drops-only', action='store_true',
+                    help='no load cycles: run the Wi-Fi drops once each, then stop')
+    ap.add_argument('--drops-from', type=int, default=0,
+                    help='with --drops-only, start at this entry of DROPS')
     ap.add_argument('--wifi-drop-every', type=int, default=2,
                     help='drop Wi-Fi in the idle part of every Nth cycle (0 = never)')
     ap.add_argument('--pc-wg', default='10.10.0.1')

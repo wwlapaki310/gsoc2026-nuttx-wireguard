@@ -1,0 +1,5 @@
+run,tcp_mbps,prof_span_cycles
+wlan0-tx,2.88,770957712
+wlan0-rx,1.91,0
+wg0-tx,1.5,2930464435
+wg0-rx,0.86,2950327456

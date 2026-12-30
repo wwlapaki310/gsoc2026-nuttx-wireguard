@@ -758,3 +758,52 @@ RISC-V の容器(`wgk:2612-rv`)には `curl` と `unzip` が無く、rv-virt が
 ### 8.3 まだやっていないこと
 
 - 署名(`Signed-off-by:`、`Assisted-by:`)と、その後の G5(ESP32-S3 と Spresense の実機ログ)
+
+## 9. 署名した候補 `pr-2612s/*`(2026-12-31)
+
+### 9.1 何を変えたか
+
+NXDoom の PR(apache/nuttx-apps#3869、apache/nuttx#20774)で受けた指摘を、同じ指摘を受けないように先に当てた。指摘の一覧は [nuttx-review-lessons](#93-nxdoom-の指摘との照合)。
+
+- **`pr-2612c/*`**(未署名): `pr-2612b` のドライバのコミットから、試験専用の Kconfig 3 つ(`NET_WIREGUARD_DEBUG_TAI64N` / `_STOP_STALL` / `_TX_STALL`、ヘルプに「Never enable in a real build」)とそのコードを抜いた。sim の回帰試験 2 本(`verify-sim-wg-reboot.py`、`verify-sim-wg-stop-recovery.sh`)が使うので、fork だけの 1 コミット `pr-2612c/test-hooks`(`d22c6aea69`)として上に残した
+- 1 行の包み関数 `wg_zero()` / `wg_equal()` をやめて、libc の `explicit_bzero()` / `timingsafe_bcmp()` を直接呼ぶ
+- `wg_sign_message()` の引数を `FAR void *` にして、呼び出し側のキャスト 2 つを消した
+- apps: 鍵の base64 を自前で持つ理由をコメントに書いた(netutils/codecs の `base64_decode()` は不正な文字を 0 にしてしまう)
+- **`pr-2612s/*`**: 上の木はそのままで、全コミットに `Assisted-by: Claude:claude-opus-5-5` と `Signed-off-by: satoru akita <...>` を付けた(NXDoom と同じ形。`Co-Authored-By:` は付けない)。ベースは `cc6d5de3c5` のまま。upstream への rebase は出す直前に 1 回
+
+| PR | ブランチ | コミット |
+|---|---|---|
+| PR-C | `pr-2612s/crypto-chachapoly` | `493c649c47` / `fd4780eb75` |
+| PR-K1 | `pr-2612s/wireguard-driver` | `c3690b047f` / `3d48fa9d31` / `f194b9961f` driver / `8ad0ae1d56` sim / `1342b282aa` Documentation |
+| PR-D | `pr-2612s/doc-system-wg` | `c963ad98c5` |
+| PR-N | `pr-2612s/nxstyle-wg` | `6f55527767` |
+| PR-K0 | `pr-2612s/rtc-tick-fallback` | `4f3a248fd1` |
+| PR-L | `pr-2612s/esp32s3-usbserial-lowputc` | `0f40c4c3d7` |
+| PR-A | apps `pr-2612s/system-wg` | `73c31191a` / `3c83e663b` |
+
+すべて fork に push 済み。各 `pr-2612s` の木は、対応する未署名ブランチ(`pr-2612c` と、PR-N / PR-K0 / PR-L は元のブランチ)と**同一**(`git rev-parse <branch>^{tree}` で確認)。
+
+### 9.2 検査結果
+
+| 項目 | 結果 |
+|---|---|
+| `verify-pr-series.sh --require-signoff`(nuttx 6 系列、apps 2 コミットは PR-N の nxstyle で) | **全 PASS**(署名つき) |
+| `pr-2612c` の `-Wno-cpp -Werror` ビルド(sim:wireguard を足したコミットと先端) | PASS |
+| sim 一式(`pr-2612c/doc-system-wg` + apps `359a94fb1`) | **PASS: complete sim suite**(8 本 + publisher の 11 件) |
+| ESP32-S3 実機(G5、署名した `c963ad98c5` + apps `3c83e663b`) | `wg0` RUNNING、ハンドシェイク、双方向の ping 損失 0。ログ: [evidence/g5-2026-12-31](evidence/g5-2026-12-31/esp32s3-g5.log) |
+| Spresense 実機(G5) | **やっていない**。認証情報を焼き込んだイメージを作る必要があり、見送った。CONTRIBUTING が求める実機は 1 台以上なので ESP32-S3 で足りる |
+
+RISC-V の KERNEL / PROTECTED と文書ビルドは `pr-2612b`(§8.2)で通したもの。`pr-2612c` での違いは、試験専用コードを抜いたことと、同じ働きの関数を直接呼ぶことだけ。
+
+### 9.3 NXDoom の指摘との照合
+
+| NXDoom で受けた指摘 | この系列 |
+|---|---|
+| `Co-Authored-By:` を外して(jerpelea) | 付けていない。`Assisted-by:` と `Signed-off-by:` だけ |
+| 要らないキャストを消して | 残りのキャストは、netdev の構造体の型変換、`sockaddr`、キューの要素、文字列の試験ベクタで、どれも要る。要らなかった 2 つは消した |
+| 使われないコード(`#if 0`)を消して | `#if 0` は無い。試験専用の Kconfig とコードは PR から抜いた |
+| 既にある関数を使って | libc の関数を直接呼ぶようにした。base64 は既存のものが鍵の検査に使えない理由をコメントに書いた |
+| CI の nxstyle を通して | checkpatch を各コミットで通した(上の表) |
+| `tools/refresh.sh` で defconfig を正規化して | `./tools/refresh.sh --silent sim:wireguard` を `pr-2612s/wireguard-driver` で回して**差分なし** |
+| 1 つの設定だけ文書に書くのは不揃い(書くなら全部、でなければ Kconfig のヘルプで) | `wireguard.rst` は新しいドライバの設定項目を**全部**(9 個)並べている。NXDoom は既存の多数の設定のうち 1 つだけ書いたのが指摘された。こちらは全部なので同じ指摘には当たらないと見ているが、削るかどうかは判断できる |
+| マージの順番 | PR 本文に `depends-on:` を書き、順番(PR-C → PR-K1、PR-N → PR-A)を書いてある |

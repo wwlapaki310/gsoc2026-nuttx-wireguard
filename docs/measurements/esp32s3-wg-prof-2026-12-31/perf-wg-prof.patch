@@ -1,0 +1,327 @@
+From 0c667dc5ba6c62ad18d5c469ea3737535489f34a Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 30 Dec 2026 23:49:09 +0900
+Subject: [PATCH 1/2] PROFILING ONLY: wg stage cycle counters (local, never
+ push)
+
+---
+ drivers/net/wireguard/wireguard.c | 99 +++++++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+
+diff --git a/drivers/net/wireguard/wireguard.c b/drivers/net/wireguard/wireguard.c
+index 9d46d49bae..22a0b08582 100644
+--- a/drivers/net/wireguard/wireguard.c
++++ b/drivers/net/wireguard/wireguard.c
+@@ -81,6 +81,63 @@
+ #include "wg_crypto.h"
+ #include "wg_noise.h"
+ 
++
++/* PROFILING (local only, perf/wg-prof): cycle counts per stage */
++
++#include <nuttx/arch.h>
++#include <syslog.h>
++
++enum
++{
++  P_XMIT, P_COPYOUT, P_PREP, P_ENC, P_ENQ, P_SEND, P_WAKE, P_POLL,
++  P_TIMERS, P_RECV, P_PROC, P_DEC, P_DELIV, P_RXREADY, P_N
++};
++
++static const char *g_pname[P_N] =
++{
++  "xmit", "copyout", "prep", "enc", "enq", "send", "wake", "poll",
++  "timers", "recv", "proc", "dec", "deliv", "rxready"
++};
++
++static uint32_t g_pcyc[P_N];
++static uint32_t g_pcnt[P_N];
++static uint32_t g_plast;
++
++#define PB(v)    uint32_t v = (uint32_t)up_perf_gettime()
++#define PE(i, v) do { g_pcyc[i] += (uint32_t)up_perf_gettime() - (v); \
++                      g_pcnt[i]++; } while (0)
++
++static void wg_prof_dump(void)
++{
++  uint32_t now = (uint32_t)up_perf_gettime();
++  uint32_t span = now - g_plast;
++  int i;
++
++  if (span < 3u * (uint32_t)up_perf_getfreq())
++    {
++      return;
++    }
++
++  g_plast = now;
++  if (g_pcnt[P_XMIT] == 0 && g_pcnt[P_RECV] == 0)
++    {
++      return;
++    }
++
++  for (i = 0; i < P_N; i++)
++    {
++      syslog(LOG_INFO, "wgprof %s n=%lu cyc=%lu pct=%lu.%02lu\n",
++             g_pname[i], (unsigned long)g_pcnt[i],
++             (unsigned long)g_pcyc[i],
++             (unsigned long)(g_pcyc[i] / (span / 100)),
++             (unsigned long)((g_pcyc[i] / (span / 10000)) % 100));
++      g_pcyc[i] = 0;
++      g_pcnt[i] = 0;
++    }
++
++  syslog(LOG_INFO, "wgprof span=%lu\n", (unsigned long)span);
++}
++
+ /****************************************************************************
+  * Pre-processor Definitions
+  ****************************************************************************/
+@@ -228,6 +285,7 @@ static ssize_t wg_tx_enqueue(FAR struct wg_netdev_s *priv,
+       return -EAGAIN;
+     }
+ 
++  PB(t_enq);
+   out = kmm_malloc(sizeof(*out) + len);
+   if (out == NULL)
+     {
+@@ -243,6 +301,7 @@ static ssize_t wg_tx_enqueue(FAR struct wg_netdev_s *priv,
+   sq_addlast(&out->entry, &priv->txqueue);
+   priv->ntx++;
+   nxsem_post(&priv->wake);
++  PE(P_ENQ, t_enq);
+   return len;
+ }
+ 
+@@ -292,9 +351,11 @@ static void wg_flush_tx(FAR struct wg_netdev_s *priv)
+         }
+ #endif
+ 
++      PB(t_send);
+       ret = psock_sendto(&priv->psock, out->data, out->len, MSG_DONTWAIT,
+                          (FAR struct sockaddr *)&out->to, sizeof(out->to));
+       kmm_free(out);
++      PE(P_SEND, t_send);
+ 
+       netdev_lock(dev);
+       if (ret < 0)
+@@ -498,6 +559,7 @@ static int wg_send_data(FAR struct wg_netdev_s *priv,
+       return -EMSGSIZE;
+     }
+ 
++  PB(t_prep);
+   memset(priv->cryptbuf, 0, total);
+   hdr = (FAR struct wg_msg_data_s *)priv->cryptbuf;
+   hdr->type = WG_MSG_TRANSPORT_DATA;
+@@ -509,8 +571,11 @@ static int wg_send_data(FAR struct wg_netdev_s *priv,
+       memcpy(priv->cryptbuf + WG_DATA_HDRLEN, plaintext, len);
+     }
+ 
++  PE(P_PREP, t_prep);
++  PB(t_enc);
+   wg_encrypt_packet(priv->cryptbuf + WG_DATA_HDRLEN,
+                     priv->cryptbuf + WG_DATA_HDRLEN, padded, kp);
++  PE(P_ENC, t_enc);
+ 
+   ret = wg_tx_enqueue(priv, priv->cryptbuf, total, peer->ip, peer->port);
+   if (ret >= 0)
+@@ -624,6 +689,7 @@ static void wg_deliver(FAR struct wg_netdev_s *priv,
+   FAR netpkt_t *pkt;
+   irqstate_t flags;
+ 
++  PB(t_deliv);
+   pkt = netpkt_alloc(dev, NETPKT_RX);
+   if (pkt == NULL)
+     {
+@@ -641,6 +707,7 @@ static void wg_deliver(FAR struct wg_netdev_s *priv,
+   flags = spin_lock_irqsave(&priv->rxlock);
+   netpkt_add_queue(pkt, &priv->rxqueue);
+   spin_unlock_irqrestore(&priv->rxlock, flags);
++  PE(P_DELIV, t_deliv);
+ }
+ 
+ /****************************************************************************
+@@ -688,11 +755,14 @@ static void wg_process_data(FAR struct wg_netdev_s *priv,
+   counter = wg_read_le64(hdr->counter);
+   src = (FAR const uint8_t *)hdr + WG_DATA_HDRLEN;
+ 
++  PB(t_dec);
+   if (!wg_decrypt_packet(priv->plainbuf, src, datalen, counter, kp))
+     {
+       return;
+     }
+ 
++  PE(P_DEC, t_dec);
++
+   if (!wg_check_replay(kp, counter))
+     {
+       return;
+@@ -979,12 +1049,17 @@ static int wg_rx_thread(int argc, FAR char *argv[])
+       fds.arg    = &priv->wake;
+       fds.cb     = wg_poll_cb;
+ 
++      wg_prof_dump();
+       if (psock_poll(&priv->psock, &fds, true) >= 0)
+         {
+           nxsem_tickwait(&priv->wake, MSEC2TICK(WG_TIMER_MSECS));
++          PB(t_poll);
+           psock_poll(&priv->psock, &fds, false);
++          PE(P_POLL, t_poll);
+         }
+ 
++      PB(t_wake);
++      g_pcnt[P_WAKE]++;
+       while (nxsem_trywait(&priv->wake) >= 0);
+ 
+       /* Re-check running inside the drain loop: a sustained inbound flood
+@@ -997,6 +1072,7 @@ static int wg_rx_thread(int argc, FAR char *argv[])
+            budget < WG_RX_BUDGET && wg_running(priv); budget++)
+         {
+           fromlen = sizeof(from);
++          PB(t_recv);
+           n = psock_recvfrom(&priv->psock, priv->rxbuf, WG_CRYPT_BUFSIZE,
+                              MSG_DONTWAIT, (FAR struct sockaddr *)&from,
+                              &fromlen);
+@@ -1005,6 +1081,8 @@ static int wg_rx_thread(int argc, FAR char *argv[])
+               break;
+             }
+ 
++          PE(P_RECV, t_recv);
++          PB(t_proc);
+           netdev_lock(&priv->lower.netdev);
+           if (priv->running)
+             {
+@@ -1014,10 +1092,14 @@ static int wg_rx_thread(int argc, FAR char *argv[])
+             }
+ 
+           netdev_unlock(&priv->lower.netdev);
++          PE(P_PROC, t_proc);
++          PB(t_rxr);
+           netdev_lower_rxready(&priv->lower);
++          PE(P_RXREADY, t_rxr);
+           wg_flush_tx(priv);
+         }
+ 
++      PB(t_tim);
+       netdev_lock(&priv->lower.netdev);
+       if (priv->running)
+         {
+@@ -1025,7 +1107,9 @@ static int wg_rx_thread(int argc, FAR char *argv[])
+         }
+ 
+       netdev_unlock(&priv->lower.netdev);
++      PE(P_TIMERS, t_tim);
+       wg_flush_tx(priv);
++      g_pcyc[P_WAKE] += (uint32_t)up_perf_gettime() - t_wake;
+     }
+ 
+ #ifdef CONFIG_NET_WIREGUARD_DEBUG_STOP_STALL
+@@ -1313,8 +1397,21 @@ static int wg_ifdown(FAR struct netdev_lowerhalf_s *dev)
+  *
+  ****************************************************************************/
+ 
++static int wg_transmit_inner(FAR struct netdev_lowerhalf_s *dev,
++                             FAR netpkt_t *pkt);
++
+ static int wg_transmit(FAR struct netdev_lowerhalf_s *dev,
+                        FAR netpkt_t *pkt)
++{
++  int ret;
++  PB(t_x);
++  ret = wg_transmit_inner(dev, pkt);
++  PE(P_XMIT, t_x);
++  return ret;
++}
++
++static int wg_transmit_inner(FAR struct netdev_lowerhalf_s *dev,
++                             FAR netpkt_t *pkt)
+ {
+   FAR struct wg_netdev_s *priv = (FAR struct wg_netdev_s *)dev;
+   FAR struct ipv4_hdr_s *iphdr;
+@@ -1329,7 +1426,9 @@ static int wg_transmit(FAR struct netdev_lowerhalf_s *dev,
+       goto drop;
+     }
+ 
++  PB(t_co);
+   netpkt_copyout(dev, priv->plainbuf, pkt, len, 0);
++  PE(P_COPYOUT, t_co);
+   iphdr = (FAR struct ipv4_hdr_s *)priv->plainbuf;
+ 
+   if (((iphdr->vhl >> 4) & 0x0f) != 4)
+-- 
+2.49.0.windows.1
+
+
+From c0ec095d8084d538ebac46db91d16f349a16c796 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Thu, 31 Dec 2026 00:14:06 +0900
+Subject: [PATCH 2/2] PROFILING ONLY: message type and initiation counters
+
+---
+ drivers/net/wireguard/wireguard.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireguard/wireguard.c b/drivers/net/wireguard/wireguard.c
+index 22a0b08582..859fb80060 100644
+--- a/drivers/net/wireguard/wireguard.c
++++ b/drivers/net/wireguard/wireguard.c
+@@ -100,6 +100,9 @@ static const char *g_pname[P_N] =
+ };
+ 
+ static uint32_t g_pcyc[P_N];
++static uint32_t g_ptype[5];        /* enqueued datagrams by message type */
++static uint32_t g_pinit_try;
++static uint32_t g_pinit_fail;
+ static uint32_t g_pcnt[P_N];
+ static uint32_t g_plast;
+ 
+@@ -119,7 +122,8 @@ static void wg_prof_dump(void)
+     }
+ 
+   g_plast = now;
+-  if (g_pcnt[P_XMIT] == 0 && g_pcnt[P_RECV] == 0)
++  if (g_pcnt[P_XMIT] == 0 && g_pcnt[P_RECV] == 0 && g_pinit_try == 0 &&
++      g_ptype[1] == 0)
+     {
+       return;
+     }
+@@ -135,7 +139,13 @@ static void wg_prof_dump(void)
+       g_pcnt[i] = 0;
+     }
+ 
+-  syslog(LOG_INFO, "wgprof span=%lu\n", (unsigned long)span);
++  syslog(LOG_INFO, "wgprof span=%lu types=%lu/%lu/%lu/%lu init=%lu fail=%lu\n",
++         (unsigned long)span, (unsigned long)g_ptype[1],
++         (unsigned long)g_ptype[2], (unsigned long)g_ptype[3],
++         (unsigned long)g_ptype[4], (unsigned long)g_pinit_try,
++         (unsigned long)g_pinit_fail);
++  memset(g_ptype, 0, sizeof(g_ptype));
++  g_pinit_try = g_pinit_fail = 0;
+ }
+ 
+ /****************************************************************************
+@@ -286,6 +296,11 @@ static ssize_t wg_tx_enqueue(FAR struct wg_netdev_s *priv,
+     }
+ 
+   PB(t_enq);
++  if (len > 0 && ((FAR const uint8_t *)buf)[0] < 5)
++    {
++      g_ptype[((FAR const uint8_t *)buf)[0]]++;
++    }
++
+   out = kmm_malloc(sizeof(*out) + len);
+   if (out == NULL)
+     {
+@@ -615,8 +630,10 @@ static void wg_send_initiation(FAR struct wg_netdev_s *priv,
+       return;
+     }
+ 
++  g_pinit_try++;
+   if (!wg_create_init(&priv->wg, peer, &msg))
+     {
++      g_pinit_fail++;
+       return;
+     }
+ 
+-- 
+2.49.0.windows.1
+
