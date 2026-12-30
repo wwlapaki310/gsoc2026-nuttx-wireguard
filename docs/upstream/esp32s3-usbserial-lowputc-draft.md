@@ -60,5 +60,15 @@ the WireGuard series:
   RISC-V version does. If no host reads the port, low-level output can
   block once the FIFO is full. This is the same trade-off the RISC-V chips
   already make; say so in the PR.
+- Watch for: in the first soak attempt on this image the host lost the
+  USB serial port once (Windows: "device does not recognise the command"),
+  3 s after a syslog burst (`echo info > /proc/mempool`) while the console
+  driver was also printing iperf output. The board kept running (pings over
+  wg0 and wlan0 answered). A 10-minute targeted stress of exactly that mix
+  (145 rounds) did not reproduce it, and earlier serial timeouts happened
+  on images without this change, so it is not attributed to the patch. The
+  soak now logs such events as SERIAL_LOST; check its count before filing.
+  Polled writes from `up_putc()` and interrupt-driven writes from the
+  driver share the endpoint without a lock, as on the RISC-V chips.
 - Not tested: a panic in interrupt context (no crash happened during the
   run). The path is the same `up_putc()`.

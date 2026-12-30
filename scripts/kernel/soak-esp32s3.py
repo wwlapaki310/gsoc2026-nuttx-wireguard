@@ -11,6 +11,13 @@ seconds the script puts load on wg0:
     300-360 s  UDP PC -> board at --udp-mbit (stresses decrypt / RX)
     rest       idle: only pings and the tunnel keepalive
 
+In the idle part of every --wifi-drop-every-th cycle the board loses Wi-Fi
+on purpose, in turn by "wapi disconnect" and by "ifdown", for 30 s and for
+240 s (past REJECT_AFTER_TIME, so the tunnel needs a new handshake). It then
+reconnects with "wapi reconnect" (the saved /data/wapi.conf) and the script
+records how long until it is associated and until wg0 carries a ping again.
+A drop of the AP itself (router off) is not covered: that needs a person.
+
 Two threads ping the board from the PC all the time, once a second, over
 wg0 and over wlan0, so a stop can be told apart from a Wi-Fi drop. Every
 --interval seconds the script reads from the console:
@@ -27,9 +34,12 @@ printed by the board is in console.log. (On ESP32-S3 with the console on
 USB-Serial/JTAG this needs arch/xtensa/esp32s3 low-level output on that
 console; without it up_putc() prints nothing and a crash is silent.)
 
-If the console stops answering, the script records a HANG with what the
-two ping threads saw, waits, then resets the board (esptool hard reset),
-sets the clock if the tunnel does not come back, and goes on. The count of
+If the console stops answering, the script first reopens the port (a USB
+hiccup on the host is logged as SERIAL_LOST, with whether the board kept
+running), then asks over telnet on wlan0 whether the board still runs, and
+logs a HANG with that and with what the two ping threads saw. It waits two
+minutes, then resets the board (esptool hard reset), sets the clock if the
+tunnel does not come back, and goes on. The count of
 hangs and reboots is the main result, together with the resource series.
 
 Output: output/soak-YYYYmmdd-HHMMSS/{samples.csv,events.csv,ping.csv,
@@ -112,7 +122,9 @@ class Soak:
         self.handshakes = 0
         self.prev_age = None
         self.prev_uptime = None
-        self.counts = {'hang': 0, 'reboot': 0, 'load_cycles': 0}
+        self.counts = {'hang': 0, 'reboot': 0, 'serial_lost': 0, 'load_cycles': 0,
+                       'wifi_drops': 0, 'wifi_drop_failed': 0}
+        self.drops = []
         self.stack_max = {}
         self.phase = 'start'
         self.con = None
@@ -274,23 +286,83 @@ class Soak:
         self.event('TUNNEL', 'still down')
         return False
 
-    def recover(self):
-        self.counts['hang'] += 1
-        pw, pl = self.ping_wg, self.ping_lan
-        detail = ('console silent; last reply over wg0 %.0f s ago, over wlan0 %.0f s ago; '
-                  'recent wg0 %s; wlan0 %s' % (time.time() - pw.last_ok, time.time() - pl.last_ok,
-                                               pw.recent[-3:], pl.recent[-3:]))
-        self.event('HANG', detail)
+    def telnet(self, line, host=None, wait=4):
+        """Run one NSH command over telnet on wlan0: a second way in when
+        the USB console is gone. Returns the text, or None."""
+        import socket
         try:
-            self.con.drain(5)
-            self.flush_log()
+            t = socket.create_connection((host or self.lan, 23), timeout=5)
+            t.settimeout(0.5)
+            buf = b''
+            end = time.time() + 2
+            while time.time() < end:
+                try:
+                    buf += t.recv(4096)
+                except socket.timeout:
+                    pass
+            t.sendall(line.encode() + b'\r\n')
+            buf = b''
+            end = time.time() + wait
+            while time.time() < end:
+                try:
+                    buf += t.recv(4096)
+                except socket.timeout:
+                    pass
+            t.sendall(b'exit\r\n')
+            t.close()
+            return re.sub(rb'\xff[\xfb-\xfe].|\xff.', b'', buf).decode('utf-8', 'replace')
+        except Exception:
+            return None
+
+    def recover(self):
+        """The console did not answer. In order: reopen the port (a host-side
+        USB hiccup), ask over telnet whether the board still runs, wait to
+        see if it comes back, and only then reset it."""
+        pw, pl = self.ping_wg, self.ping_lan
+        pings = ('last reply over wg0 %.0f s ago, over wlan0 %.0f s ago'
+                 % (time.time() - pw.last_ok, time.time() - pl.last_ok))
+        for _ in range(3):
+            try:
+                self.open_console()
+                if self.alive():
+                    up = self.cmd('cat /proc/uptime', wait=2)
+                    m = re.search(r'^\s*([\d.]+)\s*$', up, re.M)
+                    u = float(m[1]) if m else None
+                    rebooted = (u is not None and self.prev_uptime is not None
+                                and u + 5 < self.prev_uptime)
+                    self.counts['serial_lost'] += 1
+                    self.event('SERIAL_LOST', 'port reopened; board %s (uptime %s s); %s'
+                               % ('had rebooted' if rebooted else 'kept running', u, pings))
+                    if rebooted:
+                        self.counts['reboot'] += 1
+                        self.prev_age = None
+                        self.ensure_tunnel()
+                    self.prev_uptime = u
+                    self.abort_iperf()
+                    return
+            except Exception:
+                pass
+            time.sleep(10)
+        tel = self.telnet('cat /proc/uptime')
+        alive = bool(tel and re.search(r'\d+\.\d+', tel))
+        self.counts['hang'] += 1
+        self.event('HANG', 'console gone after reopening; telnet %s; %s; recent wg0 %s; wlan0 %s'
+                   % ('answers (uptime %s)' % re.search(r'\d+\.\d+', tel)[0] if alive
+                      else 'does not answer', pings, pw.recent[-3:], pl.recent[-3:]))
+        if alive:
+            for line in ('ps', 'free', 'ifconfig'):
+                out = self.telnet(line, wait=5) or ''
+                with self.lock:
+                    self.clog.write('\n[%s] telnet >>> %s\n%s\n' % (now(), line, vp.SECRET.sub(r'\1: ***', out)))
+            self.clog.flush()
+        time.sleep(120)
+        try:
+            self.open_console()
+            if self.alive():
+                self.event('HANG_END', 'console answered again without a reset')
+                return
         except Exception:
             pass
-        # Leave it alone for a while: does it come back by itself?
-        time.sleep(120)
-        if self.alive():
-            self.event('HANG_END', 'console answered again without a reset')
-            return
         try:
             self.con.s.close()
         except Exception:
@@ -355,12 +427,61 @@ class Soak:
             return th
 
         steps = [('tcp_tx', 180, tcp_tx, tcp_tx_end), ('tcp_rx', 120, tcp_rx, tcp_rx_end),
-                 ('udp_rx', 60, udp_rx, tcp_rx_end),
-                 ('idle', max(60, a.cycle - 360), lambda: None, None)]
+                 ('udp_rx', 60, udp_rx, tcp_rx_end)]
         for name, secs, start, stop in steps:
             if not self.run_phase(name, secs, start, stop):
                 return False
         self.counts['load_cycles'] += 1
+        idle = max(60, a.cycle - 360)
+        t_idle = time.time()
+        if a.wifi_drop_every and self.counts['load_cycles'] % a.wifi_drop_every == 0:
+            if not self.wifi_drop():
+                return False
+        rest = idle - (time.time() - t_idle)
+        if rest > 0 and not self.run_phase('idle', rest, lambda: None, None):
+            return False
+        return True
+
+    # The Wi-Fi drops, in turn: the station leaves the AP (wapi disconnect),
+    # or the interface goes down (ifdown), each for a short and a long time.
+    # Long = past REJECT_AFTER_TIME (180 s), so the old session has expired
+    # and only a new handshake brings the tunnel back.
+    DROPS = [('disconnect', 30), ('ifdown', 30), ('disconnect', 240), ('ifdown', 240)]
+
+    def wifi_drop(self):
+        how, secs = self.DROPS[self.counts['wifi_drops'] % len(self.DROPS)]
+        self.counts['wifi_drops'] += 1
+        self.phase = 'wifi_%s_%d' % (how, secs)
+        self.event('WIFI_DROP', '%s for %d s' % (how, secs))
+        self.cmd('wapi disconnect wlan0' if how == 'disconnect' else 'ifdown wlan0', wait=5)
+        end = time.time() + secs
+        while time.time() < end:
+            if not self.sample():
+                return False
+            time.sleep(max(0, min(self.a.interval - 15, end - time.time())))
+        t0 = time.time()
+        if how == 'ifdown':
+            self.cmd('ifup wlan0', wait=8)
+        self.cmd('wapi reconnect wlan0', wait=20)
+        assoc = wg = None
+        while time.time() - t0 < 180:
+            if assoc is None and 'RUNNING' in self.cmd('ifconfig wlan0', wait=3):
+                assoc = round(time.time() - t0)
+            if assoc is not None:
+                out = self.cmd('ping -c 1 %s' % self.a.pc_wg, wait=3)
+                if re.search(r'1 received', out):
+                    wg = round(time.time() - t0)
+                    break
+            time.sleep(2)
+        addr = vp.board_addr(self.con, 'wlan0')
+        d = {'how': how, 'secs': secs, 'assoc_after_s': assoc, 'wg0_after_s': wg,
+             'wlan0_addr_same': addr == self.lan}
+        self.drops.append(d)
+        if wg is None:
+            self.counts['wifi_drop_failed'] += 1
+        self.event('WIFI_BACK', json.dumps(d))
+        if wg is None:                      # leave it to recover the normal way
+            self.cmd('wapi reconnect wlan0', wait=20)
         return True
 
     @staticmethod
@@ -374,6 +495,7 @@ class Soak:
 
     def summary(self):
         s = dict(self.counts, handshakes=self.handshakes, stack_max=self.stack_max,
+                 wifi_drop_results=self.drops,
                  hours=round((time.time() - self.t0) / 3600, 2), dir=self.dir,
                  board=getattr(self, 'uname', '?'), args=vars(self.a))
         json.dump(s, open(os.path.join(self.dir, 'summary.json'), 'w'), indent=1)
@@ -387,6 +509,7 @@ class Soak:
         self.uname = next((l.strip() for l in self.cmd('uname -a').splitlines()
                            if 'NuttX' in l), '?')
         lan = vp.board_addr(self.con, 'wlan0')
+        self.lan = lan
         self.flush_log()
         if not lan:
             sys.exit('wlan0 has no address')
@@ -405,8 +528,10 @@ class Soak:
         self.phase = 'end'
         self.sample()
         s = self.summary()
-        self.event('END', json.dumps({k: s[k] for k in ('hang', 'reboot', 'load_cycles',
-                                                         'handshakes', 'hours')}))
+        self.event('END', json.dumps({k: s[k] for k in ('hang', 'reboot', 'serial_lost',
+                                                         'load_cycles', 'wifi_drops',
+                                                         'wifi_drop_failed', 'handshakes',
+                                                         'hours')}))
 
 
 def main():
@@ -416,6 +541,8 @@ def main():
     ap.add_argument('--cycle', type=int, default=900, help='seconds per load cycle')
     ap.add_argument('--interval', type=int, default=60, help='seconds between samples')
     ap.add_argument('--udp-mbit', type=float, default=10.0)
+    ap.add_argument('--wifi-drop-every', type=int, default=2,
+                    help='drop Wi-Fi in the idle part of every Nth cycle (0 = never)')
     ap.add_argument('--pc-wg', default='10.10.0.1')
     ap.add_argument('--board-wg', default='10.10.0.2')
     ap.add_argument('--out', default='output')
