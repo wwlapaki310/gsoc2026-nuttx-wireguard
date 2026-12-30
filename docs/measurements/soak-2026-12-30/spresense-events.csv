@@ -1,0 +1,2 @@
+time,elapsed_s,event,detail
+2026-12-30T17:58:13,3,START,NuttX  13.0.1 cec617df-dirty Sep 27 2026 14:30:35 arm spresense; 12.0 h

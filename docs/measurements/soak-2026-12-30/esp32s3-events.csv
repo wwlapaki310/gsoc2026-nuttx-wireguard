@@ -1,0 +1,18 @@
+time,elapsed_s,event,detail
+2026-12-30T17:56:29,5,START,NuttX  13.1.1 a3dc2697ab-dirty Dec 30 2026 08:03:16 xtensa esp32s3-devkit; wlan0 192.168.0.152; 12.0 h
+2026-12-30T17:56:40,16,PHASE,tcp_tx
+2026-12-30T17:59:53,209,LOAD,tcp board->pc 1.36 Mbit/s
+2026-12-30T17:59:56,212,PHASE,tcp_rx
+2026-12-30T18:02:02,338,PHASE,udp_rx
+2026-12-30T18:03:11,406,PHASE,idle
+2026-12-30T18:12:11,946,PHASE,tcp_tx
+2026-12-30T18:15:24,1139,LOAD,tcp board->pc 1.42 Mbit/s
+2026-12-30T18:15:27,1143,PHASE,tcp_rx
+2026-12-30T18:17:33,1269,PHASE,udp_rx
+2026-12-30T18:18:41,1337,WIFI_DROP,disconnect for 30 s
+2026-12-30T18:19:45,1401,WIFI_BACK,"{""how"": ""disconnect"", ""secs"": 30, ""assoc_after_s"": 23, ""wg0_after_s"": 26, ""wlan0_addr_same"": true}"
+2026-12-30T18:19:45,1401,PHASE,idle
+2026-12-30T18:27:41,1877,PHASE,tcp_tx
+2026-12-30T18:30:54,2070,LOAD,tcp board->pc 1.35 Mbit/s
+2026-12-30T18:30:57,2073,PHASE,tcp_rx
+2026-12-30T18:33:04,2199,PHASE,udp_rx

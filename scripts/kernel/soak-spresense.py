@@ -33,6 +33,8 @@ import time
 import serial
 
 SECRET = re.compile(r'(?i)(private[ _-]?key|preshared[ _-]?key)\s*[:=]?\s*\S+')
+# ps shows the gs2200m daemon's arguments: the Wi-Fi SSID and passphrase.
+WIFI_ARGS = re.compile(r'(gs2200m)[ \t]+\S+[ \t]+\S+')
 TASKS = ('Idle_Task', 'hpwork', 'lpwork', 'cxd56_pm_task', 'spresense_main',
          'gs2200m', 'wg_rx', 'NTP_daemon', 'telnetd')
 
@@ -94,6 +96,7 @@ class Run:
                 if buf.rstrip().endswith(b'nsh>') and time.time() - t > 0.5:
                     break
             out = SECRET.sub(r'\1: ***', buf.decode('utf-8', 'replace'))
+            out = WIFI_ARGS.sub(r'\1 *** ***', out)
         except Exception as e:
             out = ''
             self.clog.write('[%s] console error %r\n' % (now(), e))
