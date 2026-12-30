@@ -1,0 +1,41 @@
+From b56a07c6f245edbc39e5707d2d1d49080db86327 Mon Sep 17 00:00:00 2001
+From: satoru akita <wwlap24@gmail.com>
+Date: Wed, 30 Dec 2026 16:57:56 +0900
+Subject: [PATCH] arch/xtensa/esp32s3: Print low-level output on the
+ USB-Serial/JTAG console.
+
+With CONFIG_ESP32S3_USBSERIAL as the console, CONSOLE_UART is not
+defined and xtensa_lowputc() did nothing.  up_putc() and with it the
+default syslog channel, assertion and panic output were lost: a board
+that crashes prints nothing.
+
+Send the character through esp32s3_usbserial_write() in that case, as
+esp_lowputc.c does for the RISC-V Espressif chips.
+---
+ arch/xtensa/src/esp32s3/esp32s3_lowputc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/xtensa/src/esp32s3/esp32s3_lowputc.c b/arch/xtensa/src/esp32s3/esp32s3_lowputc.c
+index 10356529f7..1e4d087c9e 100644
+--- a/arch/xtensa/src/esp32s3/esp32s3_lowputc.c
++++ b/arch/xtensa/src/esp32s3/esp32s3_lowputc.c
+@@ -54,6 +54,10 @@
+ 
+ #include "esp32s3_lowputc.h"
+ 
++#ifdef CONFIG_ESP32S3_USBSERIAL
++#  include "esp32s3_usbserial.h"
++#endif
++
+ /****************************************************************************
+  * Pre-processor Definitions
+  ****************************************************************************/
+@@ -1023,6 +1027,8 @@ void xtensa_lowputc(char ch)
+   /* Then send the character */
+ 
+   esp32s3_lowputc_send_byte(priv, ch);
++#elif defined(CONFIG_ESP32S3_USBSERIAL)
++  esp32s3_usbserial_write(ch);
+ #endif /* CONSOLE_UART */
+ }
+ 
