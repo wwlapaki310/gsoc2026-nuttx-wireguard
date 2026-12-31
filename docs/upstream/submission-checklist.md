@@ -849,7 +849,7 @@ upstream の変更に合わせて直したもの(詳しくは [evidence/rebase-2
 | RISC-V BUILD_PROTECTED `rv-virt:pnsh64`(`build-pnsh-wg.sh` + `verify-pnsh-wg.sh` を 5 回) | **5/5 PASS** |
 | CMake/Ninja(`build-cmake-wg.sh sim:nsh`) | **PASS**(`wireguard.c.o` `wg_crypto.c.o` `wg_noise.c.o` `wg_tai64n.c.o` `wg_main.c.o`) |
 | 文書(python 3.10、`pipenv sync && pipenv run make html`、`-W`) | **upstream 側の理由で FAIL**: `-W` のもとで `Documentation/ReleaseNotes/NuttX-13.2.0.md:document isn't included in any toctree`。upstream が足したリリースノートで、この系列は触っていない。止まったのは全文書を読み終えた後の整合性の検査で、`wireguard.rst` と `wg` の文書を読む段階では警告なし。`pr-2612b` では警告 0(§8.2) |
-| PR-C の修正前後(`verify-prc-before-after.sh`、`CRYPTO_SW_CHACHAPOLY` を足した) | まだ(スクリプトは直した) |
+| PR-C の修正前後(`verify-prc-before-after.sh`、`CRYPTO_SW_CHACHAPOLY` を足した) | 修正後(`4e4748a2e2`)`crypto test OK`。KAT はそのまま `chachapoly.c` だけ `c00567aab3` に戻すと `Failed chacha20poly1305 encrypt #1` / `crypto test failed` |
 | ESP32-S3 実機(`98b968fe32` + PR-R = `b402b0e5e6`、apps `3d1b0560a`) | **トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 へ 5/5**。ログ: [evidence/rebase-2701/esp32s3.log](evidence/rebase-2701/esp32s3.log) |
 
 ### 10.3 まだやっていないこと

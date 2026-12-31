@@ -74,6 +74,7 @@ wg0 は内部で UDP ソケットを使うので、下の sim 試験一式と実
 | RISC-V PROTECTED `pnsh64` | **5/5 PASS** |
 | CMake/Ninja `sim:nsh` | **PASS** |
 | 文書ビルド(`-W`) | upstream のリリースノート `NuttX-13.2.0.md` が toctree に無いという upstream 側の理由で FAIL。この系列の文書には警告なし |
+| PR-C の修正前後(sim、`CRYPTO_SW_CHACHAPOLY`) | 修正後 `crypto test OK`、`chachapoly.c` だけ `c00567aab3` に戻すと `Failed chacha20poly1305 encrypt #1` |
 | ESP32-S3 実機 | **トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 にも 5/5**。下記 |
 
 ### ESP32-S3 実機([esp32s3.log](esp32s3.log))
@@ -88,4 +89,3 @@ wg0 は内部で UDP ソケットを使うので、下の sim 試験一式と実
 
 - PR-K0 の Spresense 冷えた起動(USB の抜き差しが要る)。中身は `pr-2612s` から変えていないので、[rtc-coldboot-2026-12-30](../rtc-coldboot-2026-12-30/README.md) のログをそのまま使う。
 - PR-L の ESP32-S3 での再確認(内容は変えていない)。
-- PR-C の修正前後の再実行。PR-C は試験を `#ifdef` で囲んだだけ。
