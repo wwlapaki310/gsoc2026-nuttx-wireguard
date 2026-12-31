@@ -855,4 +855,4 @@ upstream の変更に合わせて直したもの(詳しくは [evidence/rebase-2
 ### 10.3 まだやっていないこと
 
 - PR-K0: 修正ありの冷えた起動は `ff61561868` で NSH まで起動した([evidence/rebase-2701/spresense-k0-coldboot.log](evidence/rebase-2701/spresense-k0-coldboot.log))。修正なしの側は新しい土台では取り直していない(§8.2 のログを使う)。
-- PR-L の ESP32-S3 での再確認。中身は `pr-2612s` から変えていない。
+- PR-L: `24d860ff1e` を足した ESP32-S3 のイメージで `/proc/mempool` の表がコンソールに出た([evidence/rebase-2701/esp32s3-lowputc.log](evidence/rebase-2701/esp32s3-lowputc.log))。
