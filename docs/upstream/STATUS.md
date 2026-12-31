@@ -38,7 +38,7 @@ flowchart LR
   K1 --> A["PR-A<br>wg コマンド<br>(nuttx-apps)"]
   N["PR-N<br>書式検査の設定"] --> A
   K1 --> D["PR-D<br>wg コマンドの説明書"]
-  A -.一緒に出す.- D
+  A -. 一緒に出す .- D
 ```
 
 **なぜこの順番か**
