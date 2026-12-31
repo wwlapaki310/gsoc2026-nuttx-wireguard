@@ -1,0 +1,26 @@
+nsh> uname -a
+NuttX  13.1.1 c963ad98c5-dirty Dec 30 2026 15:34:10 xtensa esp32s3-devkit
+nsh> uptime
+01:33:40 up  0:00, load average: 0.02, 0.02, 0.02
+nsh> ifconfig wg0
+ifconfig wg0
+wg0	Link encap:UNSPEC at RUNNING mtu 1420
+nsh> ifconfig wlan0
+ifconfig wlan0
+wlan0	Link encap:Ethernet HWaddr xx at RUNNING mtu 1500
+	inet addr:192.168.0.152 DRaddr:192.168.0.1 Mask:255.255.255.0
+nsh> ping -c 5 8.8.8.8
+5 packets transmitted, 0 received, 100% packet loss, time 5010 ms
+nsh> ping -c 5 192.168.0.1
+5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+nsh> ifdown wg0
+ifdown wg0
+ifdown wg0...OK
+nsh> ping -c 5 8.8.8.8
+5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+nsh> ifup wg0
+ifup wg0
+ifup wg0...OK
+nsh> ifconfig wg0
+ifconfig wg0
+wg0	Link encap:UNSPEC at RUNNING mtu 1420

@@ -48,7 +48,7 @@ After the power-off the clock stayed at 1970: NTP did not reach its server. The 
 
 Without `CONFIG_NET_ROUTE`, `netdev_findby_ripv4addr()` sends traffic outside every local subnet to `netdev_default()`, the first device in registration order that is up. The driver registers `wg0` at start-up, before Wi-Fi, which registers late. So while `wg0` is up it takes all off-subnet traffic, and the tunnel drops whatever its allowed-ips do not cover. On this board that left a loop: no NTP, a 1970 clock, the PC refusing the board's handshakes, and no tunnel.
 
-It did not show before because the clock started from the corrupted value, and the PC had accepted that value. It is a behaviour of the driver series under review, so it is listed as an owner decision in [STATUS.md](../../upstream/STATUS.md).
+It did not show before because the clock started from the corrupted value, and the PC had accepted that value. The cause is `netdev_default()` in the NuttX core, not the driver. A fix that prefers a device with a default router is on `pr-2612s/netdev-default-router`, with before and after logs in [evidence/netdev-default-2026-12-31](../../upstream/evidence/netdev-default-2026-12-31/README.md). Whether to submit it is in [STATUS.md](../../upstream/STATUS.md).
 
 
 ## Possible upstream reports (owner decides; nothing was sent)

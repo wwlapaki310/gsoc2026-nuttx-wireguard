@@ -545,6 +545,80 @@ text and evidence: [rtc-hires-wdog-regression-draft.md](rtc-hires-wdog-regressio
 
 ---
 
+## PR-R — `net/netdev: Prefer a device with a default router in netdev_default().`
+
+Target: apache/nuttx, branch `pr-2612s/netdev-default-router` (1 signed commit,
+`8157cf04da` on `cc6d5de3c5`). Independent of WireGuard, but found with it.
+Evidence: [evidence/netdev-default-2026-12-31](evidence/netdev-default-2026-12-31/README.md).
+
+```markdown
+## Summary
+
+  * Why: without CONFIG_NET_ROUTE, traffic for an address outside every
+    local subnet goes to netdev_default(), which returned the first device
+    that is up. A device without a router that was registered first takes
+    that traffic: a tunnel such as tun0 or wg0, registered at start-up,
+    comes before a Wi-Fi device that registers late. On an ESP32-S3 with
+    wg0 up, pings to 8.8.8.8 and the NTP client's requests went into wg0
+    and were dropped; with wg0 down they went out of wlan0.
+  * What: net/netdev/netdev_default.c only.
+  * How: return the first up device that has a default router (IPv4
+    d_draddr or IPv6 d_ipv6draddr). Only if no up device has one, return
+    the first up device, as before. Loopback and CAN are still skipped.
+  * <optional> AI disclosure paragraph.
+
+## Impact
+
+  * Is new feature added? Is existing feature changed? Changed: which
+    device netdev_default() returns when more than one is up.
+  * Impact on user? YES for boards with more than one device up where the
+    first one has no router: traffic without a route now leaves through
+    the device that has one. NO for boards with one device, or where the
+    first up device already has a router.
+  * Impact on build? NO.
+  * Impact on hardware? NO.
+  * Impact on documentation? NO.
+  * Impact on security? NO.
+  * Impact on compatibility? A setup that relied on a device without a
+    router getting the traffic (for example a point-to-point link meant
+    as the default) now needs CONFIG_NET_ROUTE and a route for that.
+
+## Testing
+
+  * Build Host: Linux x86_64 container (Ubuntu 24.04), xtensa-esp32s3-elf-gcc.
+  * Target: esp32s3-devkit:wifi, plus a WireGuard device wg0
+    (10.10.0.2/24, no router). wlan0 gets 192.168.0.152/24 and the
+    router 192.168.0.1 from DHCP. CONFIG_NET_ROUTE is not set.
+
+  Testing logs before change (wg0 up and running):
+
+  ```
+  nsh> ping -c 5 8.8.8.8
+  5 packets transmitted, 0 received, 100% packet loss, time 5010 ms
+  nsh> ifdown wg0
+  ifdown wg0...OK
+  nsh> ping -c 5 8.8.8.8
+  5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+  ```
+
+  Testing logs after change (wg0 up and running):
+
+  ```
+  nsh> ping -c 5 8.8.8.8
+  5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+  nsh> ping -c 5 10.10.0.1
+  5 packets transmitted, 5 received, 0% packet loss, time 5000 ms
+  ```
+
+  sim:wireguard with the WireGuard series: the regression suite passes.
+
+## PR verification Self-Check
+
+  (same five boxes as PR-C)
+```
+
+---
+
 ## PR-L — `arch/xtensa/esp32s3: Print low-level output on the USB-Serial/JTAG console.`
 
 Target: apache/nuttx, branch `pr-2612s/esp32s3-usbserial-lowputc` (1 signed commit,
