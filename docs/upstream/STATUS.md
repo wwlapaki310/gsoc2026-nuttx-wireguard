@@ -119,6 +119,7 @@ PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の�
 - 数値は **ESP32-S3 1 台、AP 1 台、PC 1 台での参考値**です。PR にもそう書いています。TCP は wlan0 2.95 / wg0 1.59 Mbit/s です。
 - **一番重いのは、暗号化した UDP をもう一度ネットワークスタックに通して送るところ**(全体の 37 %)です。暗号化は 11 %、コピーは 3 % でした。
 - 改善するなら、ソケットを通さずに外側のデバイスへ直接渡す形(Linux の `udp_tunnel_xmit_skb()` と同じ考え方)です。設計の変更なので、マージの後の課題にしました。
+- **Spresense では TCP の速度は測れない**(アプリの通信が wg0 を通らないため)。代わりに暗号の処理時間を ESP32-S3 と比べた: 1420 バイトの暗号化は Spresense 347 µs、ESP32-S3 370 µs で、ほぼ同じ(どちらも暗号だけなら約 32 Mbit/s)。暗号はどちらのボードでも速度を決めていない。[spresense-crypto-2026-12-31](../measurements/spresense-crypto-2026-12-31/README.md)
 - 詳しく: [esp32s3-wg-prof-2026-12-31](../measurements/esp32s3-wg-prof-2026-12-31/README.md)、[esp32s3-wg-perf-2026-12](../measurements/esp32s3-wg-perf-2026-12/README.md)
 
 ## 知っておくとよいこと
