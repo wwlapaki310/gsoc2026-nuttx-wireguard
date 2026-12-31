@@ -1,5 +1,7 @@
 # upstream (apache/nuttx-apps) マージ戦略
 
+> **2026-12-31 注:** これは履歴の文書です。今の全体像、PR の順番、判断することは [STATUS.md](STATUS.md) を見てください。
+
 > **対象版: apps / FLAT(履歴)。** この文書は **apps 版**を `apache/nuttx-apps` に出す前提の
 > 旧マージ戦略。**現行の提出対象はカーネル版**で、その計画は
 > [in-kernel-plan.md](in-kernel-plan.md)、状況は [in-kernel-status.md](in-kernel-status.md)、

@@ -4,11 +4,55 @@
 
 ## 一言で
 
-出す 7 本は、**署名つきで fork に揃っています**。検査と実機ログ(ESP32-S3)もあります。本家(apache/*)には**何も出していません**。出すかどうか、いつ出すかは、オーナーが決めます。
+出す PR は 8 本です。全部 **署名つきで fork に揃っています**。検査と実機ログ(ESP32-S3)もあります。本家(apache/*)には**何も出していません**。出すかどうか、いつ出すかは、オーナーが決めます。
+
+## 全体像(初めて読む人向け)
+
+本家に入れたいのは「NuttX で WireGuard が使えるようになること」です。そのために出すものは、役割で 3 つに分かれます。
+
+1. **WireGuard そのもの(3 本)**
+   - PR-K1: カーネルの中の `wg0` デバイス
+   - PR-A: それを設定する `wg` コマンド
+   - PR-D: `wg` コマンドの説明書
+2. **WireGuard を入れるために、先に直しておく本家の部品(2 本)**
+   - PR-C: 暗号の部品(ChaCha20-Poly1305)のバグ。これがあると、Linux などの普通の WireGuard 相手には最初の 1 パケットしか通らない。
+   - PR-N: 書式検査ツールの設定。持ち込んだ暗号コードを検査から外す。これがないと、PR-A の自動検査が落ちる。
+3. **作業の途中で見つけた、本家のバグの修正(3 本)**
+   - PR-K0: Spresense が電源を入れても起動しない。
+   - PR-L: ESP32-S3 の USB コンソールに、起動直後のメッセージが出ない。
+   - PR-R: wg0 のようなデバイスが、インターネット向けの通信を横取りする。
+
+   どれも WireGuard が無くても起きる問題なので、WireGuard とは関係なく、いつでも出せます。
+
+矢印は「先に入っている必要がある」という意味です。
+
+```mermaid
+flowchart LR
+  subgraph indep["いつでも出せる(独立したバグ修正)"]
+    K0["PR-K0<br>Spresense 起動"]
+    L["PR-L<br>ESP32-S3 コンソール"]
+    R["PR-R<br>既定デバイスの選び方"]
+  end
+  C["PR-C<br>暗号の修正"] --> K1["PR-K1<br>wg0 デバイス"]
+  dev["dev@ への相談"] --> K1
+  K1 --> A["PR-A<br>wg コマンド<br>(nuttx-apps)"]
+  N["PR-N<br>書式検査の設定"] --> A
+  K1 --> D["PR-D<br>wg コマンドの説明書"]
+  A -.一緒に出す.- D
+```
+
+**なぜこの順番か**
+- 本家のレビューでは、小さくて意図がはっきりした PR ほど早く通ります。そこで、独立した修正(K0、L、R、C、N)を先に出し、レビューする人に「この人の PR はきちんとしている」と知ってもらってから、大きな K1 を出します(2026-12-30 のオーナー判断)。
+- **dev@** は、Apache NuttX の開発者向けメーリングリスト(dev@nuttx.apache.org)です。WireGuard のような大きな新機能は、PR の前にここで「こういうものを入れたい」と相談するのが作法です。K1 はその後に出します。
+- PR-A は、K1 が決めるカーネルとのやりとりの形(ioctl)を使います。だから K1 の後になります。PR-N が入っていないと、A の自動検査が落ちます。
+- PR-D は nuttx 側の説明書ですが、説明しているのは nuttx-apps 側のコマンドなので、A と一緒に出します。
+- PR-R が入る前に K1 だけが入った場合でも、`CONFIG_NET_ROUTE` を有効にして経路を設定すれば同じ問題は避けられます。
+
+**名前の付け方**: K = Kernel(nuttx 本体)、A = Apps(nuttx-apps)、D = Documentation、C = Crypto、N = Nxstyle(書式検査)、L = Lowputc(低レベル出力)、R = Router(既定デバイス)。K0 は「K1 より前に出す小さなカーネル修正」という意味です。
 
 ## 出す PR と順番
 
-小さく独立したものから出す(2026-12-30 のオーナー判断)。
+小さく独立したものから出す(2026-12-30 のオーナー判断)。「順」が同じものは、どれから出してもかまいません。
 
 | 順 | PR | 内容 | ブランチ(fork、署名つき) | 依存 | 状態 |
 |---|---|---|---|---|---|
@@ -22,6 +66,27 @@
 | 4 | PR-D | `wg` コマンドの文書 | `pr-2612s/doc-system-wg` | PR-K1 のマージ | PR-A と一緒 |
 
 PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の草稿: [dev-list-proposal.md](dev-list-proposal.md)。
+
+## PR ではなく「報告」だけするもの(候補)
+
+途中で見つけた本家の問題のうち、修正の PR までは用意していないものです。報告(issue)の草稿があるものもあります。どれも、出すかどうかはオーナーが決めます。
+
+| 何が | どう困るか | 草稿・記録 | 状態 |
+|---|---|---|---|
+| master の TCP が遅い(`24457324fd`、#22089 の送信バッファ既定値) | IOB の少ないボード(ESP32-S3 など)で、TCP の送信速度が半分になる。WireGuard とは無関係 | [tcp-default-sndbuf-regression-draft.md](tcp-default-sndbuf-regression-draft.md) | 草稿あり |
+| `netutils/ntpclient` が ±2³¹ 秒(約 68 年)を超えるずれを直せない | 時計が大きく狂ったボードは直らない。1970 年から始まるボードは 2038 年以降に時刻を合わせられない | [esp32s3-clock-2026-12-31](../measurements/esp32s3-clock-2026-12-31/README.md) | 記録のみ |
+| ESP の RTC 時刻(`rtc_time_us`)が巨大な値に壊れる | 時計が 44763 年から始まる。きっかけは未証明。ESP-IDF と同じコードなので、報告先は Espressif | 同上 | きっかけの再現が先 |
+| Spresense の Wi-Fi(GS2200M、usrsock)の ioctl の不具合 2 つ | wg0 のような 2 つ目のデバイスと一緒に使うと困る | [gs2200m-usrsock-issue-draft.md](gs2200m-usrsock-issue-draft.md) | 草稿あり(2026-09) |
+
+## 文書の地図(どれを読めばよいか)
+
+- **今の状況と判断すること**: この STATUS.md と #23。
+- **PR に貼る本文(英語)**: [pr-drafts.md](pr-drafts.md)
+- **dev@ に送るメールの草稿**: [dev-list-proposal.md](dev-list-proposal.md)
+- **検査の詳しい結果、ブランチと SHA の一覧**: [submission-checklist.md](submission-checklist.md) の §9
+- **修正前後のログ**: [evidence/](evidence/) の下
+- **測定(性能・連続運転・時計)**: [../measurements/](../measurements/) の下
+- **古い計画や記録(履歴)**: `merge-strategy.md`、`remaining-work.md`、`handoff.md`、`in-kernel-plan.md`、`in-kernel-status.md`、`upstream-strategy.md` など。中に「これが正本」と書いてあっても、2026-12-31 時点ではこの STATUS.md が優先です。
 
 ## オーナーが決めること
 

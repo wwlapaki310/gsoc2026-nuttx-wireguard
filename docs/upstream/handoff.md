@@ -1,5 +1,7 @@
 # Handoff — what is left, how to do it, and what will waste your time
 
+> **2026-12-31 注:** これは履歴の文書です。今の全体像、PR の順番、判断することは [STATUS.md](STATUS.md) を見てください。
+
 ## Submission-series follow-up (2026-09-29)
 
 The local upstream rebase, three-part submission series, and complete reachable

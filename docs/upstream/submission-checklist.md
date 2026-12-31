@@ -779,6 +779,7 @@ NXDoom の PR(apache/nuttx-apps#3869、apache/nuttx#20774)で受けた指摘を�
 | PR-N | `pr-2612s/nxstyle-wg` | `6f55527767` |
 | PR-K0 | `pr-2612s/rtc-tick-fallback` | `4f3a248fd1` |
 | PR-L | `pr-2612s/esp32s3-usbserial-lowputc` | `0f40c4c3d7` |
+| PR-R | `pr-2612s/netdev-default-router` | `8157cf04da`(2026-12-31 追加。証跡は [evidence/netdev-default-2026-12-31](evidence/netdev-default-2026-12-31/README.md)) |
 | PR-A | apps `pr-2612s/system-wg` | `73c31191a` / `3c83e663b` |
 
 すべて fork に push 済み。各 `pr-2612s` の木は、対応する未署名ブランチ(`pr-2612c` と、PR-N / PR-K0 / PR-L は元のブランチ)と**同一**(`git rev-parse <branch>^{tree}` で確認)。

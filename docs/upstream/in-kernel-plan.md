@@ -1,5 +1,7 @@
 # カーネル側移行計画: `drivers/net/wireguard.c` + `wg` クライアント
 
+> **2026-12-31 注:** これは履歴の文書です。今の全体像、PR の順番、判断することは [STATUS.md](STATUS.md) を見てください。
+
 最終更新: 2026-09-18(v2、3 名の専門家レビューを反映。§6)。状態: **多くが実装済み**(この文書は
 当初の *計画*)。**計画と実装済み/検証済みを混同しないこと** — 実際に何が動き何が未了かは
 [in-kernel-status.md](in-kernel-status.md)(現状)と [verification-matrix.md](verification-matrix.md)

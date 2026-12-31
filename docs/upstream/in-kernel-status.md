@@ -1,5 +1,7 @@
 # カーネル移行 実装状況メモ
 
+> **2026-12-31 注:** これは履歴の文書です。今の全体像、PR の順番、判断することは [STATUS.md](STATUS.md) を見てください。
+
 **現在の残件・作業順（2026-09-28）:** [remaining-work.md](remaining-work.md)。
 実測の正本は [verification-matrix.md](verification-matrix.md)、公開報告は
 [Discussion #18](https://github.com/wwlapaki310/gsoc2026-nuttx-wireguard/discussions/18)。

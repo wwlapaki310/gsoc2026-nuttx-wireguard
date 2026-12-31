@@ -37,7 +37,7 @@ How to use:
 
 Order and dependencies (merge-strategy.md §2, owner's decision 2026-12-30:
 small independent fixes first):
-PR-K0 (RTC) and PR-L (USB console) any time ; PR-C → (dev@) → PR-K1 ; PR-N ;
+PR-K0 (RTC), PR-L (USB console) and PR-R (netdev_default) any time ; PR-C → (dev@) → PR-K1 ; PR-N ;
 then PR-A (nuttx-apps) paired with PR-D.
 
 ---
