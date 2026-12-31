@@ -4,14 +4,14 @@
 
 ## 一言で
 
-出す PR は 8 本です。全部 **署名つきで fork に揃っています**。検査と実機ログ(ESP32-S3)もあります。本家(apache/*)には**何も出していません**。出すかどうか、いつ出すかは、オーナーが決めます。
+出す PR は 8 本です。全部 **署名つきで fork に揃っています**。2026-12-31 に upstream の最新(nuttx `c00567aab3` / apps `da8fe2368`)へ載せ替えて `pr-2701/*` にしました。載せ替えた後の検査と実機ログ(ESP32-S3)もあります([evidence/rebase-2701](evidence/rebase-2701/README.md))。本家(apache/*)には**何も出していません**。出すかどうか、いつ出すかは、オーナーが決めます。
 
 ## 全体像(初めて読む人向け)
 
 本家に入れたいのは「NuttX で WireGuard が使えるようになること」です。そのために出すものは、役割で 3 つに分かれます。
 
 1. **WireGuard そのもの(3 本)**
-   - PR-K1: カーネルの中の `wg0` デバイス
+   - PR-K1: カーネルの中の `wg0` デバイス。2026-12 に upstream が暗号をアルゴリズムごとに選ぶ形に分けたので、BLAKE2s だけを選べるようにする小さなコミットを先頭に足した(6 コミット)
    - PR-A: それを設定する `wg` コマンド
    - PR-D: `wg` コマンドの説明書
 2. **WireGuard を入れるために、先に直しておく本家の部品(2 本)**
@@ -56,14 +56,14 @@ flowchart LR
 
 | 順 | PR | 内容 | ブランチ(fork、署名つき) | 依存 | 状態 |
 |---|---|---|---|---|---|
-| 1 | PR-K0 | Spresense が電源投入時に止まる(#9)の修正 | `pr-2612s/rtc-tick-fallback` | なし | 出せる。修正前後のログあり |
-| 1 | PR-L | ESP32-S3 の USB コンソールに低レベル出力を出す | `pr-2612s/esp32s3-usbserial-lowputc` | なし | 出せる |
-| 1 | PR-R | wg0 などルータの無いデバイスが、サブネット外の通信を持っていかないように(`netdev_default()`) | `pr-2612s/netdev-default-router` | なし | 出せる。修正前後のログあり(2026-12-31 追加) |
-| 2 | PR-C | ChaCha20-Poly1305 の nonce の位置の修正 + 試験ベクタ | `pr-2612s/crypto-chachapoly` | なし | 出せる。修正前後のログあり |
-| 2 | PR-N | nxstyle が持ち込んだ X25519 を検査しないように | `pr-2612s/nxstyle-wg` | なし | 出せる |
-| 3 | PR-K1 | WireGuard のデバイス本体(5 コミット) | `pr-2612s/wireguard-driver` | PR-C、dev@ | dev@ の後 |
-| 4 | PR-A | `wg` コマンド(nuttx-apps) | apps `pr-2612s/system-wg` | PR-K1、PR-N | PR-K1 の後 |
-| 4 | PR-D | `wg` コマンドの文書 | `pr-2612s/doc-system-wg` | PR-K1 のマージ | PR-A と一緒 |
+| 1 | PR-K0 | Spresense が電源投入時に止まる(#9)の修正 | `pr-2701/rtc-tick-fallback` | なし | 出せる。修正前後のログあり |
+| 1 | PR-L | ESP32-S3 の USB コンソールに低レベル出力を出す | `pr-2701/esp32s3-usbserial-lowputc` | なし | 出せる |
+| 1 | PR-R | wg0 などルータの無いデバイスが、サブネット外の通信を持っていかないように(`netdev_default()`) | `pr-2701/netdev-default-router` | なし | 出せる。修正前後のログあり(2026-12-31 追加) |
+| 2 | PR-C | ChaCha20-Poly1305 の nonce の位置の修正 + 試験ベクタ | `pr-2701/crypto-chachapoly` | なし | 出せる。修正前後のログあり |
+| 2 | PR-N | nxstyle が持ち込んだ X25519 を検査しないように | `pr-2701/nxstyle-wg` | なし | 出せる |
+| 3 | PR-K1 | WireGuard のデバイス本体(6 コミット) | `pr-2701/wireguard-driver` | PR-C、dev@ | dev@ の後 |
+| 4 | PR-A | `wg` コマンド(nuttx-apps) | apps `pr-2701/system-wg` | PR-K1、PR-N | PR-K1 の後 |
+| 4 | PR-D | `wg` コマンドの文書 | `pr-2701/doc-system-wg` | PR-K1 のマージ | PR-A と一緒 |
 
 PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の草稿: [dev-list-proposal.md](dev-list-proposal.md)。
 
@@ -100,12 +100,14 @@ PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の�
 
 | 何を | 結果 | 詳しく |
 |---|---|---|
-| 各コミットの checkpatch(署名必須) | 全 PASS | [submission-checklist.md §9.2](submission-checklist.md) |
-| sim の試験一式(Linux の WireGuard 相手) | PASS | 同上 |
-| コミットごとの `-Werror` ビルド | PASS | 同上 |
-| RISC-V の KERNEL / SMP / PROTECTED(QEMU) | PASS | [§8.2](submission-checklist.md) |
-| CMake、文書ビルド | PASS | 同上 |
-| ESP32-S3 実機、署名した SHA | トンネル確立、双方向 ping 損失 0 | [evidence/g5-2026-12-31](evidence/g5-2026-12-31/esp32s3-g5.log) |
+| 各コミットの checkpatch(署名必須)、`pr-2701` | 全 PASS | [checklist §10.2](submission-checklist.md)、[evidence/rebase-2701](evidence/rebase-2701/README.md) |
+| sim の試験一式(Linux の WireGuard 相手)、`pr-2701` | PASS | 同上 |
+| コミットごとの `-Werror` ビルド、`pr-2701` | 9/9 PASS | 同上 |
+| RISC-V の KERNEL(QEMU、Linux の WireGuard 相手)、`pr-2701` | PASS。SMP / PROTECTED / CMake は実行中 | 同上 |
+| RISC-V の SMP / PROTECTED、CMake、`pr-2612b` | PASS | [§8.2](submission-checklist.md) |
+| 文書ビルド | `pr-2612b` は警告 0。`pr-2701` は upstream 自身のリリースノートが toctree に無いせいで落ちる(こちらの文書は警告なし) | 同上 |
+| ESP32-S3 実機、`pr-2701` + PR-R | トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 にも 5/5 | [evidence/rebase-2701](evidence/rebase-2701/esp32s3.log) |
+| ESP32-S3 実機、`pr-2612s` | トンネル確立、双方向 ping 損失 0 | [evidence/g5-2026-12-31](evidence/g5-2026-12-31/esp32s3-g5.log) |
 | ESP32-S3 の 37 分連続運転 | 停止・再起動 0、ヒープ一定 | [soak-2026-12-30](../measurements/soak-2026-12-30/README.md) |
 | Wi-Fi の切断(30 秒・240 秒、切断と ifdown) | 4 通りとも復帰。wg0 は再接続から 26〜40 秒 | 同上 |
 | Spresense の 35 分連続運転 | 再起動 0、ping 損失ほぼ 0 | 同上 |
@@ -134,6 +136,7 @@ PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の�
 
 ## ブランチの関係(fork)
 
-- `pr-2612s/*` が出すもの(署名つき)
+- `pr-2701/*` が出すもの(署名つき、nuttx `c00567aab3` / apps `da8fe2368` の上、2026-12-31)
+- `pr-2612s/*` は 1 つ前の署名つき候補(nuttx `cc6d5de3c5` の上)。消さずに残しています。中身の違いは [evidence/rebase-2701](evidence/rebase-2701/README.md) の「upstream の変更に合わせて直したもの」
 - `pr-2612c/*` は同じ木で未署名のもの。`pr-2612c/test-hooks` は sim の回帰試験が使う試験専用のコードで、**fork だけに置き、出さない**
 - `pr-2612b/*`、`pr-2612/*` は古い候補。履歴として残しています

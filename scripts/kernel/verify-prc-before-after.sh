@@ -24,6 +24,9 @@ build_run() {
   ./tools/configure.sh -l -a "$APPS" sim:nsh >/dev/null
   kconfig-tweak --enable CONFIG_CRYPTO
   kconfig-tweak --enable CONFIG_CRYPTO_ALGTEST
+  # Since upstream split the software crypto by library (0e6a2d3759),
+  # chachapoly.c and its KATs build only with this; older trees ignore it.
+  kconfig-tweak --enable CONFIG_CRYPTO_SW_CHACHAPOLY
   kconfig-tweak --enable CONFIG_DEBUG_FEATURES
   kconfig-tweak --enable CONFIG_DEBUG_ERROR
   kconfig-tweak --enable CONFIG_DEBUG_INFO

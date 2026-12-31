@@ -808,3 +808,48 @@ RISC-V の KERNEL / PROTECTED と文書ビルドは `pr-2612b`(§8.2)で通し�
 | `tools/refresh.sh` で defconfig を正規化して | `./tools/refresh.sh --silent sim:wireguard` を `pr-2612s/wireguard-driver` で回して**差分なし** |
 | 1 つの設定だけ文書に書くのは不揃い(書くなら全部、でなければ Kconfig のヘルプで) | `wireguard.rst` は新しいドライバの設定項目を**全部**(9 個)並べている。NXDoom は既存の多数の設定のうち 1 つだけ書いたのが指摘された。こちらは全部なので同じ指摘には当たらないと見ているが、削るかどうかは判断できる |
 | マージの順番 | PR 本文に `depends-on:` を書き、順番(PR-C → PR-K1、PR-N → PR-A)を書いてある |
+
+## 10. upstream の最新に載せ替えた候補 `pr-2701/*`(2026-12-31)
+
+オーナーの問い「本家の最新に rebase するの、今では駄目なの」を受けて、§9.1 の「rebase は出す直前に 1 回」を前倒しした。実機が手元にあるうちに、載せ替えた後の実機ログを取るため。出す直前に upstream がまた進んでいれば、もう一度載せ替える。
+
+### 10.1 ブランチと変更
+
+nuttx `c00567aab3`(`cc6d5de3c5` から 422 コミット先)、apps `da8fe2368`(`ef381fa27` から 106 コミット先)の上。全コミット署名つきで fork に push 済み。`pr-2612s/*` はそのまま。
+
+| PR | ブランチ | コミット |
+|---|---|---|
+| PR-C | `pr-2701/crypto-chachapoly` | `5db5be654a` / `4e4748a2e2` |
+| PR-K1 | `pr-2701/wireguard-driver` | `746d653506` BLAKE2S(新規)/ `81e394bcca` / `7aa4b75a97` / `fadce2b109` driver / `e4e47561ea` sim / `630c8150fe` Documentation |
+| PR-D | `pr-2701/doc-system-wg` | `98b968fe32` |
+| PR-N | `pr-2701/nxstyle-wg` | `4e980f70d6` |
+| PR-K0 | `pr-2701/rtc-tick-fallback` | `ff61561868` |
+| PR-L | `pr-2701/esp32s3-usbserial-lowputc` | `24d860ff1e` |
+| PR-R | `pr-2701/netdev-default-router` | `600ab95513` |
+| PR-A | apps `pr-2701/system-wg` | `df143f3ec` / `3d1b0560a` |
+
+upstream の変更に合わせて直したもの(詳しくは [evidence/rebase-2701](evidence/rebase-2701/README.md)):
+
+| upstream の変更 | 影響 | 対応 |
+|---|---|---|
+| `c33c453645` !net: `CONFIG_NET_LL_GUARDSIZE` を消し、L2 ヘッダ長をリンクの種類から決める | `netdev_register.c` で衝突 | upstream が消した `llhdrlen` の行は消し、TUN / WireGuard の `#if` は残した。ドライバは `d_llhdrlen` を使っていない |
+| `0e6a2d3759` / `f83d546c73` crypto: ソフトウェア暗号をライブラリごとに分割 | `CRYPTO_CURVE25519` が無くなり、`chachapoly.c` は `CRYPTO_SW_CHACHAPOLY`、`blake2s.c` は `CRYPTO_RANDOM_POOL` のときだけビルドされる。最初はリンクで落ちた | PR-K1 の先頭に `CRYPTO_SW_BLAKE2S` を足すコミット(`CRYPTO_RANDOM_POOL` はこれを `select`)。`NET_WIREGUARD` は `CRYPTO_SW_BLAKE2S` / `CRYPTO_SW_CHACHAPOLY` / `CRYPTO_SW_CURVE25519` を `select`。PR-C の試験は `#ifdef CONFIG_CRYPTO_SW_CHACHAPOLY` の中へ |
+| `a914dc4bbe`、`dc6d429cb9`、`eef57141c8`、`4e8f73ceff`(UDP とキャリアの変更) | wg0 が内部で使う UDP の通り道 | 衝突なし。sim 一式と実機で確認 |
+
+### 10.2 検査結果
+
+| 項目 | 結果 |
+|---|---|
+| `verify-pr-series.sh --require-signoff`(PR-C 2、PR-K1 6、PR-D 1、PR-N 1、PR-K0 1、PR-L 1、PR-R 1、apps 2) | **PASS**: series shape, per-commit patch checks, messages and sign-offs |
+| sim:wireguard 先端の `-Werror` ビルド、`tools/refresh.sh` | PASS、defconfig の差なし |
+| sim 一式 `verify-sim-wg-suite.sh` | **PASS: complete sim suite** |
+| コミットごとのビルド(`-Wno-cpp -Werror`) | **9/9 PASS**(PR-C 2、PR-K1 6、PR-D 1。PR-K1 の途中までは sim:nsh + 暗号、ドライバのコミットは先端の sim:wireguard の defconfig) |
+| RISC-V BUILD_KERNEL `rv-virt:knetnsh64`(1 CPU)+ `verify-knetnsh-wg.sh` | **PASS**(Linux の WireGuard とハンドシェイク、flood と再設定と down/up の後に復旧) |
+| RISC-V `knetnsh64_smp` / PROTECTED `pnsh64` / CMake `sim:nsh` | 実行中(結果が出たら追記) |
+| 文書(python 3.10、`pipenv sync && pipenv run make html`、`-W`) | **upstream 側の理由で FAIL**: `-W` のもとで `Documentation/ReleaseNotes/NuttX-13.2.0.md:document isn't included in any toctree`。upstream が足したリリースノートで、この系列は触っていない。止まったのは全文書を読み終えた後の整合性の検査で、`wireguard.rst` と `wg` の文書を読む段階では警告なし。`pr-2612b` では警告 0(§8.2) |
+| PR-C の修正前後(`verify-prc-before-after.sh`、`CRYPTO_SW_CHACHAPOLY` を足した) | まだ(スクリプトは直した) |
+| ESP32-S3 実機(`98b968fe32` + PR-R = `b402b0e5e6`、apps `3d1b0560a`) | **トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 へ 5/5**。ログ: [evidence/rebase-2701/esp32s3.log](evidence/rebase-2701/esp32s3.log) |
+
+### 10.3 まだやっていないこと
+
+- PR-K0 の Spresense 冷えた起動、PR-L の ESP32-S3 での再確認。どちらも中身は `pr-2612s` から変えていないので、§8.2 のログを使う。
