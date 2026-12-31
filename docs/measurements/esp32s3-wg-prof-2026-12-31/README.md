@@ -57,7 +57,7 @@ Per-thread CPU from `ps` in the middle of each run ([threads.csv](threads.csv)):
 
 ## Seen on the way: the board's clock and the PC's timestamp record
 
-After one boot of this image the board's clock read the year 44763. The clock then ran at the normal rate, so the wrong value came from whatever set it at boot. `NTP_daemon` was at 91 % of its stack. Its stack was at 81 % in the earlier soak, so it is a likely suspect, but this was not proven.
+After one boot of this image the board's clock read the year 44763. The clock then ran at the normal rate, so the wrong value came from whatever set it at boot. The cause was found later and is not the NTP stack: see [esp32s3-clock-2026-12-31](../esp32s3-clock-2026-12-31/README.md).
 
 A WireGuard peer accepts a handshake only if its timestamp is later than the last one it saw from that key. If the PC accepted one handshake with that far-future time, it now refuses every handshake the board starts with the correct time. Handshakes that the PC starts still work, because the responder sends no timestamp. That matches what was seen: board-initiated handshakes went unanswered, and a ping from the PC brought the tunnel up at once. The driver documentation already describes this limitation ("TAI64N after a reboot on boards without reliable time"). This shows how it looks in practice. Restarting the tunnel on the PC clears the record.
 
