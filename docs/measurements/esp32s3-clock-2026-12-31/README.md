@@ -40,6 +40,16 @@ All readings were taken on the board with NSH (`xd` on RAM, `date`, `uptime`). T
 - The WireGuard code is right to refuse a handshake with an older timestamp. The PC is right to keep the newest timestamp it has seen. The fault is the board's clock.
 - Until the RTC memory is cleared, every reset of this board starts at 44763. Board-initiated handshakes then keep working with a PC that has accepted 44763. They stop working with a PC that has seen a correct time since. In that state a handshake started from the PC (a ping from the PC) still works.
 - A full power-off clears RTC memory. The checksum is then invalid and `esp_rtc_get_time_us()` starts again from zero.
+- Confirmed on 2026-12-31: after the USB cable was out for a few seconds, `rtc_time_us` was 12357224 µs at boot and the clock started at `Jan 01 00:00:16 1970`.
+
+## Found while recovering: wg0 takes the default route
+
+After the power-off the clock stayed at 1970: NTP did not reach its server. The board could reach the router (192.168.0.1) but not 8.8.8.8. After `ifdown wg0` it reached both, and NTP set the clock within 5 s.
+
+Without `CONFIG_NET_ROUTE`, `netdev_findby_ripv4addr()` sends traffic outside every local subnet to `netdev_default()`, the first device in registration order that is up. The driver registers `wg0` at start-up, before Wi-Fi, which registers late. So while `wg0` is up it takes all off-subnet traffic, and the tunnel drops whatever its allowed-ips do not cover. On this board that left a loop: no NTP, a 1970 clock, the PC refusing the board's handshakes, and no tunnel.
+
+It did not show before because the clock started from the corrupted value, and the PC had accepted that value. It is a behaviour of the driver series under review, so it is listed as an owner decision in [STATUS.md](../../upstream/STATUS.md).
+
 
 ## Possible upstream reports (owner decides; nothing was sent)
 
