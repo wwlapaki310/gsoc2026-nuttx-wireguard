@@ -1,0 +1,11 @@
+Spresense + iS110B v1.0C, stock spresense:wifi (CONFIG_RTC_HIRES=y) with
+CONFIG_WIFI_BOARD_IS110B_HARDWARE_VERSION_10C, nuttx pr-2701/rtc-tick-fallback
+(ff61561868 on c00567aab3) + apps da8fe2368. Flashed, then USB unplugged for a
+few seconds and plugged back in (cold boot). Console opened without DTR reset.
+
+nsh> uname -a
+NuttX  13.2.0-RC0 ff61561868 Dec 31 2026 04:34:42 arm spresense
+nsh> uptime
+00:00:06 up  0:00, load average: 0.00, 0.00, 0.00
+nsh> date
+Thu, Jan 01 00:00:06 1970
