@@ -845,7 +845,9 @@ upstream の変更に合わせて直したもの(詳しくは [evidence/rebase-2
 | sim 一式 `verify-sim-wg-suite.sh` | **PASS: complete sim suite** |
 | コミットごとのビルド(`-Wno-cpp -Werror`) | **9/9 PASS**(PR-C 2、PR-K1 6、PR-D 1。PR-K1 の途中までは sim:nsh + 暗号、ドライバのコミットは先端の sim:wireguard の defconfig) |
 | RISC-V BUILD_KERNEL `rv-virt:knetnsh64`(1 CPU)+ `verify-knetnsh-wg.sh` | **PASS**(Linux の WireGuard とハンドシェイク、flood と再設定と down/up の後に復旧) |
-| RISC-V `knetnsh64_smp` / PROTECTED `pnsh64` / CMake `sim:nsh` | 実行中(結果が出たら追記) |
+| RISC-V BUILD_KERNEL `rv-virt:knetnsh64_smp`(4 CPU) | **PASS**(同上、4 CPU) |
+| RISC-V BUILD_PROTECTED `rv-virt:pnsh64`(`build-pnsh-wg.sh` + `verify-pnsh-wg.sh` を 5 回) | **5/5 PASS** |
+| CMake/Ninja(`build-cmake-wg.sh sim:nsh`) | **PASS**(`wireguard.c.o` `wg_crypto.c.o` `wg_noise.c.o` `wg_tai64n.c.o` `wg_main.c.o`) |
 | 文書(python 3.10、`pipenv sync && pipenv run make html`、`-W`) | **upstream 側の理由で FAIL**: `-W` のもとで `Documentation/ReleaseNotes/NuttX-13.2.0.md:document isn't included in any toctree`。upstream が足したリリースノートで、この系列は触っていない。止まったのは全文書を読み終えた後の整合性の検査で、`wireguard.rst` と `wg` の文書を読む段階では警告なし。`pr-2612b` では警告 0(§8.2) |
 | PR-C の修正前後(`verify-prc-before-after.sh`、`CRYPTO_SW_CHACHAPOLY` を足した) | まだ(スクリプトは直した) |
 | ESP32-S3 実機(`98b968fe32` + PR-R = `b402b0e5e6`、apps `3d1b0560a`) | **トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 へ 5/5**。ログ: [evidence/rebase-2701/esp32s3.log](evidence/rebase-2701/esp32s3.log) |

@@ -103,9 +103,8 @@ PR の本文(貼り付け用、英語): [pr-drafts.md](pr-drafts.md)。dev@ の�
 | 各コミットの checkpatch(署名必須)、`pr-2701` | 全 PASS | [checklist §10.2](submission-checklist.md)、[evidence/rebase-2701](evidence/rebase-2701/README.md) |
 | sim の試験一式(Linux の WireGuard 相手)、`pr-2701` | PASS | 同上 |
 | コミットごとの `-Werror` ビルド、`pr-2701` | 9/9 PASS | 同上 |
-| RISC-V の KERNEL(QEMU、Linux の WireGuard 相手)、`pr-2701` | PASS。SMP / PROTECTED / CMake は実行中 | 同上 |
-| RISC-V の SMP / PROTECTED、CMake、`pr-2612b` | PASS | [§8.2](submission-checklist.md) |
-| 文書ビルド | `pr-2612b` は警告 0。`pr-2701` は upstream 自身のリリースノートが toctree に無いせいで落ちる(こちらの文書は警告なし) | 同上 |
+| RISC-V の KERNEL / SMP(4 CPU)/ PROTECTED(QEMU、Linux の WireGuard 相手)、CMake、`pr-2701` | 全 PASS(PROTECTED 5/5) | 同上 |
+| 文書ビルド | `pr-2701` は upstream 自身のリリースノートが toctree に無いせいで落ちる(こちらの文書は警告なし。前の候補 `pr-2612b` では警告 0) | 同上 |
 | ESP32-S3 実機、`pr-2701` + PR-R | トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 にも 5/5 | [evidence/rebase-2701](evidence/rebase-2701/esp32s3.log) |
 | ESP32-S3 実機、`pr-2612s` | トンネル確立、双方向 ping 損失 0 | [evidence/g5-2026-12-31](evidence/g5-2026-12-31/esp32s3-g5.log) |
 | ESP32-S3 の 37 分連続運転 | 停止・再起動 0、ヒープ一定 | [soak-2026-12-30](../measurements/soak-2026-12-30/README.md) |

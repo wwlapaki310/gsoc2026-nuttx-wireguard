@@ -312,7 +312,8 @@ depends-on: apache/nuttx/pull/<PR-C>
   ("-dirty": the build adds a headless rcS to the board directory.)
   sim suite (verify-sim-wg-suite.sh): PASS: complete sim suite
   per-commit sim build, -Wno-cpp -Werror: PASS (9/9)
-  rv-virt:knetnsh64 (BUILD_KERNEL) against Linux kernel WireGuard: PASS
+  rv-virt:knetnsh64 / knetnsh64_smp (BUILD_KERNEL) against Linux kernel
+  WireGuard, rv-virt:pnsh64 (BUILD_PROTECTED) 5/5, CMake sim:nsh: PASS
   ```
 
   Reference figures, one ESP32-S3 DevKit, one access point, one PC, three

@@ -70,7 +70,9 @@ wg0 は内部で UDP ソケットを使うので、下の sim 試験一式と実
 | sim 試験一式 `verify-sim-wg-suite.sh`(Linux の WireGuard 相手) | **PASS: complete sim suite**(runtime、ioctl、kat、negotiation、multipeer、replay、zeroize、keyfile-faults) |
 | コミットごとのビルド(`-Wno-cpp -Werror`) | **9/9 PASS** |
 | RISC-V BUILD_KERNEL `knetnsh64` + Linux の WireGuard | **PASS** |
-| RISC-V `knetnsh64_smp` / PROTECTED `pnsh64` / CMake | 実行中 |
+| RISC-V `knetnsh64_smp`(4 CPU)+ Linux の WireGuard | **PASS** |
+| RISC-V PROTECTED `pnsh64` | **5/5 PASS** |
+| CMake/Ninja `sim:nsh` | **PASS** |
 | 文書ビルド(`-W`) | upstream のリリースノート `NuttX-13.2.0.md` が toctree に無いという upstream 側の理由で FAIL。この系列の文書には警告なし |
 | ESP32-S3 実機 | **トンネル確立、双方向 ping 5/5、wg0 が UP のまま 8.8.8.8 にも 5/5**。下記 |
 
